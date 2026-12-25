@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+/* Exact Luxumoon Self-Hosted Font Faces */
+@font-face {
+  font-family: "Superior Title";
+  src: url("/fonts/SuperiorTitle-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Superior Title";
+  src: url("/fonts/SuperiorTitle-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "AfacadFlux";
+  src: url("/fonts/AfacadFlux-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-BoldItalic.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Assistant";
+  src: url("/fonts/Assistant-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/AlbertSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/BodoniModa-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/BodoniModa-Italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Luxumoon Complete Measured Color Palette */
+  /* Core Neutrals, Text & Surfaces */
+  --color-surface: #FFFFFF;
+  --color-black: #000000;
+  --color-ink-deep: #111111;
+  --color-ink: #121212;
+  --color-slate-muted: #4A5168;
+  --color-border-light: #F0F0F0;
+  --color-surface-neutral: #F3F3F3;
+  --color-surface-frosted: #FDFCF98F;
+
+  /* Warm Ivories & Creams */
+  --color-cream: #FBF8F1;
+  --color-cream-90: #FBF8F1E6;
+  --color-cream-20: #FBF8F133;
+  --color-ivory-warm: #FBF3E6;
+  --color-ivory-soft: #F7F1E6;
+  --color-ivory-surface: #F6F3EC;
+  --color-ivory-gradient-start: #FDF9F1;
+  --color-ivory-gradient-mid: #F8F2E7;
+  --color-ivory-glass: #FDF9F1EB;
+  --color-ivory-border: #EFE6D2;
+
+  /* Primary Deep Navy & Royal Blue Gradients */
+  --color-dark: #0B193E;
+  --color-navy-deep: #0A173E;
+  --color-navy-60: #0A173E99;
+  --color-navy-22: #0B193E38;
+  --color-navy-royal: #142D70;
+  --color-navy-gradient-a: #102761;
+  --color-navy-gradient-b: #112761;
+  --color-dark-60: #0A173E99;
+  --color-dark-70: #0B193EB3;
+  --color-dark-20: #0B193E38;
+
+  /* Antique, Foil & Champagne Golds */
+  --color-gold: #8A6A35;
+  --color-gold-bronze: #C89B5A;
+  --color-gold-warm: #D9B172;
+  --color-gold-deep: #C9A24B;
+  --color-gold-foil: #D9B56B;
+  --color-gold-foil-70: #D9B56BB3;
+  --color-gold-foil-solid: #D9B66DFC;
+  --color-gold-light: #E8CF94;
+  --color-gold-pale: #F3DDB0;
+  --color-gold-bright: #F0D28F;
+  --color-champagne: #E5D3AD;
+  --color-champagne-60: #E5D3AD99;
+  --color-champagne-30: #E5D3AD4D;
+  --color-champagne-12: #E5D3AD1F;
+  --color-champagne-8: #E5D3AD14;
+
+  /* Burgundy & Deep Festive Wine */
+  --color-burgundy: #8C1C24;
+  --color-burgundy-dark: #8C1C24;
+  --color-burgundy-light: #8C1C24;
+  --color-wine: #3A0810;
+  --color-wine-deep: #2A060C;
+
+  /* Subtle White Sheen Gradients */
+  --color-white-12: #FFFFFF1F;
+  --color-white-35: #FFFFFF59;
+
+  /* WhatsApp Contact Badge */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #20BA5A;
+  --color-whatsapp-light: #2CD96D;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-dark);
+}
+
+@theme inline {
+  /* Core Neutrals, Text & Surfaces */
+  --color-surface: var(--color-surface);
+  --color-black: var(--color-black);
+  --color-ink-deep: var(--color-ink-deep);
+  --color-ink: var(--color-ink);
+  --color-slate-muted: var(--color-slate-muted);
+  --color-border-light: var(--color-border-light);
+  --color-surface-neutral: var(--color-surface-neutral);
+  --color-surface-frosted: var(--color-surface-frosted);
+
+  /* Warm Ivories & Creams */
+  --color-cream: var(--color-cream);
+  --color-cream-90: var(--color-cream-90);
+  --color-cream-20: var(--color-cream-20);
+  --color-ivory-warm: var(--color-ivory-warm);
+  --color-ivory-soft: var(--color-ivory-soft);
+  --color-ivory-surface: var(--color-ivory-surface);
+  --color-ivory-gradient-start: var(--color-ivory-gradient-start);
+  --color-ivory-gradient-mid: var(--color-ivory-gradient-mid);
+  --color-ivory-glass: var(--color-ivory-glass);
+  --color-ivory-border: var(--color-ivory-border);
+
+  /* Primary Deep Navy & Royal Blue Gradients */
+  --color-dark: var(--color-dark);
+  --color-navy-deep: var(--color-navy-deep);
+  --color-navy-60: var(--color-navy-60);
+  --color-navy-22: var(--color-navy-22);
+  --color-navy-royal: var(--color-navy-royal);
+  --color-navy-gradient-a: var(--color-navy-gradient-a);
+  --color-navy-gradient-b: var(--color-navy-gradient-b);
+  --color-dark-60: var(--color-dark-60);
+  --color-dark-70: var(--color-dark-70);
+  --color-dark-20: var(--color-dark-20);
+
+  /* Antique, Foil & Champagne Golds */
+  --color-gold: var(--color-gold);
+  --color-gold-bronze: var(--color-gold-bronze);
+  --color-gold-warm: var(--color-gold-warm);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-gold-foil: var(--color-gold-foil);
+  --color-gold-foil-70: var(--color-gold-foil-70);
+  --color-gold-foil-solid: var(--color-gold-foil-solid);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-pale: var(--color-gold-pale);
+  --color-gold-bright: var(--color-gold-bright);
+  --color-champagne: var(--color-champagne);
+  --color-champagne-60: var(--color-champagne-60);
+  --color-champagne-30: var(--color-champagne-30);
+  --color-champagne-12: var(--color-champagne-12);
+  --color-champagne-8: var(--color-champagne-8);
+
+  /* Burgundy & Deep Festive Wine */
+  --color-burgundy: var(--color-burgundy);
+  --color-burgundy-dark: var(--color-burgundy-dark);
+  --color-burgundy-light: var(--color-burgundy-light);
+  --color-wine: var(--color-wine);
+  --color-wine-deep: var(--color-wine-deep);
+
+  /* Subtle White Sheen Gradients */
+  --color-white-12: var(--color-white-12);
+  --color-white-35: var(--color-white-35);
+
+  /* WhatsApp Contact Badge */
+  --color-whatsapp: var(--color-whatsapp);
+  --color-whatsapp-dark: var(--color-whatsapp-dark);
+  --color-whatsapp-light: var(--color-whatsapp-light);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Poppins", "AfacadFlux", var(--font-albert-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Superior Title", "Bodoni Moda", var(--font-libre), Georgia, serif;
+  --font-display: "Superior Title", "Bodoni Moda", Georgia, serif;
+  --font-afacad: "AfacadFlux", "Assistant", sans-serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-bodoni: "Bodoni Moda", Georgia, serif;
+  --font-albert: "Albert Sans", sans-serif;
+  --font-assistant: "Assistant", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  font-family: "Poppins", "AfacadFlux", var(--font-albert-sans), "Helvetica Neue", Arial, sans-serif;
+}
+
+.luxumoon-promo-bar {
+  background-image:
+    radial-gradient(ellipse at top, var(--color-white-12), transparent 65%),
+    linear-gradient(
+      90deg,
+      var(--color-burgundy-dark) 0%,
+      var(--color-burgundy-light) 50%,
+      var(--color-burgundy-dark) 100%
+    );
+  border-bottom: 1px solid var(--color-champagne-60);
+}
+
+.luxumoon-navy-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-navy-royal) 0%,
+    var(--color-navy-gradient-a) 45%,
+    var(--color-navy-gradient-b) 70%,
+    var(--color-dark) 100%
+  );
+}
+
+.luxumoon-ivory-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-ivory-gradient-start) 0%,
+    var(--color-ivory-gradient-mid) 100%
+  );
+}
+
+.whatsapp-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-whatsapp-light) 0%,
+    var(--color-whatsapp) 52%,
+    var(--color-whatsapp-dark) 100%
+  );
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes mega-menu-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mega-menu {
+  animation: mega-menu-fade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes backdrop-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-fade {
+  animation: backdrop-fade 200ms ease both;
+}
+
+@keyframes hero-zoom-in {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom-in 9s ease-out both;
+}
+
+@keyframes announcement-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-announcement-scroll {
+  animation: announcement-scroll 70s linear infinite;
+  will-change: transform;
+}
+
+.group:is(:hover, :focus-within) .animate-announcement-scroll {
+  animation-play-state: paused;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+
+.animate-snow-fall {
+  animation: snow-fall linear infinite;
+}
+
+.luxumoon-gold-btn {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gold-pale) 0%,
+    var(--color-gold-warm) 35%,
+    var(--color-gold-bronze) 70%,
+    var(--color-gold-light) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  border: 1px solid var(--color-gold-foil);
+  color: var(--color-wine);
+  transition: background-position 400ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+
+.luxumoon-gold-btn:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-scroll,
+  .animate-mega-menu,
+  .animate-backdrop-fade,
+  .animate-hero-zoom,
+  .animate-announcement-scroll,
+  .animate-hero-rise,
+  .animate-snow-fall {
+    animation: none;
+  }
+}

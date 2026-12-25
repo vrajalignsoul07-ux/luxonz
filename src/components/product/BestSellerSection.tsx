@@ -1,0 +1,236 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { BEST_SELLER_ITEMS } from "@/content/home/bestSellers";
+import { ROUTES } from "@/constants/routes";
+
+type MetalKey = "yellow" | "white" | "rose";
+
+const METAL_SWATCHES: ReadonlyArray<{
+  key: MetalKey;
+  label: string;
+  gradient: string;
+}> = [
+  {
+    key: "yellow",
+    label: "Yellow Gold",
+    gradient: "linear-gradient(135deg, #F3DDB0 0%, #D9B172 48%, #B68A42 100%)",
+  },
+  {
+    key: "white",
+    label: "White Gold",
+    gradient: "linear-gradient(135deg, #FFFFFF 0%, #E1E4E8 52%, #BEC4CC 100%)",
+  },
+  {
+    key: "rose",
+    label: "Rose Gold",
+    gradient: "linear-gradient(135deg, #F6D8CE 0%, #DF9D8D 52%, #C67C6B 100%)",
+  },
+];
+
+export default function BestSellerSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [wishlist, setWishlist] = useState<Record<string, boolean>>({});
+  const [activeMetal, setActiveMetal] = useState<Record<string, MetalKey>>({});
+  const [activePhotoIndex, setActivePhotoIndex] = useState<Record<string, number>>({});
+
+  function scrollTrack(direction: "prev" | "next") {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.72, 300);
+    el.scrollBy({ left: direction === "next" ? step : -step, behavior: "smooth" });
+  }
+
+  function toggleWishlist(id: string) {
+    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  return (
+    <section
+      aria-labelledby="best-seller-heading"
+      className="relative w-full overflow-x-clip bg-surface py-14 lg:py-20"
+    >
+      {/* Top Heading Row */}
+      <div className="mx-auto flex max-w-[1440px] items-baseline justify-between px-5 sm:px-8 lg:px-14">
+        <h2
+          id="best-seller-heading"
+          className="font-serif text-[26px] font-normal uppercase leading-none tracking-normal text-ink-deep sm:text-[30px] lg:text-[32px]"
+        >
+          BEST SELLER
+        </h2>
+        <Link
+          href={ROUTES.shopRings}
+          className="border-b border-dark/60 pb-0.5 font-[family-name:var(--font-afacad)] text-[14px] font-normal leading-[25.2px] tracking-[0.6px] text-dark transition-colors hover:border-burgundy hover:text-burgundy"
+        >
+          See Full Collection
+        </Link>
+      </div>
+
+      {/* Horizontal Carousel Track with 4 Full Cards + Peeking 5th Card */}
+      <div className="relative mt-6 w-full sm:mt-8">
+        <button
+          type="button"
+          onClick={() => scrollTrack("prev")}
+          aria-label="Previous best sellers"
+          className="absolute left-3 top-[42%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:left-5 lg:flex"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          ref={scrollRef}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 pt-2 [scrollbar-width:none] sm:gap-5 sm:px-8 lg:pl-[max(3.5rem,calc((100%_-_1440px)_/_2_+_3.5rem))] lg:pr-8 [&::-webkit-scrollbar]:hidden"
+        >
+          {BEST_SELLER_ITEMS.map((item) => {
+            const isLiked = Boolean(wishlist[item.id]);
+            const selectedMetal = activeMetal[item.id] ?? "yellow";
+            const photoIdx = activePhotoIndex[item.id] ?? 0;
+            const currentImage = item.images[photoIdx] ?? item.images[0];
+
+            return (
+              <article
+                key={item.id}
+                className="group flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] border border-[#EAE6DE] bg-surface shadow-[0_2px_12px_-6px_rgba(11,25,62,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-12px_rgba(11,25,62,0.18)] active:scale-[0.99] sm:w-[44vw] md:w-[30vw] lg:w-[22.2vw] lg:max-w-[330px]"
+              >
+                {/* Product Photo Stage */}
+                <div className="relative aspect-square w-full overflow-hidden bg-ivory-surface">
+                  <Link href={item.href} className="block h-full w-full">
+                    <Image
+                      src={currentImage}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 78vw, (max-width: 1024px) 32vw, 23vw"
+                      className="object-cover object-center"
+                    />
+                  </Link>
+
+                  {/* Top-Right Wishlist Heart (clean bare icon matching Luxumoon) */}
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(item.id)}
+                    aria-label={
+                      isLiked
+                        ? `Remove ${item.title} from wishlist`
+                        : `Add ${item.title} to wishlist`
+                    }
+                    aria-pressed={isLiked}
+                    className="absolute right-3 top-3 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-deep transition-transform hover:scale-110"
+                  >
+                    <svg
+                      className="h-[18px] w-[18px]"
+                      viewBox="0 0 24 24"
+                      fill={isLiked ? "#8C1C24" : "none"}
+                      stroke={isLiked ? "#8C1C24" : "currentColor"}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                      />
+                    </svg>
+                  </button>
+
+                  {/* Optional 360° Pill Badge */}
+                  {item.has360 && (
+                    <span
+                      aria-label="360 degree view available"
+                      className="pointer-events-none absolute bottom-3 left-3 z-10 inline-flex items-center rounded-full border border-dark-20/25 bg-surface/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.03em] text-ink-deep shadow-xs"
+                    >
+                      360°
+                    </span>
+                  )}
+
+                  {/* Bottom-Center Interactive Image Angle Dots */}
+                  <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+                    {item.images.map((_, idx) => {
+                      const isDotActive = idx === photoIdx;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() =>
+                            setActivePhotoIndex((prev) => ({
+                              ...prev,
+                              [item.id]: idx,
+                            }))
+                          }
+                          aria-label={`View angle ${idx + 1} of ${item.title}`}
+                          aria-pressed={isDotActive}
+                          className={`cursor-pointer rounded-full transition-all ${
+                            isDotActive
+                              ? "h-1.5 w-1.5 bg-ink-deep"
+                              : "h-1.5 w-1.5 bg-ink-deep/25 hover:bg-ink-deep/60"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Bottom Card Info: Full-width Title on Top, Price Left + Swatches Right Below */}
+                <div className="flex flex-col gap-1.5 px-3.5 pb-3.5 pt-3">
+                  <Link
+                    href={item.href}
+                    className="block w-full truncate font-[family-name:var(--font-albert)] text-[13.5px] font-medium leading-[1.25] tracking-[0.02em] text-ink-deep transition-colors hover:text-burgundy"
+                  >
+                    {item.title}
+                  </Link>
+
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-[family-name:var(--font-cormorant)] text-[14px] font-bold leading-[20px] tracking-[0.4px] text-dark-70 lining-nums">
+                      {item.price}
+                    </p>
+
+                    {/* Interactive Metal Finish Swatches */}
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {METAL_SWATCHES.map((swatch) => {
+                        const isActive = selectedMetal === swatch.key;
+                        return (
+                          <button
+                            key={swatch.key}
+                            type="button"
+                            onClick={() =>
+                              setActiveMetal((prev) => ({
+                                ...prev,
+                                [item.id]: swatch.key,
+                              }))
+                            }
+                            aria-label={`${swatch.label} finish`}
+                            aria-pressed={isActive}
+                            className={`h-[19px] w-[19px] cursor-pointer rounded-full transition-transform hover:scale-110 ${
+                              isActive
+                                ? "border-[1.5px] border-ink-deep"
+                                : "border border-dark-20/20"
+                            }`}
+                            style={{ background: swatch.gradient }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollTrack("next")}
+          aria-label="Next best sellers"
+          className="absolute right-4 top-[42%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:right-6 lg:flex"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  );
+}

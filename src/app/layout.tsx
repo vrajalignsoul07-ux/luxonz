@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { siteConfig } from "@/config/site.config";
+import { fontClassName } from "@/lib/fonts";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: siteConfig.title,
+  description: siteConfig.description,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${fontClassName} h-full`}>
+      <body className="flex min-h-full flex-col bg-cream text-dark">
+        <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-dark [--announcement-height:40px] min-[750px]:[--announcement-height:46px]">
+          <AnnouncementBar />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}
