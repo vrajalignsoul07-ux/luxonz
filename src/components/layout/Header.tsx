@@ -882,19 +882,25 @@ export default function Header() {
 
               return (
                 <div key={item.id} className="border-b border-dark-20">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setMobileExpanded((prev) => (prev === key ? null : key))}
-                    className="flex min-h-[56px] w-full items-center justify-between px-6 text-left text-[15px] font-medium uppercase tracking-[0.04em] text-dark transition-colors hover:bg-cream"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDownIcon
-                      className={`h-4 w-4 shrink-0 text-dark-70 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+                  <div className="flex items-center text-[15px] font-medium uppercase tracking-[0.04em]">
+                    {item.id === "fine-jewelry" && (
+                      <Link href={ROUTES.shop} onClick={closeAllMenus} className="flex min-h-14 flex-1 items-center pl-6">
+                        {item.label}
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={item.label + " submenu"}
+                      aria-expanded={isOpen}
+                      onClick={() => setMobileExpanded((prev) => (prev === key ? null : key))}
+                      className="flex min-h-14 items-center justify-between px-6 text-left uppercase text-dark transition-colors hover:bg-cream only:flex-1"
+                    >
+                      {item.id !== "fine-jewelry" && <span>{item.label}</span>}
+                      <ChevronDownIcon
+                        className={`h-4 w-4 shrink-0 text-dark-70 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  </div>
 
                   {isOpen && (
                     <div className="space-y-5 bg-cream/60 px-6 pb-6 pt-3">

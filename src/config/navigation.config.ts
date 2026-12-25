@@ -11,7 +11,7 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   {
     id: "fine-jewelry",
     label: navigationLabels.fineJewelry,
-    href: ROUTES.category("fine-jewellery"),
+    href: ROUTES.shop,
     hasDropdown: true,
   },
   {
@@ -77,7 +77,7 @@ export const MEGA_MENUS: Record<MegaMenuKey, MegaMenuSection> = {
       description:
         "Discover handcrafted jewelry designed to celebrate every chapter of love — refined, radiant, and uniquely yours.",
       ctaLabel: "SHOP NOW",
-      ctaHref: ROUTES.category("fine-jewellery"),
+      ctaHref: ROUTES.shop,
       image: ASSETS.MEGA_MENU.JEWELLERY,
       imageAlt: "Close-up editorial portrait featuring sparkling diamond earrings and ring",
       tone: "dark",

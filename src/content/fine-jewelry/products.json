@@ -1,0 +1,521 @@
+[
+  {
+    "id": "aera",
+    "name": "The Aera",
+    "price": 140800,
+    "original": 312700,
+    "shape": "Marquise",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Nature"
+    ],
+    "wedding": "",
+    "date": "2026-06-08",
+    "alternate": true
+  },
+  {
+    "id": "eveloria",
+    "name": "The Eveloria",
+    "price": 57500,
+    "original": 127800,
+    "shape": "Round",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "liore",
+    "name": "The Lioré",
+    "price": 66100,
+    "original": 146800,
+    "shape": "",
+    "carats": [],
+    "hasMetal": true,
+    "styles": [
+      "Band"
+    ],
+    "wedding": "Solid",
+    "date": "2025-12-26",
+    "alternate": true
+  },
+  {
+    "id": "galissea",
+    "name": "The Galissea",
+    "price": 65500,
+    "original": 145400,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "norel",
+    "name": "The Norel",
+    "price": 84000,
+    "original": 186500,
+    "shape": "Radiant",
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo",
+      "Pave"
+    ],
+    "wedding": "",
+    "date": "2026-03-02",
+    "alternate": true
+  },
+  {
+    "id": "orissia",
+    "name": "The Orissia",
+    "price": 57500,
+    "original": 127800,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-01-16",
+    "alternate": true
+  },
+  {
+    "id": "delorenth",
+    "name": "The Delorenth",
+    "price": 96500,
+    "original": 214400,
+    "shape": "Elongated Cushion",
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo",
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-03-02",
+    "alternate": true
+  },
+  {
+    "id": "jorissea",
+    "name": "The Jorissea",
+    "price": 69400,
+    "original": 154200,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo"
+    ],
+    "wedding": "",
+    "date": "2026-03-02",
+    "alternate": true
+  },
+  {
+    "id": "avenelle",
+    "name": "The Avenelle",
+    "price": 53600,
+    "original": 119000,
+    "shape": "Elongated Cushion",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "bellarose",
+    "name": "The Bellarose",
+    "price": 66100,
+    "original": 146800,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "nyrelisse",
+    "name": "The Nyrelisse",
+    "price": 63500,
+    "original": 141000,
+    "shape": "Round",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Nature"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "selissea",
+    "name": "The Selissea",
+    "price": 73400,
+    "original": 163000,
+    "shape": "Emerald",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-01-16",
+    "alternate": true
+  },
+  {
+    "id": "bellave",
+    "name": "The Bellavé",
+    "price": 57500,
+    "original": 127800,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "halora",
+    "name": "The Halora",
+    "price": 73400,
+    "original": 163000,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-01-16",
+    "alternate": true
+  },
+  {
+    "id": "sorin",
+    "name": "The Sorin",
+    "price": 80600,
+    "original": 179200,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Side Stone"
+    ],
+    "wedding": "",
+    "date": "2026-06-08",
+    "alternate": true
+  },
+  {
+    "id": "eryn",
+    "name": "The Elora",
+    "price": 140800,
+    "original": 312700,
+    "shape": "Pear",
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Nature"
+    ],
+    "wedding": "",
+    "date": "2026-06-08",
+    "alternate": true
+  },
+  {
+    "id": "yvelenth",
+    "name": "The Yvelenth",
+    "price": 62800,
+    "original": 139500,
+    "shape": "Marquise",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire",
+      "Nature"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "floravyn",
+    "name": "The Floravyn",
+    "price": 75400,
+    "original": 167400,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo",
+      "Pave"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "eloravyn",
+    "name": "The Eloravyn",
+    "price": 61500,
+    "original": 136600,
+    "shape": "Radiant",
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-02-27",
+    "alternate": true
+  },
+  {
+    "id": "beliora",
+    "name": "The Beliora",
+    "price": 52900,
+    "original": 117500,
+    "shape": "Round",
+    "carats": [],
+    "hasMetal": true,
+    "styles": [
+      "Pave",
+      "Band"
+    ],
+    "wedding": "Pave",
+    "date": "2025-12-26",
+    "alternate": true
+  },
+  {
+    "id": "orlena",
+    "name": "The Orlena",
+    "price": 78000,
+    "original": 173300,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "hasMetal": true,
+    "styles": [],
+    "wedding": "",
+    "date": "2025-12-26",
+    "alternate": true
+  },
+  {
+    "id": "ivellia",
+    "name": "The Ivellia",
+    "price": 70100,
+    "original": 155700,
+    "shape": "Elongated Cushion",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-01-16",
+    "alternate": true
+  },
+  {
+    "id": "kalissea",
+    "name": "The Kalissea",
+    "price": 82000,
+    "original": 182100,
+    "shape": "Oval",
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "hasMetal": true,
+    "styles": [
+      "Hidden Halo",
+      "Pave",
+      "Solitaire"
+    ],
+    "wedding": "",
+    "date": "2026-03-02",
+    "alternate": true
+  },
+  {
+    "id": "tcw",
+    "name": "1 TCW Round Diamond Studs",
+    "price": 52900,
+    "shape": "Round",
+    "carats": [],
+    "hasMetal": false,
+    "styles": [],
+    "wedding": "",
+    "date": "2026-10-06",
+    "alternate": false
+  }
+]

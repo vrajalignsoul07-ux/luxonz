@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1080" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 5.2.4</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 540 540)" id="99dff5dc-b266-4846-b872-b0867b75726e">
+<rect style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1; visibility: hidden;" x="-540" y="-540" rx="0" ry="0" width="1080" height="1080"></rect>
+</g>
+<g transform="matrix(1 0 0 1 540 540)" id="b04fdb56-08b1-4550-bcd6-85728ed1af13">
+</g>
+<g transform="matrix(38.57 0 0 38.57 540 540)">
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;" transform="translate(-14, -14)" d="M 24.3451 16.3333 L 3.65494 16.3333 C 2.36808 16.3333 1.32161 15.2865 1.32161 14 C 1.32161 12.7134 2.36808 11.6666 3.65494 11.6666 L 24.3451 11.6666 C 25.6319 11.6666 26.6784 12.7134 26.6784 14 C 26.6784 15.2865 25.6319 16.3333 24.3451 16.3333 Z M 3.65494 12.25 C 2.68994 12.25 1.90494 13.035 1.90494 14 C 1.90494 14.965 2.68994 15.75 3.65494 15.75 L 24.3451 15.75 C 25.3101 15.75 26.0951 14.965 26.0951 14 C 26.0951 13.035 25.3101 12.25 24.3451 12.25 L 3.65494 12.25 Z M 17.0967 13.2708 C 17.0967 13.15 16.9987 13.052 16.8779 13.052 L 3.5 13.052 C 3.37923 13.052 3.28125 13.15 3.28125 13.2708 C 3.28125 13.3916 3.37923 13.4895 3.5 13.4895 L 16.8779 13.4895 C 16.9987 13.4895 17.0967 13.3916 17.0967 13.2708 L 17.0967 13.2708 Z M 19.5029 13.2708 C 19.5029 13.15 19.4049 13.052 19.2842 13.052 L 17.9882 13.052 C 17.8674 13.052 17.7694 13.15 17.7694 13.2708 C 17.7694 13.3916 17.8674 13.4895 17.9882 13.4895 L 19.2842 13.4895 C 19.4049 13.4895 19.5029 13.3916 19.5029 13.2708 Z M 24.5 13.2708 C 24.5 13.15 24.402 13.052 24.2812 13.052 L 21.4882 13.052 C 21.3674 13.052 21.2694 13.15 21.2694 13.2708 C 21.2694 13.3916 21.3674 13.4895 21.4882 13.4895 L 24.2812 13.4895 C 24.402 13.4895 24.5 13.3916 24.5 13.2708 Z" stroke-linecap="round"></path>
+</g>
+</svg>

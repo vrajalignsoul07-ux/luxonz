@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import FineJewelry from "@/components/product/FineJewelry";
 import BestSellerSection from "@/components/product/BestSellerSection";
 import { ROUTES } from "@/constants/routes";
 
@@ -15,29 +16,36 @@ interface CollectionPageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function CollectionHero({ params }: CollectionPageProps) {
+async function CollectionContent({ params }: CollectionPageProps) {
   const { slug } = await params;
+  if (slug === "fine-jewelry" || slug === "fine-jewellery") {
+    return <FineJewelry />;
+  }
+
   const title = formatCollectionTitle(slug);
 
   return (
-    <section className="w-full border-b border-ivory-border bg-ivory-soft py-12 text-center sm:py-16">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <nav aria-label="Breadcrumb" className="mb-4 text-[12px] uppercase tracking-[0.14em] text-dark-60">
-          <Link href={ROUTES.home} className="transition-colors hover:text-dark">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-dark">{title}</span>
-        </nav>
+    <>
+      <section className="w-full border-b border-ivory-border bg-ivory-soft py-12 text-center sm:py-16">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <nav aria-label="Breadcrumb" className="mb-4 text-[12px] uppercase tracking-[0.14em] text-dark-60">
+            <Link href={ROUTES.home} className="transition-colors hover:text-dark">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-dark">{title}</span>
+          </nav>
 
-        <h1 className="font-serif text-[32px] font-normal uppercase leading-tight tracking-[0.02em] text-dark sm:text-[42px]">
-          {title}
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl font-[family-name:var(--font-afacad)] text-[16px] leading-relaxed text-dark-70 sm:text-[18px]">
-          Explore our curated {title.toLowerCase()} collection crafted with certified lab-grown diamonds.
-        </p>
-      </div>
-    </section>
+          <h1 className="font-serif text-[32px] font-normal uppercase leading-tight tracking-[0.02em] text-dark sm:text-[42px]">
+            {title}
+          </h1>
+          <p className="mx-auto mt-3 max-w-xl font-[family-name:var(--font-afacad)] text-[16px] leading-relaxed text-dark-70 sm:text-[18px]">
+            Explore our curated {title.toLowerCase()} collection crafted with certified lab-grown diamonds.
+          </p>
+        </div>
+      </section>
+      <BestSellerSection />
+    </>
   );
 }
 
@@ -58,13 +66,9 @@ function CollectionHeroFallback() {
 
 export default function CollectionPage({ params }: CollectionPageProps) {
   return (
-    <>
-      <Suspense fallback={<CollectionHeroFallback />}>
-        <CollectionHero params={params} />
-      </Suspense>
-
-      <BestSellerSection />
-    </>
+    <Suspense fallback={<CollectionHeroFallback />}>
+      <CollectionContent params={params} />
+    </Suspense>
   );
 }
 

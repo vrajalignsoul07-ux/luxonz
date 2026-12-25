@@ -98,7 +98,7 @@ export default function BestSellerSection() {
               >
                 {/* Product Photo Stage */}
                 <div className="relative aspect-square w-full overflow-hidden bg-ivory-surface">
-                  <Link href={item.href} className="block h-full w-full">
+                  <Link href={item.href} className="relative block h-full w-full">
                     <Image
                       src={currentImage}
                       alt={item.imageAlt}

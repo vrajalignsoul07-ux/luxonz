@@ -59,7 +59,7 @@ export default function HeroSection() {
         }`}
       >
         {heroContent.image && (
-          <picture>
+          <picture className="absolute inset-0">
             <source media="(max-width: 749px)" srcSet={ASSETS.HERO.IMAGE_MOBILE} />
             <Image
               src={heroContent.image}
@@ -136,7 +136,7 @@ export default function HeroSection() {
             : "invisible opacity-0 [transition:opacity_0.9s_ease,visibility_0s_0.9s]"
         }`}
       >
-        <picture>
+        <picture className="absolute inset-0">
           <source media="(max-width: 749px)" srcSet={ASSETS.HERO.STUDS_MOBILE} />
           <Image
             src={ASSETS.HERO.STUDS_GIFT}

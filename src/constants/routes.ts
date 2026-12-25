@@ -8,14 +8,14 @@ export const LANDING_ROUTES = {
   diamondsGuide: "/diamonds-guide",
   ourStory: "/our-story",
   ourDiamonds: "/our-diamonds",
-  shop: "/collections/fine-jewellery",
+  shop: "/collections/fine-jewelry",
   shopRings: "/collections/rings",
   shopEarrings: "/collections/earrings",
   shopNecklaces: "/collections/necklaces",
   shopBracelets: "/collections/bracelets",
   shopForHer: "/collections/for-her",
   shopForHim: "/collections/for-him",
-  shopByQuery: (query: string) => `/collections/fine-jewellery?${query}`,
+  shopByQuery: (query: string) => `/collections/fine-jewelry?${query}`,
   category: (slug: string) => `/collections/${slug}`,
 } as const;
 
