@@ -24,10 +24,23 @@ export default function ProductCard({ product, spinning, setSpin }: {
 
   return (
     <article className="font-[family-name:var(--font-albert)] text-[15.5px] leading-[1.3] font-semibold">
-      <div className="relative mb-3.5 aspect-square overflow-hidden rounded-[14px]">
+      <div className="group/photo relative mb-3.5 aspect-square overflow-hidden rounded-[14px]">
         <button type="button" disabled={spinning} className="size-full cursor-pointer object-cover" aria-label={`Preview ${product.name}`} onClick={() => preview.current?.showModal()}>
           <Image src={photo} alt={product.name} width={700} height={700} sizes="(max-width: 599px) 95vw, (max-width: 899px) 50vw, (max-width: 1199px) 33vw, 25vw" className="size-full object-cover" />
         </button>
+        {product.gallery && product.sideImage && metal === 0 && !spinning && (
+          <div className="pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between opacity-0 transition-opacity group-hover/photo:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+            {["Previous", "Next"].map((direction) => (
+              <button key={direction} type="button" aria-label={direction + " photo of " + product.name}
+                className="pointer-events-auto grid size-10 cursor-pointer place-items-center rounded-full bg-white/75 text-[#0a173e] transition-colors hover:bg-white"
+                onClick={() => setSide((current) => !current)}>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d={direction === "Previous" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"} />
+                </svg>
+              </button>
+            ))}
+          </div>
+        )}
         {spinning && sequence && (
           <ProductSpin key={sequence} sequence={sequence} name={product.name} onClose={closeSpin} />
         )}
@@ -43,7 +56,7 @@ export default function ProductCard({ product, spinning, setSpin }: {
             aria-pressed={spinning}
             onClick={() => setSpin(spinning ? null : product.id)}
           >
-            {spinning ? "Close" : <Image src="/images/fine-jewelry/360.svg" alt="" width={63} height={37} unoptimized />}
+            {spinning ? "Close" : <Image src="/icons/360.svg" alt="" width={63} height={37} unoptimized />}
           </button>
         )}
       </div>

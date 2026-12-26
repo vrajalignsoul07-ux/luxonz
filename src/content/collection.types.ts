@@ -11,6 +11,7 @@ export interface CollectionProduct {
   original?: number;
   image: string;
   sideImage?: string;
+  gallery?: boolean;
   finishes: { label: string; image: string; sequence: string | null }[];
   attributes: Selection;
 }
@@ -31,12 +32,13 @@ export interface JewelryCollection {
   banner?: { prefix: string; href: string; label: string };
   items: CollectionProduct[];
   showCount: boolean;
+  pageSize?: number;
   comingSoonStyles?: string[];
   shapeQuery: string;
   shapeLabel: string;
   shapes: string[];
   shapeIcons: Record<string, string>;
-  tabs?: { label: string; value: string; choices: string[] }[];
+  tabs?: { label: string; value: string; choices: string[]; pendingStyles?: string[] }[];
   filters: CollectionFilter[];
   sorting: { key: SortKey; label: string }[];
   empty: { title: string; href: string; action: string; noMatches: string };

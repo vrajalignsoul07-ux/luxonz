@@ -14,7 +14,12 @@ export function initialSelection(collection: JewelryCollection, params: URLSearc
   }
   select("shape", "filter.p.m.custom.shape", choices);
   select("style", "filter.p.m.custom.ring_style", collection.filters.find((filter) => filter.key === "style")?.options ?? []);
+  if (collection.tabs) select("shape", "style", choices);
   select("shape", collection.shapeQuery, choices);
+  const requestedStyle = params.get(collection.shapeQuery);
+  if (requestedStyle && collection.comingSoonStyles?.includes(requestedStyle)) {
+    selected.style = [requestedStyle];
+  }
   for (const filter of collection.filters) select(filter.key, filter.key, filter.options);
   return selected;
 }

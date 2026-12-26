@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCollection, otherCollections } from "@/content/fine-jewelry/collections";
 import CollectionPage from "@/components/product/FineJewelry";
+import LabDiamondsPage from "@/components/product/LabDiamondsPage";
 import BestSellerSection from "@/components/product/BestSellerSection";
 import { ROUTES } from "@/constants/routes";
 
@@ -20,6 +21,7 @@ interface CollectionPageProps {
 
 async function CollectionContent({ params }: CollectionPageProps) {
   const { slug } = await params;
+  if (slug === "diamonds" || slug === "lab-diamonds") return <LabDiamondsPage />;
   const collection = getCollection(slug);
   if (collection) return <CollectionPage collection={collection} />;
   if (!otherCollections.has(slug)) notFound();

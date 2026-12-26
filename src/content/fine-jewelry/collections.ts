@@ -8,31 +8,35 @@ import earrings from "./diamonds-earrings.json";
 import rotations from "./rotations.json";
 import { description, filters, metalOptions, products, shapes, sorting } from "./index";
 
-const folder = "/images/fine-jewelry/";
+const productsRoot = "/images/products/";
 const sequences: Record<string, (string | null)[]> = rotations;
 const colors = [
-  { label: "Yellow Gold", suffix: "" },
-  { label: "White Gold / Platinum", suffix: "-white" },
-  { label: "Rose Gold", suffix: "-rose" },
+  { label: "Yellow Gold", file: "yellow.jpg" },
+  { label: "White Gold / Platinum", file: "white.jpg" },
+  { label: "Rose Gold", file: "rose.jpg" },
 ];
 
 type Source = (typeof engagement | typeof products | typeof rings | typeof earrings | typeof bands)[number];
 
-function product(item: Source, directory = folder): CollectionProduct {
-  const base = directory + item.id;
+function productSlug(id: string, prefix = "") {
+  return id.slice(prefix.length).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replaceAll(" ", "-");
+}
+
+function product(item: Source, category: string, prefix = ""): CollectionProduct {
+  const base = `${productsRoot}${category}/${productSlug(item.id, prefix)}/`;
   const variants = "variants" in item ? item.variants : sequences[item.id] ?? [];
   // A null sequence still has a finish photo, but no interactive rotation.
   const finishes = (!("hasMetal" in item) || item.hasMetal) ? variants.map((sequence, index) => ({
     label: colors[index].label,
-    image: base + colors[index].suffix + ".jpg",
+    image: base + colors[index].file,
     sequence,
   })) : [];
   const cuts = "shape" in item ? [item.shape] : "shapes" in item ? item.shapes : item.styles;
   return {
     id: item.id, name: item.name, price: item.price, original: item.original,
-    ...("date" in item ? { date: item.date } : { newestRank: item.newestRank }),
-    image: base + ".jpg",
-    sideImage: "alternate" in item && item.alternate ? base + "-side.jpg" : undefined,
+    ...("newestRank" in item ? { newestRank: item.newestRank } : { date: item.date }),
+    image: base + "yellow.jpg",
+    sideImage: "alternate" in item && item.alternate ? base + "side.jpg" : undefined,
     finishes,
     attributes: {
       shape: cuts.filter(Boolean).map((cut) =>
@@ -51,8 +55,11 @@ type Definition = Pick<JewelryCollection, "title" | "description" | "items"> &
     labels?: Partial<Record<Exclude<FilterKey, "shape">, string>>;
   };
 
-const icons = new Map([...shapes, ...bandStyles, ...metalOptions.map(({ label }) => label), "Hidden Halo", "Side Stone", "Solitaire",
-  "Three Stone", "Vintage"].map((name) => [name, folder + slug(name) + ".svg"]));
+const icons = new Map([
+  ...shapes.map((name) => [name, `/icons/diamond-shapes/${slug(name)}.svg`] as const),
+  ...metalOptions.map(({ label }) => [label, `/icons/metal-types/${slug(label)}.svg`] as const),
+  ...[...bandStyles, "Hidden Halo", "Side Stone", "Solitaire", "Three Stone", "Vintage"].map((name) => [name, `/icons/ring-styles/${slug(name)}.svg`] as const),
+]);
 
 function configure({ labels = {}, ...config }: Definition): JewelryCollection {
   const values = (key: FilterKey) => [...new Set(config.items.flatMap((item) => item.attributes[key] ?? []))];
@@ -98,40 +105,45 @@ function comingSoon(title: string, description: string): Definition {
 const banner = (prefix: string) => ({ prefix, href: ROUTES.category("engagement-rings"), label: "Shop engagement rings" });
 const { metal, carat } = filters;
 const earringFilters = { carat, metal, style: "Earring Style" };
-const earringProducts = earrings.map((item) => product(item));
+const earringProducts = earrings.map((item) => product(item, "fine-jewelry", "diamonds-"));
+const pendingBandStyles = ["Classic", "Diamonds", "Designer"];
 const definitions: [string, Definition][] = [
   ["engagement-rings", {
     title: "Engagement Rings",
     comingSoonStyles: ["Halo"],
     description: "Explore Luxonz lab-grown diamond engagement rings in 14k or 18k gold and platinum. Discover classic solitaires, hidden halos and pavé settings. Choose a diamond shape or browse by ring style to find your favorite design.",
-    items: engagement.map((item) => product(item)),
-    banner: banner("/images/fine-jewelry/engagement-"),
+    items: engagement.map((item) => product(item, "engagement-rings", "engagement-")),
+    banner: banner("/images/banners/engagement-"),
     labels: { carat, metal, style: filters.style },
   }],
   ["fine-jewelry", {
-    title: "Fine Jewelry", description, items: products.map((item) => product(item)), labels: filters,
-    layout: "standard", showCount: false,
+    title: "Fine Jewelry", description, items: products.map((item) => product(item, "fine-jewelry")), labels: filters,
+    layout: "standard", pageSize: 12,
   }],
   ["wedding-band", {
-    title: "Wedding Band", description: bandDescription, items: bands.map((item) => product(item, "/images/wedding-band/")),
-    layout: "tabbed", showCount: false, banner: banner("/images/wedding-band/"),
-    shapeQuery: "style", shapeLabel: "Band style", shapes: bandStyles,
+    title: "Wedding Band", description: bandDescription, items: bands.map((item) => ({
+      ...product(item, "wedding-bands"), gallery: true,
+    })),
+    layout: "tabbed", showCount: true,
+    banner: { prefix: "/images/banners/wedding-band-", href: ROUTES.category("wedding-band"), label: "Shop wedding bands" },
+    comingSoonStyles: pendingBandStyles,
+    shapeQuery: "filter.p.m.custom.wedding_shape", shapeLabel: "Band style", shapes: bandStyles,
     labels: { carat, metal },
     tabs: [
       { value: "her", label: "For Her", choices: bandStyles },
-      { value: "him", label: "For Him", choices: ["Solid"] },
+      { value: "him", label: "For Him", choices: ["Solid"], pendingStyles: pendingBandStyles },
     ],
   }],
   ["anniversary-rings", {
     title: "Anniversary Rings",
     description: "Mark an anniversary with a Luxonz lab-grown diamond ring. Choose a delicate band to stack beside your wedding ring, a five-stone design to celebrate a milestone, or an eternity ring with diamonds all the way around. Explore round, oval, emerald and marquise cuts in gold and platinum.",
-    items: rings.map((item) => product(item)),
+    items: rings.map((item) => product(item, "anniversary-rings", "anniversary-")),
     labels: { carat, metal, style: filters.style },
   }],
   ["diamonds-earrings", {
     title: "Diamonds Earrings",
     description: "",
-    banner: banner("/images/fine-jewelry/earrings-"),
+    banner: banner("/images/banners/earrings-"),
     items: earringProducts,
     labels: earringFilters,
   }],
@@ -159,6 +171,6 @@ export function getCollection(slug: string) {
 
 // Existing links outside the Fine Jewelry catalog use the original generic template.
 export const otherCollections = new Set([
-  "rings", "earrings", "bracelets", "for-her", "for-him", "diamonds",
+  "rings", "earrings", "bracelets", "for-her", "for-him",
   "eternities", "stud-earrings", "tennis-bracelets",
 ]);

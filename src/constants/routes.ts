@@ -1,10 +1,15 @@
+const labDiamonds = "/collections/lab-diamonds?view=lab-diamonds&mode=diamond";
+
 export const LANDING_ROUTES = {
   home: "/",
+  customEngagementRings: "/pages/custom-engagement-rings",
   virtualAppointment: "/virtual-appointment",
   contact: "/contact-us",
   faq: "/faq",
   blog: "/blog",
   wishlist: "/wishlist",
+  education: "/blogs/diamonds-education",
+  ringEducation: "/blogs/engagement-rings-education",
   diamondsGuide: "/diamonds-guide",
   ourStory: "/our-story",
   ourDiamonds: "/our-diamonds",
@@ -15,6 +20,11 @@ export const LANDING_ROUTES = {
   shopBracelets: "/collections/bracelets",
   shopForHer: "/collections/for-her",
   shopForHim: "/collections/for-him",
+  labDiamonds,
+  diamondFilter: (key: "shape" | "color", value: string) =>
+    labDiamonds + "&" + new URLSearchParams({ [key]: value }).toString(),
+  weddingFilter: (style: string) =>
+    "/collections/wedding-band?sort_by=best-selling&filter.p.m.custom.wedding_shape=" + encodeURIComponent(style),
   engagementFilter: (key: "shape" | "ring_style", value: string) =>
     "/collections/engagement-rings?sort_by=manual&filter.p.m.custom." + key + "=" + encodeURIComponent(value),
   shopByQuery: (query: string) => `/collections/fine-jewelry?${query}`,

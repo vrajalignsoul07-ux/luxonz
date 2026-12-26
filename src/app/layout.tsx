@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import NewsletterSection from "@/components/home/NewsletterSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { siteConfig } from "@/config/site.config";
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AnnouncementBar />
           <Header />
           <main className="flex-1">{children}</main>
+          <NewsletterSection />
           <Footer />
         </div>
       </body>

@@ -13,9 +13,11 @@ function CollectionEmptyState({ collection }: { collection: JewelryCollection })
   );
 }
 
-export default function ProductGrid({ collection, visible, spin, setSpin }: {
+export default function ProductGrid({ collection, visible, total, onLoadMore, spin, setSpin }: {
   collection: JewelryCollection;
   visible: JewelryCollection["items"];
+  total: number;
+  onLoadMore: () => void;
   spin: string | null;
   setSpin: (id: string | null) => void;
 }) {
@@ -26,7 +28,17 @@ export default function ProductGrid({ collection, visible, spin, setSpin }: {
         {visible.map((product) => <ProductCard key={product.id} product={product} spinning={spin === product.id} setSpin={setSpin} />)}
       </div>
       {collection.showCount && (
-        <p className="pt-[53px] text-center">Showing {visible.length} of {collection.items.length} products</p>
+        <div className="mt-[60px] text-center">
+          <p role="status" className="text-sm leading-[27px] text-[#666]">
+            Showing {visible.length} of {total} products
+          </p>
+          {visible.length < total && (
+            <button type="button" onClick={onLoadMore}
+              className="mt-[15px] h-[46px] cursor-pointer rounded-full bg-[#0a173e] px-10 font-[Arial] text-sm font-semibold text-white uppercase transition-colors hover:bg-[#182c60]">
+              Load More
+            </button>
+          )}
+        </div>
       )}
     </>
   );

@@ -38,7 +38,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     date: "Dec 12, 2026",
     avatarInitial: "A",
     avatarBg: "bg-[#0F766E]",
-    image: "/images/bestsellers/bellave-front.webp",
+    image: "/images/products/fine-jewelry/bellave/bestseller-front.webp",
     imageAlt: "Oval diamond ring inside velvet box",
     quote:
       "Absolutely obsessed with the ring! It's perfect and everything that I was looking for in a forever piece.",
@@ -47,7 +47,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     id: "stephanie",
     author: "stephanie",
     date: "Dec 8, 2026",
-    image: "/images/bestsellers/orissia-front.webp",
+    image: "/images/products/fine-jewelry/orissia/bestseller-front.webp",
     imageAlt: "Yellow gold diamond ring close-up",
     quote:
       "Beautifully made, craftsmanship and quality are beyond and the custom process felt effortless.",
@@ -56,7 +56,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     id: "gemma",
     author: "Gemma",
     date: "Dec 5, 2026",
-    image: "/images/bestsellers/eveloria-front.webp",
+    image: "/images/products/fine-jewelry/eveloria/bestseller-front.webp",
     imageAlt: "Round solitaire diamond ring",
     quote: "Amazing thank you ! Would recommend",
   },
@@ -82,7 +82,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     id: "jenny",
     author: "Jenny",
     date: "Nov 18, 2026",
-    image: "/images/bestsellers/galissea-front.webp",
+    image: "/images/products/fine-jewelry/galissea/bestseller-front.webp",
     imageAlt: "Oval diamond engagement ring on marble",
     quote:
       "I am absolutely in love with this ring. It was a thorough process of research and I'm so glad I chose this.",

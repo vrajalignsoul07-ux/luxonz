@@ -29,7 +29,7 @@ export default function CollectionHeader({ collection, children }: {
           </picture>
         </Link>
       )}
-      <div className={!collection.items.length ? "mx-auto max-w-[1600px] px-2 pt-[15px] pb-10 min-[750px]:px-5 min-[750px]:pt-10" : compact ? "mx-auto max-w-[1600px] px-2 pt-[15px] pb-10 min-[750px]:px-5 min-[750px]:pt-10 min-[750px]:pb-[60px]" : "mx-auto max-w-[1600px] px-5 pt-[26px] pb-[60px]"}>
+      <div className={!collection.items.length ? "mx-auto max-w-[1600px] px-2 pt-[15px] pb-10 min-[750px]:px-5 min-[750px]:pt-10" : compact ? "mx-auto max-w-[1600px] px-2 pt-[15px] pb-10 min-[750px]:px-5 min-[750px]:pt-10 min-[750px]:pb-[60px]" : "mx-auto max-w-[1600px] px-5 pt-[26px] pb-10"}>
         <Breadcrumb label={collection.breadcrumb} compact={compact} />
         <h1 className={`text-center font-serif text-[32px] font-normal leading-none min-[900px]:text-[42px] ${compact ? "mt-5 mb-[15px] text-[#111] max-[750px]:mt-[13px] max-[750px]:mb-2.5 max-[750px]:text-[27px]" : "mt-5 mb-4 text-black"}`}>{title}</h1>
         {intro && <p className={`text-center text-[16px] leading-[1.6] min-[900px]:text-[18px] ${compact ? "text-[#666] max-[750px]:text-[13px] max-[750px]:leading-[1.5]" : "text-[#54617b] max-[769px]:mb-6"} ${tabbed ? "mb-10 max-[750px]:mb-5" : compact ? "max-[769px]:mb-5" : ""}`}>{intro}</p>}

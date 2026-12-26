@@ -3,77 +3,77 @@
 /* Exact Luxumoon Self-Hosted Font Faces */
 @font-face {
   font-family: "Superior Title";
-  src: url("/fonts/SuperiorTitle-Regular.woff2") format("woff2");
+  src: url("/fonts/superior-title-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Superior Title";
-  src: url("/fonts/SuperiorTitle-Medium.woff2") format("woff2");
+  src: url("/fonts/superior-title-medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "AfacadFlux";
-  src: url("/fonts/AfacadFlux-Regular.woff2") format("woff2");
+  src: url("/fonts/afacad-flux-regular.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  src: url("/fonts/poppins-regular.woff2") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  src: url("/fonts/poppins-bold.woff2") format("woff2");
   font-weight: 600 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-BoldItalic.woff2") format("woff2");
+  src: url("/fonts/poppins-bold-italic.woff2") format("woff2");
   font-weight: 600 800;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Assistant";
-  src: url("/fonts/Assistant-Regular.woff2") format("woff2");
+  src: url("/fonts/assistant-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Albert Sans";
-  src: url("/fonts/AlbertSans.woff2") format("woff2");
+  src: url("/fonts/albert-sans.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cormorant Garamond";
-  src: url("/fonts/CormorantGaramond.woff2") format("woff2");
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Bodoni Moda";
-  src: url("/fonts/BodoniModa-Regular.woff2") format("woff2");
+  src: url("/fonts/bodoni-moda-regular.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Bodoni Moda";
-  src: url("/fonts/BodoniModa-Italic.woff2") format("woff2");
+  src: url("/fonts/bodoni-moda-italic.woff2") format("woff2");
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;

@@ -13,19 +13,25 @@ export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProp
   const isSymmetric = section.layout === "symmetric";
   const isCatalog = section.layout === "catalog";
 
-  if (section.key === "fine-jewelry") {
+  const wedding = section.key === "wedding-rings";
+  const education = section.key === "education";
+  const twoColumns = wedding || education;
+  if (section.key === "fine-jewelry" || twoColumns) {
     return (
-      <div role="region" aria-label="Fine Jewelry menu" className="animate-mega-menu flex justify-between bg-white font-[family-name:var(--font-albert)] shadow-[0_20px_40px_rgba(0,0,0,0.07)]">
-        <div className="grid w-[57.8%] max-w-[760px] grid-cols-3 py-[22px] pl-6 xl:pl-10">
+      <div role="region" aria-label={section.label + " menu"} className="animate-mega-menu flex justify-between bg-white font-[family-name:var(--font-albert)] shadow-[0_20px_40px_rgba(0,0,0,0.07)]">
+        <div className={twoColumns ? "grid w-[55%] max-w-[520px] grid-cols-2 py-[22px] pl-6 xl:pl-10" : "grid w-[57.8%] max-w-[760px] grid-cols-3 py-[22px] pl-6 xl:pl-10"}>
           {section.columns.map((column) => (
             <div key={column.heading}>
               <h3 className="mb-[26px] text-[13px] leading-5 font-semibold tracking-[2.6px] text-[#956521] uppercase">
-                {column.heading}
+                {column.headingHref ? (
+                  <Link href={column.headingHref} onClick={onNavigate}>{column.heading}</Link>
+                ) : column.heading}
               </h3>
-              <ul className="space-y-3">
+              <ul className={wedding ? "space-y-4" : "space-y-3"}>
                 {column.links.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} onClick={onNavigate} className="block px-3 py-1.5 text-[15.5px] leading-[18px] font-medium tracking-[0.6px] text-[#0a173e] no-underline transition-[color,translate] duration-200 ease-[ease] hover:translate-x-[3px] hover:text-[#8a6a35] focus-visible:text-[#8a6a35] motion-reduce:transition-none">
+                    <Link href={item.href} onClick={onNavigate} className="flex items-center gap-[19px] px-3 py-1.5 text-[15.5px] leading-[18px] font-medium tracking-[0.6px] text-[#0a173e] no-underline transition-[color,translate] duration-200 ease-[ease] hover:translate-x-[3px] hover:text-[#8a6a35] focus-visible:text-[#8a6a35] motion-reduce:transition-none">
+                      {wedding && <Image src={"/icons/ring-styles/" + slug(item.label) + ".svg"} width={30} height={30} alt="" className="size-[30px] object-contain" />}
                       {item.label}
                     </Link>
                   </li>
@@ -34,9 +40,13 @@ export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProp
             </div>
           ))}
         </div>
-        <Link href={section.feature.ctaHref} onClick={onNavigate} className="w-[42.2%] max-w-[641px]">
-          <Image src={section.feature.image} alt="Shop Fine Jewelry" width={1053} height={575} className="h-full w-full object-cover" unoptimized />
-        </Link>
+        {education ? (
+          <Image src={section.feature.image} alt={section.feature.imageAlt} width={525} height={350} className="h-[350px] w-[45%] max-w-[525px] object-cover" unoptimized />
+        ) : (
+          <Link href={section.feature.ctaHref} onClick={onNavigate} className={wedding ? "h-[350px] w-[45%] max-w-[525px]" : "w-[42.2%] max-w-[641px]"}>
+            <Image src={section.feature.image} alt={section.feature.imageAlt} width={1053} height={575} className="h-full w-full object-cover" unoptimized />
+          </Link>
+        )}
       </div>
     );
   }
@@ -48,43 +58,32 @@ export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProp
         aria-label={`${section.label} menu`}
         className="animate-mega-menu max-h-[calc(100dvh-var(--announcement-height)-146px)] overflow-y-auto bg-white font-[family-name:var(--font-albert)]"
       >
-        <div className="mx-auto grid max-w-[1176px] grid-cols-[588fr_408fr] gap-[clamp(16px,3vw,44px)] px-6 pb-[7px] pt-[10px] min-[1176px]:pl-[102px] min-[1176px]:pr-[34px]">
+        <div className="mx-auto grid max-w-[1176px] grid-cols-[560fr_380fr] gap-[clamp(24px,4vw,72px)] px-6 pt-2 pb-5 min-[1176px]:pl-[102px] min-[1176px]:pr-[62px]">
           {section.columns.map((column) => (
             <div key={column.heading}>
-              <h3 className="mb-5 font-[family-name:var(--font-albert)] text-[13px] font-semibold uppercase leading-[20px] tracking-[2.6px] text-[#956521]">
-                {column.heading}
+              <h3 className="mb-5 text-[13px] font-semibold uppercase leading-[23.4px] tracking-[2.6px] text-[#8a6a35]">
+                <Link href={column.headingHref ?? section.feature.ctaHref} onClick={onNavigate} className="block">{column.heading}</Link>
               </h3>
               <ul
                 className={
                   column.threeColumns
-                    ? "grid grid-cols-3 gap-y-3"
-                    : "grid grid-cols-2 gap-y-3"
+                    ? "grid grid-cols-3 gap-x-7 gap-y-[26px]"
+                    : "grid grid-cols-2 gap-x-7 gap-y-[26px]"
                 }
               >
-                {column.links.map((item, idx) => (
+                {column.links.map((item) => (
                   <li key={`${column.heading}-${item.label}`}>
                     <Link
                       href={item.href}
                       onClick={onNavigate}
-                      className="group flex items-center gap-3 px-2 py-[14px] font-[family-name:var(--font-albert)] text-[15px] font-medium leading-[18px] tracking-[0.6px] text-[var(--color-dark)] hover:text-[#956521] focus-visible:text-[#956521] min-[1176px]:px-[14px]"
+                      prefetch={false}
+                      className="flex items-center gap-3 px-3 pt-3 text-[15.5px] font-medium leading-[18px] tracking-[0.6px] text-[#0a173e] transition-[color,translate] duration-200 ease-[ease] hover:translate-x-[3px] hover:text-[#8a6a35] focus-visible:text-[#8a6a35] motion-reduce:transition-none"
                     >
-                      {item.diamondShape && (
-                        <DiamondShapeIcon
-                          shape={item.diamondShape}
-                          className={`h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110 ${
-                            column.threeColumns && idx >= 10
-                              ? "scale-100 text-[var(--color-dark)]"
-                              : "scale-[0.85] text-[#222]"
-                          }`}
-                        />
-                      )}
-                      {item.gemColor && (
-                        <ColoredDiamondIcon
-                          color={item.gemColor}
-                          className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110"
-                        />
-                      )}
-                      <span className="max-w-[100px]">{item.label}</span>
+                      <span className="grid size-[30px] shrink-0 place-items-center">
+                        {item.diamondShape && <DiamondShapeIcon shape={item.diamondShape} className="size-7" />}
+                        {item.gemColor && <ColoredDiamondIcon color={item.gemColor} className="size-7" />}
+                      </span>
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 ))}
@@ -110,7 +109,7 @@ export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProp
                 <li key={item.label}>
                   <Link href={item.href} onClick={onNavigate} prefetch={false}
                     className="flex min-h-[63px] items-center gap-2 text-[14px] leading-5 font-medium tracking-[0.6px] text-[#0a173e] transition duration-200 hover:translate-x-[3px] hover:text-[#996b27] focus-visible:text-[#996b27] xl:gap-[21px] xl:pl-3 xl:text-[15.5px]">
-                    <Image src={"/images/fine-jewelry/" + slug(item.label) + ".svg"} width={28} height={28} alt="" className="size-7 shrink-0 object-contain" />
+                    <Image src={`/icons/${item.diamondShape ? "diamond-shapes" : "ring-styles"}/${slug(item.label)}.svg`} width={28} height={28} alt="" className="size-7 shrink-0 object-contain" />
                     {item.label}
                   </Link>
                 </li>

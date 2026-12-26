@@ -44,7 +44,7 @@ export default function YourRingBanner() {
           </p>
 
           <Link
-            href={ROUTES.category("engagement-rings")}
+            href={ROUTES.customEngagementRings}
             className="group mt-[22px] inline-flex items-center gap-2 rounded-full px-[22px] py-2.5 font-sans text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.14em] text-burgundy-dark transition-[filter] duration-200 hover:brightness-105"
             style={{
               background:
