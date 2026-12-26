@@ -105,7 +105,7 @@ export default function CollectionFilters({ selected, onChange, sort, onSort, au
             </button>
             <div className={`grid bg-white max-[769px]:px-0.5 max-[769px]:pb-[18px] max-[769px]:inert:hidden min-[769px]:absolute min-[769px]:top-full min-[769px]:z-[100] min-[769px]:mt-2 min-[769px]:rounded-[14px] min-[769px]:border min-[769px]:border-[#e7e3d8] min-[769px]:shadow-[0_18px_40px_rgba(10,23,62,0.14)] min-[769px]:transition-[opacity,visibility,translate] min-[769px]:duration-300 min-[769px]:ease-[cubic-bezier(0.16,1,0.3,1)] min-[769px]:inert:invisible min-[769px]:inert:-translate-y-2 min-[769px]:inert:opacity-0 ${
               key === "sort" ? "grid-cols-1 right-0 min-[769px]:w-[210px] min-[769px]:p-2" : "gap-2 min-[769px]:w-[300px] min-[769px]:p-[15px]"
-            } ${key === "carat" || key === "style" ? "grid-cols-4" : key === "sort" ? "" : "grid-cols-3"} ${key === "wedding" ? "max-[816px]:right-0" : ""}`} role="group" aria-label={filter.label} inert={open !== key}>
+            } ${key === "carat" ? "grid-cols-4" : key === "sort" ? "" : "grid-cols-3"} ${key === "wedding" ? "max-[816px]:right-0" : ""}`} role="group" aria-label={filter.label} inert={open !== key}>
               {filter.options.map((value) => (
                 <button
                   key={value}

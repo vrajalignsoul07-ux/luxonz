@@ -53,6 +53,8 @@ function product(item: Source, category: string, prefix = ""): CollectionProduct
 type Definition = Pick<JewelryCollection, "title" | "description" | "items"> &
   Partial<Omit<JewelryCollection, "filters" | "items" | "title" | "description">> & {
     labels?: Partial<Record<Exclude<FilterKey, "shape">, string>>;
+    showAllShapes?: boolean;
+    filterOptions?: Partial<Record<Exclude<FilterKey, "shape">, string[]>>;
   };
 
 const icons = new Map([
@@ -64,7 +66,9 @@ const icons = new Map([
 function configure({ labels = {}, ...config }: Definition): JewelryCollection {
   const values = (key: FilterKey) => [...new Set(config.items.flatMap((item) => item.attributes[key] ?? []))];
   const available = values("shape");
-  const choices = (config.shapes ?? shapes).filter((name) => available.includes(name));
+  const choices = config.showAllShapes
+    ? (config.shapes ?? shapes)
+    : (config.shapes ?? shapes).filter((name) => available.includes(name));
   const iconMap = (names: string[]) => Object.fromEntries(names.flatMap((name) => {
     const icon = icons.get(name);
     return icon ? [[name, icon]] : [];
@@ -84,7 +88,7 @@ function configure({ labels = {}, ...config }: Definition): JewelryCollection {
     shapes: choices,
     shapeIcons: config.shapeIcons ?? iconMap(choices),
     filters: (Object.keys(labels) as (keyof typeof labels)[]).map((key) => {
-      const available = options(key);
+      const available = config.filterOptions?.[key] ?? options(key);
       const metals = key === "metal" ? metalOptions.filter(({ finish, label }) =>
         available.includes(finish) || available.includes(label)
       ) : [];
@@ -118,7 +122,11 @@ const definitions: [string, Definition][] = [
   }],
   ["fine-jewelry", {
     title: "Fine Jewelry", description, items: products.map((item) => product(item, "fine-jewelry")), labels: filters,
-    layout: "standard", pageSize: 12,
+    layout: "standard", pageSize: 12, showAllShapes: true,
+    filterOptions: {
+      style: ["Band", "Eternity", "Hidden Halo", "Nature", "Pave", "Side Stone", "Solitaire", "Three Stone", "Vintage"],
+      wedding: bandStyles,
+    },
   }],
   ["wedding-band", {
     title: "Wedding Band", description: bandDescription, items: bands.map((item) => ({

@@ -4,24 +4,24 @@ import { ROUTES } from "@/constants/routes";
 const JEWELRY_LINKS = [
   { label: "Engagement Rings", href: ROUTES.category("engagement-rings") },
   { label: "Wedding Bands", href: ROUTES.category("wedding-bands") },
-  { label: "Earrings", href: ROUTES.shopByQuery("category=earrings") },
-  { label: "Necklaces", href: ROUTES.shopByQuery("category=necklaces") },
+  { label: "Earrings", href: ROUTES.category("diamonds-earrings") },
+  { label: "Necklaces", href: ROUTES.category("necklaces") },
 ] as const;
 
 const ABOUT_LINKS = [
   { label: "About Us", href: ROUTES.ourStory },
   { label: "Contact Us", href: ROUTES.contact },
-  { label: "Education", href: ROUTES.blog },
+  { label: "Education", href: ROUTES.education },
   { label: "FAQs", href: ROUTES.faq },
 ] as const;
 
 const SUPPORT_LINKS = [
-  { label: "Terms of Service", href: ROUTES.contact },
-  { label: "Privacy Policy", href: ROUTES.contact },
-  { label: "Shipping Policy", href: ROUTES.contact },
-  { label: "Return & Refund Policy", href: ROUTES.contact },
-  { label: "Lifetime Warranty Policy", href: ROUTES.contact },
-  { label: "Ring Size Policy", href: ROUTES.contact },
+  { label: "Terms of Service", href: ROUTES.policy("terms-of-service") },
+  { label: "Privacy Policy", href: ROUTES.policy("privacy-policy") },
+  { label: "Shipping Policy", href: ROUTES.policy("shipping-policy") },
+  { label: "Return & Refund Policy", href: ROUTES.policy("return-and-refund-policy") },
+  { label: "Lifetime Warranty Policy", href: ROUTES.policy("lifetime-warranty-policy") },
+  { label: "Ring Size Policy", href: ROUTES.policy("ring-size-policy") },
 ] as const;
 
 const PAYMENT_BADGES = [
