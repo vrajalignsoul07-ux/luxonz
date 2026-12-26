@@ -1,3 +1,4 @@
+import { slug } from "@/lib/collections";
 import Image from "next/image";
 import Link from "next/link";
 import type { MegaMenuSection } from "@/content/landing.types";
@@ -11,6 +12,34 @@ interface MegaMenuPanelProps {
 export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProps) {
   const isSymmetric = section.layout === "symmetric";
   const isCatalog = section.layout === "catalog";
+
+  if (section.key === "fine-jewelry") {
+    return (
+      <div role="region" aria-label="Fine Jewelry menu" className="animate-mega-menu flex justify-between bg-white font-[family-name:var(--font-albert)] shadow-[0_20px_40px_rgba(0,0,0,0.07)]">
+        <div className="grid w-[57.8%] max-w-[760px] grid-cols-3 py-[22px] pl-6 xl:pl-10">
+          {section.columns.map((column) => (
+            <div key={column.heading}>
+              <h3 className="mb-[26px] text-[13px] leading-5 font-semibold tracking-[2.6px] text-[#956521] uppercase">
+                {column.heading}
+              </h3>
+              <ul className="space-y-3">
+                {column.links.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} onClick={onNavigate} className="block px-3 py-1.5 text-[15.5px] leading-[18px] font-medium tracking-[0.6px] text-[#0a173e] no-underline transition-[color,translate] duration-200 ease-[ease] hover:translate-x-[3px] hover:text-[#8a6a35] focus-visible:text-[#8a6a35] motion-reduce:transition-none">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link href={section.feature.ctaHref} onClick={onNavigate} className="w-[42.2%] max-w-[641px]">
+          <Image src={section.feature.image} alt="Shop Fine Jewelry" width={1053} height={575} className="h-full w-full object-cover" unoptimized />
+        </Link>
+      </div>
+    );
+  }
 
   if (isCatalog) {
     return (
@@ -68,144 +97,30 @@ export default function MegaMenuPanel({ section, onNavigate }: MegaMenuPanelProp
   }
 
   if (isSymmetric) {
-    const leftColumn = section.columns[0];
-    const rightColumns = section.columns.slice(1);
-
     return (
-      <div
-        role="region"
-        aria-label={`${section.label} menu`}
-        className="animate-mega-menu relative z-40 w-full border-x border-b border-dark-20 bg-surface font-[family-name:var(--font-albert)] shadow-[0_24px_48px_-20px_rgba(11,25,62,0.18)]"
-      >
-        {/* Luxumoon 3-Zone Symmetric Centered Photo Card Layout */}
-        <div className="grid grid-cols-[minmax(260px,1fr)_minmax(340px,1.25fr)_minmax(270px,1fr)] items-stretch gap-8 px-8 py-9 xl:gap-12 xl:px-12">
-          {/* Left Zone: Rings by Shape (2-column grid with faceted diamond sketches) */}
-          {leftColumn && (
-            <div className="min-w-0">
-              {leftColumn.headingHref ? (
-                <Link
-                  href={leftColumn.headingHref}
-                  onClick={onNavigate}
-                  className="mb-6 inline-block text-[12px] font-semibold uppercase tracking-[0.18em] text-gold transition-colors hover:text-dark xl:text-[13px]"
-                >
-                  {leftColumn.heading}
-                </Link>
-              ) : (
-                <h3 className="mb-6 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold xl:text-[13px]">
-                  {leftColumn.heading}
-                </h3>
-              )}
-
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                {leftColumn.links.map((item) => (
-                  <li key={`${leftColumn.heading}-${item.label}`}>
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      className="group flex items-center gap-3 py-1.5 text-[15.5px] font-medium leading-[18px] tracking-[0.6px] text-dark transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold"
-                    >
-                      {item.diamondShape && (
-                        <DiamondShapeIcon
-                          shape={item.diamondShape}
-                          className="h-[25px] w-[25px] shrink-0 text-dark transition-all duration-200 group-hover:scale-110 group-hover:text-gold group-focus-visible:scale-110 group-focus-visible:text-gold"
-                        />
-                      )}
-                      <span className="whitespace-nowrap">{item.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Center Zone: Large Rounded Editorial Photo Card (matching screenshot) */}
-          <Link
-            href={section.feature.ctaHref}
-            onClick={onNavigate}
-            className="group relative flex min-h-[320px] w-full flex-col justify-start overflow-hidden rounded-2xl border border-gold/25 bg-ivory-surface p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 xl:min-h-[350px] xl:p-9"
-          >
-            <Image
-              src={section.feature.image}
-              alt={section.feature.imageAlt}
-              fill
-              sizes="40vw"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            {/* Soft top-left warm burgundy scrim for crisp serif title legibility */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-wine-deep/65 via-burgundy-dark/20 to-transparent"
-            />
-
-            {/* Top-left Editorial Uppercase Serif Overlay Title + Micro Tagline */}
-            <div className="relative z-10 text-surface">
-              <p className="font-serif text-[34px] font-normal uppercase leading-[0.95] tracking-[0.04em] xl:text-[44px]">
-                {section.key === "diamonds" ? "CERTIFIED" : "ENGAGEMENT"}
-              </p>
-              <div className="mt-1 flex items-center gap-4">
-                <p className="font-serif text-[34px] font-normal uppercase leading-[0.95] tracking-[0.04em] xl:text-[44px]">
-                  {section.key === "diamonds" ? "DIAMONDS" : "RINGS"}
-                </p>
-                <p className="max-w-[140px] text-[11px] font-normal leading-snug tracking-[0.02em] text-cream-90 xl:text-xs">
-                  {section.key === "diamonds"
-                    ? "Selected for fire, clarity & brilliance"
-                    : "Where a moment becomes forever"}
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          {/* Right Zone: Rings By Metal (glossy circles) + Highlights */}
-          <div className="flex min-w-0 flex-col justify-start gap-8">
-            {rightColumns.map((column) => (
-              <div key={column.heading}>
-                {column.headingHref ? (
-                  <Link
-                    href={column.headingHref}
-                    onClick={onNavigate}
-                    className="mb-5 inline-block text-[12px] font-semibold uppercase tracking-[0.18em] text-gold transition-colors hover:text-dark xl:text-[13px]"
-                  >
-                    {column.heading}
+      <div role="region" aria-label={section.label + " menu"}
+        className="animate-mega-menu grid grid-cols-[minmax(260px,290px)_minmax(320px,480px)_minmax(260px,290px)] justify-center gap-x-4 bg-white px-4 pt-[18px] pb-6 font-[family-name:var(--font-albert)] shadow-[0_24px_48px_-20px_rgba(11,25,62,0.18)] xl:gap-x-7">
+        {section.columns.map((column, index) => (
+          <div key={column.heading} className={index ? "col-start-3 row-start-1 pt-2" : "col-start-1 row-start-1 pt-2"}>
+            <h3 className="mb-[18px] text-[13px] font-semibold tracking-[0.18em] text-[#996b27] uppercase">
+              {column.headingHref ? <Link href={column.headingHref} onClick={onNavigate}>{column.heading}</Link> : column.heading}
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-2 xl:gap-x-5">
+              {column.links.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} onClick={onNavigate} prefetch={false}
+                    className="flex min-h-[63px] items-center gap-2 text-[14px] leading-5 font-medium tracking-[0.6px] text-[#0a173e] transition duration-200 hover:translate-x-[3px] hover:text-[#996b27] focus-visible:text-[#996b27] xl:gap-[21px] xl:pl-3 xl:text-[15.5px]">
+                    <Image src={"/images/fine-jewelry/" + slug(item.label) + ".svg"} width={28} height={28} alt="" className="size-7 shrink-0 object-contain" />
+                    {item.label}
                   </Link>
-                ) : (
-                  <h3 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold xl:text-[13px]">
-                    {column.heading}
-                  </h3>
-                )}
-
-                <ul
-                  className={
-                    column.twoColumns
-                      ? "grid grid-cols-2 gap-x-3 gap-y-1.5"
-                      : "flex flex-col gap-1.5"
-                  }
-                >
-                  {column.links.map((item) => (
-                    <li key={`${column.heading}-${item.label}`}>
-                      <Link
-                        href={item.href}
-                        onClick={onNavigate}
-                        className="group flex items-center gap-2.5 py-1.5 text-[14.5px] font-medium leading-[1.25] tracking-[0.02em] text-dark transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:text-gold xl:text-[15px]"
-                      >
-                        {(item.swatchGradient || item.swatchColor) && (
-                          <span
-                            aria-hidden="true"
-                            style={{
-                              background: item.swatchGradient ?? item.swatchColor,
-                            }}
-                            className="h-[22px] w-[22px] shrink-0 rounded-full border border-dark-20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.85),0_1px_2px_rgba(11,25,62,0.12)] transition-transform duration-200 group-hover:scale-110 group-hover:border-gold group-focus-visible:scale-110 group-focus-visible:border-gold"
-                          />
-                        )}
-                        <span>{item.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
+        <Link href={section.feature.ctaHref} onClick={onNavigate} className="col-start-2 row-start-1 h-[330px] overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(11,25,62,0.12)]">
+          <Image src={section.feature.image} alt={section.feature.imageAlt} width={840} height={560} className="size-full object-cover" unoptimized />
+        </Link>
       </div>
     );
   }

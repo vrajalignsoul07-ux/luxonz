@@ -1,0 +1,440 @@
+[
+  {
+    "id": "ophelon",
+    "name": "The Ophelon",
+    "price": 67800,
+    "original": 150500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "kalyth",
+    "name": "The Kalyth",
+    "price": 61200,
+    "original": 135900,
+    "alternate": true,
+    "variants": [
+      "L23.6500.",
+      "WL23.6500_",
+      "RL23.6500_"
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "keova",
+    "name": "The Keova",
+    "price": 247800,
+    "original": 550500,
+    "alternate": true,
+    "variants": [
+      "L321.6619.",
+      "WL321.6619_",
+      "RL321.6619_"
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "vantique",
+    "name": "The Vantique",
+    "price": 105700,
+    "original": 235000,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "liore",
+    "name": "The Lioré",
+    "price": 66100,
+    "original": 146800,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Solid"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "diela",
+    "name": "The Diela",
+    "price": 140400,
+    "original": 312000,
+    "alternate": true,
+    "variants": [
+      "L315.6614.",
+      "WL315.6614_",
+      "RL315.6614_"
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "piria",
+    "name": "The Piria",
+    "price": 140400,
+    "original": 312000,
+    "alternate": true,
+    "variants": [
+      "KU-R001.3091.",
+      "WKU-R001.3091.",
+      "PKU-R001.3091."
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "solvera",
+    "name": "The Solvéra",
+    "price": 92500,
+    "original": 205600,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Solid"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "florisse",
+    "name": "The Florisse",
+    "price": 72700,
+    "original": 161500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "beliora",
+    "name": "The Beliora",
+    "price": 52900,
+    "original": 117500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Pave"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "onela",
+    "name": "The Onela",
+    "price": 302300,
+    "original": 671700,
+    "alternate": true,
+    "variants": [
+      "L318.8589.",
+      "WL318.8589_",
+      "RL318.8589_"
+    ],
+    "styles": [],
+    "carats": [
+      "4",
+      "5",
+      "6"
+    ],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "cirevia",
+    "name": "The Cirevia",
+    "price": 72700,
+    "original": 161500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Nature"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "rosavyn",
+    "name": "The Rosavyn",
+    "price": 90900,
+    "original": 201900,
+    "alternate": true,
+    "variants": [
+      "L21.6499.",
+      "WL21.6499_",
+      "RL21.6499_"
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "elowen",
+    "name": "The Elowen",
+    "price": 97500,
+    "original": 216600,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Pave"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "tova",
+    "name": "The Tova",
+    "price": 165200,
+    "original": 367100,
+    "alternate": true,
+    "variants": [
+      "L316.6615.",
+      "WL316.6615_",
+      "RL316.6615_"
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "imela",
+    "name": "The Imela",
+    "price": 148700,
+    "original": 330300,
+    "alternate": true,
+    "variants": [
+      "L315.2015.",
+      "WL319.6617_",
+      "RL319.6617_"
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "elura",
+    "name": "The Elura",
+    "price": 67800,
+    "original": 150500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "elova",
+    "name": "The Elova",
+    "price": 117300,
+    "original": 260600,
+    "alternate": true,
+    "variants": [
+      "L317.6616.",
+      "WL317.6616_",
+      "RL317.6616_"
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "solenthia",
+    "name": "The Solenthia",
+    "price": 61200,
+    "original": 135900,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "nyvella",
+    "name": "The Nyvella",
+    "price": 61200,
+    "original": 135900,
+    "alternate": true,
+    "variants": [
+      "L55.6502.",
+      "WL55.6502_",
+      "RL55.6502_"
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "zerith",
+    "name": "The Zerith",
+    "price": 61200,
+    "original": 135900,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Prong"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "laxura",
+    "name": "The Laxura",
+    "price": 67800,
+    "original": 150500,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Solid"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "avenis",
+    "name": "The Avenis",
+    "price": 79300,
+    "original": 176200,
+    "alternate": true,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  },
+  {
+    "id": "jiova",
+    "name": "The Jiova",
+    "price": 130500,
+    "original": 290000,
+    "alternate": true,
+    "variants": [
+      "KU-R001.3089.",
+      "WKU-R001.3089.",
+      "PKU-R001.3089."
+    ],
+    "styles": [],
+    "carats": [],
+    "date": "2026-06-10",
+    "hasMetal": true
+  },
+  {
+    "id": "zyvelle",
+    "name": "The Zyvelle",
+    "price": 72700,
+    "original": 161500,
+    "alternate": false,
+    "variants": [
+      null,
+      null,
+      null
+    ],
+    "styles": [
+      "Anniversary"
+    ],
+    "carats": [],
+    "date": "2025-12-26",
+    "hasMetal": true
+  }
+]

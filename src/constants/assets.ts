@@ -25,7 +25,7 @@ export const ASSETS = {
   },
   MEGA_MENU: {
     ENGAGEMENT: "/images/megamenu/engagement-banner.jpg",
-    JEWELLERY: "/images/megamenu/jewellery-banner.jpg",
+    JEWELLERY: "/images/megamenu/fine-jewelry.png",
     GIFTING: "/images/megamenu/gifting-banner.jpg",
     CONTACT: "/images/megamenu/contact-banner.jpg",
   },

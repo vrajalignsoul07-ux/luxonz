@@ -72,7 +72,7 @@ const TRUST_FEATURES = [
   },
 ] as const;
 
-export default function NewsletterSection() {
+export default function NewsletterSection({ collection = false }: { collection?: boolean }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -86,9 +86,9 @@ export default function NewsletterSection() {
   return (
     <section
       aria-labelledby="inner-circle-heading"
-      className="w-full border-t border-gold-foil/60 bg-ivory-soft py-16 lg:py-20"
+      className={collection ? "w-full border-y border-[#edcf95] bg-linear-to-b from-[#f6efe2] to-[#efe4cf] pt-10 pb-[52px]" : "w-full border-t border-gold-foil/60 bg-ivory-soft py-16 lg:py-20"}
     >
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+      <div className={collection ? "mx-auto max-w-[1200px] px-5 pt-[29px] sm:px-10" : "mx-auto max-w-[1160px] px-5 sm:px-8"}>
         {/* Heading */}
         <div className="text-center">
           <h2
@@ -107,8 +107,8 @@ export default function NewsletterSection() {
         </div>
 
         {/* Email Pill Form + $100 Off Offer */}
-        <div className="mx-auto mt-8 flex max-w-[820px] flex-col items-center justify-center gap-5 md:flex-row md:items-start md:gap-7">
-          <div className="w-full max-w-[460px]">
+        <div className={collection ? "mx-auto mt-[28px] flex max-w-[900px] flex-col items-center justify-center gap-6 md:flex-row md:items-start" : "mx-auto mt-8 flex max-w-[820px] flex-col items-center justify-center gap-5 md:flex-row md:items-start md:gap-7"}>
+          <div className={collection ? "w-full max-w-[520px] [&_form]:border-[#edcf95] [&_form]:p-[5px] [&_button]:h-[46px] [&_button]:bg-[#0a173e] [&_p]:mt-4" : "w-full max-w-[460px]"}>
             <form
               onSubmit={handleSubmit}
               className="flex items-center rounded-full border border-gold/25 bg-surface p-1.5 shadow-[0_8px_24px_-14px_rgba(11,25,62,0.14)] focus-within:border-gold"
@@ -159,7 +159,7 @@ export default function NewsletterSection() {
         </div>
 
         {/* White 6-Icon Trust Bar */}
-        <div className="mx-auto mt-10 max-w-[960px] rounded-2xl border border-dark-20/15 bg-surface px-4 py-6 shadow-[0_10px_30px_-20px_rgba(11,25,62,0.14)] sm:px-6 sm:py-7">
+        <div className={collection ? "mx-auto mt-[51px] rounded-2xl bg-white px-2.5 py-[30px] lg:[&_div>div]:min-h-[85px]" : "mx-auto mt-10 max-w-[960px] rounded-2xl border border-dark-20/15 bg-surface px-4 py-6 shadow-[0_10px_30px_-20px_rgba(11,25,62,0.14)] sm:px-6 sm:py-7"}>
           <div className="grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-y-0">
             {TRUST_FEATURES.map((feature, index) => (
               <div
@@ -168,7 +168,7 @@ export default function NewsletterSection() {
                   index > 0 ? "lg:border-l lg:border-ivory-border" : ""
                 }`}
               >
-                <span className="text-ink-deep">{feature.icon}</span>
+                <span className={collection ? "text-black [&_svg]:size-11" : "text-ink-deep"}>{feature.icon}</span>
                 <span className="mt-2.5 font-sans text-[13px] font-medium leading-[1.3] tracking-[0.02em] text-dark sm:text-[14px]">
                   {feature.label}
                 </span>

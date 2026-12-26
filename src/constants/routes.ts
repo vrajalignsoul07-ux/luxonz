@@ -15,6 +15,8 @@ export const LANDING_ROUTES = {
   shopBracelets: "/collections/bracelets",
   shopForHer: "/collections/for-her",
   shopForHim: "/collections/for-him",
+  engagementFilter: (key: "shape" | "ring_style", value: string) =>
+    "/collections/engagement-rings?sort_by=manual&filter.p.m.custom." + key + "=" + encodeURIComponent(value),
   shopByQuery: (query: string) => `/collections/fine-jewelry?${query}`,
   category: (slug: string) => `/collections/${slug}`,
 } as const;

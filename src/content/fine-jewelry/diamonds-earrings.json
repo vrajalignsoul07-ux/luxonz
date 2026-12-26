@@ -1,0 +1,361 @@
+[
+  {
+    "id": "diamonds-haira",
+    "name": "The Haira",
+    "price": 125600,
+    "original": 279000,
+    "shapes": [
+      "Round"
+    ],
+    "alternate": false,
+    "variants": [
+      "L206.2680.",
+      "WL206.2680.",
+      "RL206.2680_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-ovia",
+    "name": "The Ovia",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Radiant"
+    ],
+    "alternate": false,
+    "variants": [
+      "L222.4532.",
+      "WL222.4531_",
+      "RL222.4531_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-08"
+  },
+  {
+    "id": "diamonds-vera",
+    "name": "The Vera",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Princess"
+    ],
+    "alternate": false,
+    "variants": [
+      "L222.4530.",
+      "WL222.4530_",
+      "RL222.4530_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-08"
+  },
+  {
+    "id": "diamonds-olora",
+    "name": "The Olora",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Oval"
+    ],
+    "alternate": false,
+    "variants": [
+      "L220.4529.",
+      "WL220.4529_",
+      "RL220.4529_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-08"
+  },
+  {
+    "id": "diamonds-celyn",
+    "name": "The Celyn",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Round"
+    ],
+    "alternate": false,
+    "variants": [
+      "L217.3888.",
+      "WL217.3888_",
+      "RL217.3888_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-08"
+  },
+  {
+    "id": "diamonds-rira",
+    "name": "The Rira",
+    "price": 79300,
+    "original": 176200,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": false,
+    "variants": [
+      "L217.3886.",
+      "WL217.3886_",
+      "RL217.3886_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-toria",
+    "name": "The Toria",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Pear"
+    ],
+    "alternate": false,
+    "variants": [
+      "L217.3887.",
+      "WL217.3887_",
+      "RL217.3887_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-nora",
+    "name": "The Nora",
+    "price": 59500,
+    "original": 132200,
+    "shapes": [
+      "Elongated cushion"
+    ],
+    "alternate": false,
+    "variants": [
+      "L216.3884.",
+      "WL216.3884_",
+      "RL216.3884_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-aela",
+    "name": "The Aela",
+    "price": 158600,
+    "original": 352300,
+    "shapes": [
+      "Marquise"
+    ],
+    "alternate": false,
+    "variants": [
+      "L215.3883.",
+      "WL215.3883_",
+      "RL215.3883_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-viova",
+    "name": "The Viova",
+    "price": 72700,
+    "original": 161500,
+    "shapes": [
+      "Heart"
+    ],
+    "alternate": false,
+    "variants": [
+      "L214.3881.",
+      "WL214.3881_",
+      "RL214.3881_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-syra",
+    "name": "The Syra",
+    "price": 52900,
+    "original": 117500,
+    "shapes": [
+      "Asscher"
+    ],
+    "alternate": false,
+    "variants": [
+      "L212.3880.",
+      "WL212.3880_",
+      "RL212.3880_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-vira",
+    "name": "The Vira",
+    "price": 52900,
+    "original": 117500,
+    "shapes": [
+      "Radiant"
+    ],
+    "alternate": false,
+    "variants": [
+      "L211.3879.",
+      "WL211.3879_",
+      "RL211.3879_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-wora",
+    "name": "The Wora",
+    "price": 158600,
+    "original": 352300,
+    "shapes": [
+      "Pear"
+    ],
+    "alternate": false,
+    "variants": [
+      "L210.3563.",
+      "WL210.3563.",
+      "RL210.3563_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-clora",
+    "name": "The Clora",
+    "price": 125600,
+    "original": 279000,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": false,
+    "variants": [
+      "L209.3878.",
+      "WL209.3878_",
+      "RL209.3878_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-liora",
+    "name": "The Liora",
+    "price": 125600,
+    "original": 279000,
+    "shapes": [
+      "Oval"
+    ],
+    "alternate": false,
+    "variants": [
+      "L208.3877.",
+      "WL208.3877_",
+      "RL208.3877_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-aven",
+    "name": "The Aven",
+    "price": 125600,
+    "original": 279000,
+    "shapes": [],
+    "alternate": false,
+    "variants": [
+      "Princess_Fantasy_1.0_ct.3876.",
+      "WPrincess_Fantasy_1.0_ct.3876_",
+      "RPrincess_Fantasy_1.0_ct.3876_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-zira",
+    "name": "The Zira",
+    "price": 125600,
+    "original": 279000,
+    "shapes": [
+      "Pear"
+    ],
+    "alternate": false,
+    "variants": [
+      "L205.2679.",
+      "WL205.2679.",
+      "RL205.2679_"
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-05-07"
+  },
+  {
+    "id": "diamonds-nyla",
+    "name": "The Nyla",
+    "price": 33100,
+    "original": 73400,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": false,
+    "variants": [
+      "L204.2678.",
+      "WL204.2678.",
+      "PL204.2678."
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-04-11"
+  },
+  {
+    "id": "diamonds-auri",
+    "name": "The Auri",
+    "price": 33100,
+    "original": 73400,
+    "shapes": [
+      "Oval"
+    ],
+    "alternate": false,
+    "variants": [
+      "L203.2677.",
+      "WL203.2677.",
+      "PL203.2677."
+    ],
+    "styles": [],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-04-11"
+  }
+]

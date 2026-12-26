@@ -691,7 +691,7 @@ export default function Header() {
         {/* Full-Width Desktop Mega Menu Panel (inside header so hovering down keeps it open) */}
         {activeMegaMenu && (
           <div
-            className={`absolute inset-x-0 top-full z-50 mx-auto hidden w-full max-w-[1600px] lg:block ${activeMegaMenu === "diamonds" ? "" : "px-8 xl:px-[50px]"}`}
+            className={`absolute inset-x-0 top-full z-50 mx-auto hidden w-full max-w-[1600px] lg:block ${activeMegaMenu === "engagement-rings" || activeMegaMenu === "fine-jewelry" || activeMegaMenu === "diamonds" ? "" : "px-8 xl:px-[50px]"}`}
             onMouseLeave={() => setActiveMegaMenu(null)}
           >
             <MegaMenuPanel
@@ -708,7 +708,7 @@ export default function Header() {
           aria-hidden="true"
           onMouseEnter={() => setActiveMegaMenu(null)}
           onClick={() => setActiveMegaMenu(null)}
-          className={`animate-backdrop-fade fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+146px)] z-40 hidden lg:block ${activeMegaMenu === "diamonds" ? "bg-black/20 backdrop-blur-sm" : "bg-dark/30"}`}
+          className={`animate-backdrop-fade fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+146px)] z-40 hidden lg:block ${activeMegaMenu === "engagement-rings" || activeMegaMenu === "fine-jewelry" ? "bg-white/10 backdrop-blur-sm" : activeMegaMenu === "diamonds" ? "bg-black/20 backdrop-blur-sm" : "bg-dark/30"}`}
         />
       )}
 
@@ -883,8 +883,8 @@ export default function Header() {
               return (
                 <div key={item.id} className="border-b border-dark-20">
                   <div className="flex items-center text-[15px] font-medium uppercase tracking-[0.04em]">
-                    {item.id === "fine-jewelry" && (
-                      <Link href={ROUTES.shop} onClick={closeAllMenus} className="flex min-h-14 flex-1 items-center pl-6">
+                    {(item.id === "fine-jewelry" || item.id === "wedding-rings") && (
+                      <Link href={item.href ?? ROUTES.shop} onClick={closeAllMenus} className="flex min-h-14 flex-1 items-center pl-6">
                         {item.label}
                       </Link>
                     )}
@@ -895,7 +895,7 @@ export default function Header() {
                       onClick={() => setMobileExpanded((prev) => (prev === key ? null : key))}
                       className="flex min-h-14 items-center justify-between px-6 text-left uppercase text-dark transition-colors hover:bg-cream only:flex-1"
                     >
-                      {item.id !== "fine-jewelry" && <span>{item.label}</span>}
+                      {item.id !== "fine-jewelry" && item.id !== "wedding-rings" && <span>{item.label}</span>}
                       <ChevronDownIcon
                         className={`h-4 w-4 shrink-0 text-dark-70 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                       />

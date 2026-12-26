@@ -1,0 +1,422 @@
+[
+  {
+    "id": "anniversary-piria",
+    "name": "The Piria",
+    "price": 140400,
+    "original": 312000,
+    "shapes": [
+      "Oval",
+      "Emerald"
+    ],
+    "alternate": true,
+    "variants": [
+      "KU-R001.3091.",
+      "WKU-R001.3091.",
+      "PKU-R001.3091."
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-keova",
+    "name": "The Keova",
+    "price": 247800,
+    "original": 550500,
+    "shapes": [
+      "Round",
+      "Marquise"
+    ],
+    "alternate": true,
+    "variants": [
+      "L321.6619.",
+      "WL321.6619_",
+      "RL321.6619_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-jiova",
+    "name": "The Jiova",
+    "price": 130500,
+    "original": 290000,
+    "shapes": [
+      "Round",
+      "Pear",
+      "Princess"
+    ],
+    "alternate": true,
+    "variants": [
+      "KU-R001.3089.",
+      "WKU-R001.3089.",
+      "PKU-R001.3089."
+    ],
+    "styles": [
+      "Band"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-imela",
+    "name": "The Imela",
+    "price": 148700,
+    "original": 330300,
+    "shapes": [
+      "Princess"
+    ],
+    "alternate": true,
+    "variants": [
+      "L315.2015.",
+      "WL319.6617_",
+      "RL319.6617_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-onela",
+    "name": "The Onela",
+    "price": 302300,
+    "original": 671700,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "alternate": true,
+    "variants": [
+      "L318.8589.",
+      "WL318.8589_",
+      "RL318.8589_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [
+      "4",
+      "5",
+      "6"
+    ],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-elova",
+    "name": "The Elova",
+    "price": 117300,
+    "original": 260600,
+    "shapes": [
+      "Pear"
+    ],
+    "alternate": true,
+    "variants": [
+      "L317.6616.",
+      "WL317.6616_",
+      "RL317.6616_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-tova",
+    "name": "The Tova",
+    "price": 165200,
+    "original": 367100,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": true,
+    "variants": [
+      "L316.6615.",
+      "WL316.6615_",
+      "RL316.6615_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-diela",
+    "name": "The Diela",
+    "price": 140400,
+    "original": 312000,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": true,
+    "variants": [
+      "L315.6614.",
+      "WL315.6614_",
+      "RL315.6614_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-avela",
+    "name": "The Avela",
+    "price": 150300,
+    "original": 334000,
+    "shapes": [
+      "Oval"
+    ],
+    "alternate": true,
+    "variants": [
+      "L314.2011.",
+      "WL314.6613_",
+      "RL314.6613_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-caira",
+    "name": "The Caira",
+    "price": 57900,
+    "original": 128500,
+    "shapes": [
+      "Round"
+    ],
+    "alternate": true,
+    "variants": [
+      "L310.6609.",
+      "WL310.6609_",
+      "RL310.6609_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-urova",
+    "name": "The Urova",
+    "price": 170200,
+    "original": 378000,
+    "shapes": [
+      "Round"
+    ],
+    "alternate": true,
+    "variants": [
+      "L309.6608.",
+      "WL309.6608_",
+      "RL309.6608_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-liria",
+    "name": "The Liria",
+    "price": 102400,
+    "original": 227600,
+    "shapes": [
+      "Round"
+    ],
+    "alternate": true,
+    "variants": [
+      "L308.6607.",
+      "WL308.6607_",
+      "RL308.6607_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-qeora",
+    "name": "The Qeora",
+    "price": 199900,
+    "original": 444100,
+    "shapes": [
+      "Emerald",
+      "Pear",
+      "Oval",
+      "Marquise"
+    ],
+    "alternate": true,
+    "variants": [
+      "L307.6606.",
+      "WL307.6606_",
+      "RL307.6606_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-koira",
+    "name": "The Koira",
+    "price": 84300,
+    "original": 187200,
+    "shapes": [
+      "Pear"
+    ],
+    "alternate": true,
+    "variants": [
+      "L302.6601.",
+      "WL302.6601_",
+      "RL302.6601_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-qaya",
+    "name": "The Qaya",
+    "price": 114000,
+    "original": 253300,
+    "shapes": [
+      "Round",
+      "Emerald"
+    ],
+    "alternate": true,
+    "variants": [
+      "L312.6611.",
+      "WL312.6611_",
+      "RL312.6611_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-paora",
+    "name": "The Paora",
+    "price": 109000,
+    "original": 242300,
+    "shapes": [
+      "Heart"
+    ],
+    "alternate": true,
+    "variants": [
+      "L301.6600.",
+      "WL301.6600_",
+      "RL301.6600_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-felora",
+    "name": "The Felora",
+    "price": 132200,
+    "original": 293600,
+    "shapes": [
+      "Radiant"
+    ],
+    "alternate": true,
+    "variants": [
+      "L303.6602.",
+      "WL303.6602_",
+      "RL303.6602_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-glira",
+    "name": "The Glira",
+    "price": 302300,
+    "original": 671700,
+    "shapes": [
+      "Emerald"
+    ],
+    "alternate": true,
+    "variants": [
+      "L311.6610.",
+      "WL311.6610_",
+      "RL311.6610_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [
+      "4",
+      "5",
+      "6"
+    ],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  },
+  {
+    "id": "anniversary-voira",
+    "name": "The Voira",
+    "price": 160200,
+    "original": 356000,
+    "shapes": [
+      "Radiant"
+    ],
+    "alternate": true,
+    "variants": [
+      "L313.6612.",
+      "WL313.6612_",
+      "RL313.6612_"
+    ],
+    "styles": [
+      "Eternity"
+    ],
+    "carats": [],
+    "hasMetal": true,
+    "date": "2026-06-10"
+  }
+]

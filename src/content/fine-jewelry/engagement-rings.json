@@ -1,0 +1,3817 @@
+[
+  {
+    "id": "engagement-sovereign",
+    "name": "The Sovereign",
+    "price": 117600,
+    "original": 261300,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 146,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-aureline",
+    "name": "The Aureline",
+    "price": 117600,
+    "original": 261300,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 145,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-verolia",
+    "name": "The Verolia",
+    "price": 71400,
+    "original": 158600,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 144,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-orlena",
+    "name": "The Orlena",
+    "price": 78000,
+    "original": 173200,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 143,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-rivora",
+    "name": "The Rivora",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 142,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-elirelle",
+    "name": "The Elirelle",
+    "price": 62800,
+    "original": 139500,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 131,
+    "variants": [
+      "L88.6513.",
+      "WL88.6513_",
+      "RL88.6513_"
+    ]
+  },
+  {
+    "id": "engagement-celentia",
+    "name": "The Celentia",
+    "price": 64100,
+    "original": 142500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5"
+    ],
+    "newestRank": 130,
+    "variants": [
+      "L89.6514.",
+      "WL89.6514_",
+      "RL89.6514_"
+    ]
+  },
+  {
+    "id": "engagement-dorisse",
+    "name": "The Dorisse",
+    "price": 73400,
+    "original": 163000,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 129,
+    "variants": [
+      "L91.6516.",
+      "WL91.6516_",
+      "RL91.6516_"
+    ]
+  },
+  {
+    "id": "engagement-ivellia",
+    "name": "The Ivellia",
+    "price": 70100,
+    "original": 155700,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 127,
+    "variants": [
+      "L93.3551.",
+      "WL93.6518_",
+      "RL93.6518_"
+    ]
+  },
+  {
+    "id": "engagement-selissea",
+    "name": "The Selissea",
+    "price": 73400,
+    "original": 163000,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 125,
+    "variants": [
+      "L94.6519.",
+      "WL94.6519_",
+      "RL94.6519_"
+    ]
+  },
+  {
+    "id": "engagement-cyrelisse",
+    "name": "The Cyrelisse",
+    "price": 52200,
+    "original": 116000,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 121,
+    "variants": [
+      "L98.6523.",
+      "WL98.6523_",
+      "RL98.6523_"
+    ]
+  },
+  {
+    "id": "engagement-helyra",
+    "name": "The Helyra",
+    "price": 64800,
+    "original": 143900,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 120,
+    "variants": [
+      "L99.3552.",
+      "WL99.6524_",
+      "RL99.6524_"
+    ]
+  },
+  {
+    "id": "engagement-mirellea",
+    "name": "The Mirellea",
+    "price": 48300,
+    "original": 107200,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 119,
+    "variants": [
+      "L100.6525.",
+      "WL100.6525_",
+      "RL100.6525_"
+    ]
+  },
+  {
+    "id": "engagement-irenthia",
+    "name": "The Irenthia",
+    "price": 83900,
+    "original": 186400,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 118,
+    "variants": [
+      "L103.6528.",
+      "WL103.6528_",
+      "RL103.6528_"
+    ]
+  },
+  {
+    "id": "engagement-alviora",
+    "name": "The Alviora",
+    "price": 86600,
+    "original": 192300,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 116,
+    "variants": [
+      "L104.6529.",
+      "WL104.6529_",
+      "RL104.6529_"
+    ]
+  },
+  {
+    "id": "engagement-elavyn",
+    "name": "The Elavyn",
+    "price": 98500,
+    "original": 218700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 115,
+    "variants": [
+      "L105.6530.",
+      "WL105.6530_",
+      "RL105.6530_"
+    ]
+  },
+  {
+    "id": "engagement-opalisse",
+    "name": "The Opalisse",
+    "price": 64800,
+    "original": 143900,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 114,
+    "variants": [
+      "L106.6531.",
+      "WL106.6531_",
+      "RL106.6531_"
+    ]
+  },
+  {
+    "id": "engagement-elorisse",
+    "name": "The Elorisse",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Radiant"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 113,
+    "variants": [
+      "L109.6533.",
+      "WL109.6533_",
+      "RL109.6533_"
+    ]
+  },
+  {
+    "id": "engagement-jovelle",
+    "name": "The Jovelle",
+    "price": 79300,
+    "original": 176200,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 112,
+    "variants": [
+      "L108.6532.",
+      "WL108.6532_",
+      "RL108.6532_"
+    ]
+  },
+  {
+    "id": "engagement-arvienne",
+    "name": "The Arvienne",
+    "price": 80600,
+    "original": 179100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 111,
+    "variants": [
+      "L110.6534.",
+      "WL110.6534_",
+      "RL110.6534_"
+    ]
+  },
+  {
+    "id": "engagement-oravelle",
+    "name": "The Oravelle",
+    "price": 103700,
+    "original": 230500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 110,
+    "variants": [
+      "L114.6536.",
+      "WL114.6536_",
+      "RL114.6536_"
+    ]
+  },
+  {
+    "id": "engagement-joravyn",
+    "name": "The Joravyn",
+    "price": 103700,
+    "original": 230500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 109,
+    "variants": [
+      "L115.6537.",
+      "WL115.6537_",
+      "RL115.6537_"
+    ]
+  },
+  {
+    "id": "engagement-elenthia",
+    "name": "The Elenthia",
+    "price": 52200,
+    "original": 116000,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 108,
+    "variants": [
+      "L116.6538.",
+      "WL116.6538_",
+      "RL116.6538_"
+    ]
+  },
+  {
+    "id": "engagement-dervelle",
+    "name": "The Dervelle",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 107,
+    "variants": [
+      "L117.6539.",
+      "WL117.6539_",
+      "RL117.6539_"
+    ]
+  },
+  {
+    "id": "engagement-ivelora",
+    "name": "The Ivelora",
+    "price": 89200,
+    "original": 198200,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 106,
+    "variants": [
+      "L118.6540.",
+      "WL118.6540_",
+      "RL118.6540_"
+    ]
+  },
+  {
+    "id": "engagement-myra",
+    "name": "The Myra",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 105,
+    "variants": [
+      "L120.6542.",
+      "WL120.6542_",
+      "RL120.6542_"
+    ]
+  },
+  {
+    "id": "engagement-ilarisse",
+    "name": "The Ilarisse",
+    "price": 81300,
+    "original": 180600,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 104,
+    "variants": [
+      "L119.6541.",
+      "WL119.6541_",
+      "RL119.6541_"
+    ]
+  },
+  {
+    "id": "engagement-aurelisse",
+    "name": "The Aurelisse",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 103,
+    "variants": [
+      "L123.6544.",
+      "WL123.6544_",
+      "RL123.6544_"
+    ]
+  },
+  {
+    "id": "engagement-renissea",
+    "name": "The Renissea",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 102,
+    "variants": [
+      "L121.6543.",
+      "WL121.6543_",
+      "RL121.6543_"
+    ]
+  },
+  {
+    "id": "engagement-delyra",
+    "name": "The Delyra",
+    "price": 88600,
+    "original": 196700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 101,
+    "variants": [
+      "L124.6545.",
+      "WL124.6545_",
+      "RL124.6545_"
+    ]
+  },
+  {
+    "id": "engagement-aurivyn",
+    "name": "The Aurivyn",
+    "price": 86600,
+    "original": 192300,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 100,
+    "variants": [
+      "L125.6546.",
+      "WL125.6546_",
+      "RL125.6546_"
+    ]
+  },
+  {
+    "id": "engagement-novavyn",
+    "name": "The Novavyn",
+    "price": 99800,
+    "original": 221700,
+    "shapes": [
+      "Asscher"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 99,
+    "variants": [
+      "L126.6548.",
+      "WL126.6548_",
+      "RL126.6548_"
+    ]
+  },
+  {
+    "id": "engagement-ivarisse",
+    "name": "The Ivarisse",
+    "price": 89900,
+    "original": 199700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 98,
+    "variants": [
+      "L127.6549.",
+      "WL127.6549_",
+      "RL127.6549_"
+    ]
+  },
+  {
+    "id": "engagement-primelle",
+    "name": "The Primelle",
+    "price": 64100,
+    "original": 142500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 97,
+    "variants": [
+      "L129.6551.",
+      "WL129.6551_",
+      "RL129.6551_"
+    ]
+  },
+  {
+    "id": "engagement-olavyn",
+    "name": "The Olavyn",
+    "price": 53600,
+    "original": 118900,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 96,
+    "variants": [
+      "L128.6550.",
+      "WL128.6550_",
+      "RL128.6550_"
+    ]
+  },
+  {
+    "id": "engagement-bellarose",
+    "name": "The Bellarose",
+    "price": 66100,
+    "original": 146800,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 94,
+    "variants": [
+      "L131.6553.",
+      "WL131.6553_",
+      "RL131.6553_"
+    ]
+  },
+  {
+    "id": "engagement-delorisse",
+    "name": "The Delorisse",
+    "price": 102400,
+    "original": 227500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 91,
+    "variants": [
+      "L134.6556.",
+      "WL134.6556_",
+      "RL134.6556_"
+    ]
+  },
+  {
+    "id": "engagement-quirelle",
+    "name": "The Quirelle",
+    "price": 89200,
+    "original": 198200,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 92,
+    "variants": [
+      "L133.6555.",
+      "WL133.6555_",
+      "RL133.6555_"
+    ]
+  },
+  {
+    "id": "engagement-floravyn",
+    "name": "The Floravyn",
+    "price": 75300,
+    "original": 167400,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 93,
+    "variants": [
+      "L132.6554.",
+      "WL132.6554_",
+      "RL132.6554_"
+    ]
+  },
+  {
+    "id": "engagement-vexa",
+    "name": "The Vexa",
+    "price": 91900,
+    "original": 204100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 49,
+    "variants": [
+      "L187.6599.",
+      "WL187.6599_",
+      "RL187.6599_"
+    ]
+  },
+  {
+    "id": "engagement-cora",
+    "name": "The Cora",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 48,
+    "variants": [
+      "L186.6598.",
+      "WL186.6598_",
+      "RL186.6598_"
+    ]
+  },
+  {
+    "id": "engagement-oria",
+    "name": "The Oria",
+    "price": 89900,
+    "original": 199700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 50,
+    "variants": [
+      "L185.6597_",
+      "WL185.6597_",
+      "RL185.6597_"
+    ]
+  },
+  {
+    "id": "engagement-eira",
+    "name": "The Eira",
+    "price": 89900,
+    "original": 199700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 51,
+    "variants": [
+      "L184.6596.",
+      "WL184.6596_",
+      "RL184.6596_"
+    ]
+  },
+  {
+    "id": "engagement-aveny",
+    "name": "The Aveny",
+    "price": 89900,
+    "original": 199700,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 53,
+    "variants": [
+      "L183.6595.",
+      "WL183.6595_",
+      "RL183.6595_"
+    ]
+  },
+  {
+    "id": "engagement-rynel",
+    "name": "The Rynel",
+    "price": 91900,
+    "original": 204100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 52,
+    "variants": [
+      "L182.6594.",
+      "WL182.6594_",
+      "RL182.6594_"
+    ]
+  },
+  {
+    "id": "engagement-rexa",
+    "name": "The Rexa",
+    "price": 93200,
+    "original": 207000,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 55,
+    "variants": [
+      "L181.6593.",
+      "WL181.6593_",
+      "RL181.6593_"
+    ]
+  },
+  {
+    "id": "engagement-orel",
+    "name": "The Orel",
+    "price": 105100,
+    "original": 233400,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 54,
+    "variants": [
+      "L180.6592.",
+      "WL180.6592_",
+      "RL180.6592_"
+    ]
+  },
+  {
+    "id": "engagement-eryn",
+    "name": "The Eryn",
+    "price": 72000,
+    "original": 160000,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 57,
+    "variants": [
+      "L179.6591.",
+      "WL179.6591_",
+      "RL179.6591_"
+    ]
+  },
+  {
+    "id": "engagement-riva",
+    "name": "The Riva",
+    "price": 72000,
+    "original": 160000,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 56,
+    "variants": [
+      "L178.6590.",
+      "WL178.6590_",
+      "RL178.6590_"
+    ]
+  },
+  {
+    "id": "engagement-mirel",
+    "name": "The Mirel",
+    "price": 86600,
+    "original": 192300,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 59,
+    "variants": [
+      "L177.6589.",
+      "WL177.6589_",
+      "RL177.6589_"
+    ]
+  },
+  {
+    "id": "engagement-velin",
+    "name": "The Velin",
+    "price": 86600,
+    "original": 192300,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 58,
+    "variants": [
+      "L176.6588.",
+      "WL176.6588_",
+      "RL176.6588_"
+    ]
+  },
+  {
+    "id": "engagement-cira",
+    "name": "The Cira",
+    "price": 83300,
+    "original": 185000,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 61,
+    "variants": [
+      "L173.6587.",
+      "WL80.6506_",
+      "RL80.6506_"
+    ]
+  },
+  {
+    "id": "engagement-neris",
+    "name": "The Neris",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Princess"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 60,
+    "variants": [
+      "L172.6586.",
+      "WL172.6586_",
+      "RL172.6586_"
+    ]
+  },
+  {
+    "id": "engagement-lysa",
+    "name": "The Lysa",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 63,
+    "variants": [
+      "L170.6584.",
+      "WL170.6584_",
+      "RL170.6584_"
+    ]
+  },
+  {
+    "id": "engagement-aeris",
+    "name": "The Aeris",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 62,
+    "variants": [
+      "L171.6585.",
+      "WL171.6585_",
+      "RL171.6585_"
+    ]
+  },
+  {
+    "id": "engagement-velor",
+    "name": "The Velor",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 65,
+    "variants": [
+      "L169.6582.",
+      "WL169.6582_",
+      "RL169.6582_"
+    ]
+  },
+  {
+    "id": "engagement-lyra",
+    "name": "The Lyra",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Nature"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 64,
+    "variants": [
+      "L168.6581.",
+      "WL168.6581_",
+      "RL168.6581_"
+    ]
+  },
+  {
+    "id": "engagement-zorin",
+    "name": "The Zorin",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Nature"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 66,
+    "variants": [
+      "L167.3562.",
+      "WL167.3562.",
+      "PL167.3562."
+    ]
+  },
+  {
+    "id": "engagement-aeva",
+    "name": "The Aeva",
+    "price": 82600,
+    "original": 183500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Nature"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 68,
+    "variants": [
+      "L165.6579.",
+      "WL165.6579_",
+      "RL165.6579_"
+    ]
+  },
+  {
+    "id": "engagement-norel",
+    "name": "The Norel",
+    "price": 83900,
+    "original": 186400,
+    "shapes": [
+      "Radiant"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 67,
+    "variants": [
+      "L164.6578.",
+      "WL164.6578_",
+      "RL164.6578_"
+    ]
+  },
+  {
+    "id": "engagement-kalissea",
+    "name": "The Kalissea",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 70,
+    "variants": [
+      "L161.6577.",
+      "WL161.6577_",
+      "RL161.6577_"
+    ]
+  },
+  {
+    "id": "engagement-orin",
+    "name": "The Orin",
+    "price": 72000,
+    "original": 160000,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 69,
+    "variants": [
+      "L162.3561.",
+      "WL162.3561.",
+      "PL162.3561."
+    ]
+  },
+  {
+    "id": "engagement-jorissea",
+    "name": "The Jorissea",
+    "price": 69400,
+    "original": 154100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 72,
+    "variants": [
+      "L160.6576.",
+      "WL160.6576_",
+      "RL160.6576_"
+    ]
+  },
+  {
+    "id": "engagement-delorenth",
+    "name": "The Delorenth",
+    "price": 96500,
+    "original": 214300,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 71,
+    "variants": [
+      "L159.3560.",
+      "WL159.3560.",
+      "PL159.3560."
+    ]
+  },
+  {
+    "id": "engagement-eloravyn",
+    "name": "The Eloravyn",
+    "price": 61500,
+    "original": 136600,
+    "shapes": [
+      "Radiant"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 73,
+    "variants": [
+      "L158.6575.",
+      "WL158.6575_",
+      "RL158.6575_"
+    ]
+  },
+  {
+    "id": "engagement-faelenth",
+    "name": "The Faelenth",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 74,
+    "variants": [
+      "L156.6574.",
+      "WL156.6574_",
+      "RL156.6574_"
+    ]
+  },
+  {
+    "id": "engagement-ulisse",
+    "name": "The Ulisse",
+    "price": 68100,
+    "original": 151200,
+    "shapes": [
+      "Princess"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 75,
+    "variants": [
+      "L155.6573.",
+      "WL155.6573_",
+      "RL155.6573_"
+    ]
+  },
+  {
+    "id": "engagement-eveloria",
+    "name": "The Eveloria",
+    "price": 57500,
+    "original": 127700,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 76,
+    "variants": [
+      "L150.6569.",
+      "WL150.6569_",
+      "RL150.6569_"
+    ]
+  },
+  {
+    "id": "engagement-galissea",
+    "name": "The Galissea",
+    "price": 65400,
+    "original": 145400,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 78,
+    "variants": [
+      "L148.6567.",
+      "WL148.6567_",
+      "RL148.6567_"
+    ]
+  },
+  {
+    "id": "engagement-yvelenth",
+    "name": "The Yvelenth",
+    "price": 62800,
+    "original": 139500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 77,
+    "variants": [
+      "L149.6568.",
+      "WL149.6568_",
+      "RL149.6568_"
+    ]
+  },
+  {
+    "id": "engagement-bellavé",
+    "name": "The Bellavé",
+    "price": 57500,
+    "original": 127700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 80,
+    "variants": [
+      "L147.6566.",
+      "WL147.6566_",
+      "RL147.6566_"
+    ]
+  },
+  {
+    "id": "engagement-valora",
+    "name": "The Valora",
+    "price": 56200,
+    "original": 124800,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 79,
+    "variants": [
+      "L146.6565.",
+      "WL146.6565_",
+      "RL146.6565_"
+    ]
+  },
+  {
+    "id": "engagement-amelisse",
+    "name": "The Amelisse",
+    "price": 48300,
+    "original": 107200,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 82,
+    "variants": [
+      "L145.6564.",
+      "WL145.6564_",
+      "RL145.6564_"
+    ]
+  },
+  {
+    "id": "engagement-orenthia",
+    "name": "The Orenthia",
+    "price": 64800,
+    "original": 143900,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 81,
+    "variants": [
+      "L144.3559.",
+      "WL144.3559.",
+      "PL144.3559."
+    ]
+  },
+  {
+    "id": "engagement-thavyn",
+    "name": "The Thavyn",
+    "price": 96500,
+    "original": 214300,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 83,
+    "variants": [
+      "L143.6563.",
+      "WL143.6563_",
+      "RL143.6563_"
+    ]
+  },
+  {
+    "id": "engagement-ulavelle",
+    "name": "The Ulavelle",
+    "price": 101800,
+    "original": 226100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 84,
+    "variants": [
+      "L142.6562.",
+      "WL142.6562_",
+      "RL142.6562_"
+    ]
+  },
+  {
+    "id": "engagement-sylisse",
+    "name": "The Sylisse",
+    "price": 98500,
+    "original": 218700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 85,
+    "variants": [
+      "L141.6561.",
+      "WL141.6561_",
+      "RL141.6561_"
+    ]
+  },
+  {
+    "id": "engagement-aurentha",
+    "name": "The Aurentha",
+    "price": 88600,
+    "original": 196700,
+    "shapes": [
+      "Radiant"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 86,
+    "variants": [
+      "L140.6560.",
+      "WL140.6560_",
+      "RL140.6560_"
+    ]
+  },
+  {
+    "id": "engagement-ilavyn",
+    "name": "The Ilavyn",
+    "price": 50900,
+    "original": 113100,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 87,
+    "variants": [
+      "L139.6559.",
+      "WL139.6559_",
+      "RL139.6559_"
+    ]
+  },
+  {
+    "id": "engagement-avenelle",
+    "name": "The Avenelle",
+    "price": 53600,
+    "original": 118900,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 88,
+    "variants": [
+      "L138.3558.",
+      "WL138.3558.",
+      "PL138.3558."
+    ]
+  },
+  {
+    "id": "engagement-rosenth",
+    "name": "The Rosenth",
+    "price": 64100,
+    "original": 142500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 89,
+    "variants": [
+      "L137.6558.",
+      "WL137.6558_",
+      "RL137.6558_"
+    ]
+  },
+  {
+    "id": "engagement-nyrelisse",
+    "name": "The Nyrelisse",
+    "price": 63500,
+    "original": 140900,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 90,
+    "variants": [
+      "L136.6557.",
+      "WL136.6557_",
+      "RL136.6557_"
+    ]
+  },
+  {
+    "id": "engagement-kaloria",
+    "name": "The Kaloria",
+    "price": 65400,
+    "original": 145400,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 95,
+    "variants": [
+      "L130.6552.",
+      "WL130.6552_",
+      "RL130.6552_"
+    ]
+  },
+  {
+    "id": "engagement-norisse",
+    "name": "The Norisse",
+    "price": 74000,
+    "original": 164400,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 117,
+    "variants": [
+      "L101.6527.",
+      "WL101.6527_",
+      "RL101.6527_"
+    ]
+  },
+  {
+    "id": "engagement-lorisse",
+    "name": "The lorisse",
+    "price": 60200,
+    "original": 133600,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 123,
+    "variants": [
+      "L97.6522.",
+      "WL97.6522_",
+      "RL97.6522_"
+    ]
+  },
+  {
+    "id": "engagement-cendria",
+    "name": "The Cendria",
+    "price": 68700,
+    "original": 152700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 122,
+    "variants": [
+      "L96.6521.",
+      "WL96.6521_",
+      "RL96.6521_"
+    ]
+  },
+  {
+    "id": "engagement-noravelle",
+    "name": "The Noravelle",
+    "price": 75300,
+    "original": 167400,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 124,
+    "variants": [
+      "L95.6520.",
+      "WL95.6520_",
+      "RL95.6520_"
+    ]
+  },
+  {
+    "id": "engagement-cirethia",
+    "name": "The Cirethia",
+    "price": 86600,
+    "original": 192300,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 126,
+    "variants": [
+      "L92.6517.",
+      "WL92.6517_",
+      "RL92.1308_"
+    ]
+  },
+  {
+    "id": "engagement-halora",
+    "name": "The Halora",
+    "price": 73400,
+    "original": 163000,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 128,
+    "variants": [
+      "L90.6515.",
+      "WL90.6515_",
+      "RL90.6515_"
+    ]
+  },
+  {
+    "id": "engagement-clarenth",
+    "name": "The Clarenth",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 133,
+    "variants": [
+      "L87.6512.",
+      "WL87.6512_",
+      "RL87.6512_"
+    ]
+  },
+  {
+    "id": "engagement-vireth",
+    "name": "The Vireth",
+    "price": 77300,
+    "original": 171800,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 132,
+    "variants": [
+      "L86.6511.",
+      "WL86.6511_",
+      "RL86.76_"
+    ]
+  },
+  {
+    "id": "engagement-lavora",
+    "name": "The Lavora",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 135,
+    "variants": [
+      "L85.6510.",
+      "WL85.6510_",
+      "RL85.6510_"
+    ]
+  },
+  {
+    "id": "engagement-avenyra",
+    "name": "The Avenyra",
+    "price": 62800,
+    "original": 139500,
+    "shapes": [
+      "Princess"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 134,
+    "variants": [
+      "L84.6509.",
+      "WL84.6509_",
+      "RL84.74_"
+    ]
+  },
+  {
+    "id": "engagement-cendoria",
+    "name": "The Cendoria",
+    "price": 62800,
+    "original": 139500,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 137,
+    "variants": [
+      "L83.3550.",
+      "WL83.3550.1_",
+      "RL83.3550.1_"
+    ]
+  },
+  {
+    "id": "engagement-celoria",
+    "name": "The Celoria",
+    "price": 66800,
+    "original": 148300,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 136,
+    "variants": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "engagement-leris",
+    "name": "The Leris",
+    "price": 61500,
+    "original": 136600,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 139,
+    "variants": [
+      "L81.6507.",
+      "WL81.6507_",
+      "RL81.6507_"
+    ]
+  },
+  {
+    "id": "engagement-orissia",
+    "name": "The Orissia",
+    "price": 57500,
+    "original": 127700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+    ],
+    "newestRank": 138,
+    "variants": [
+      "L80.6506.",
+      "WL80.6506_",
+      "RL80.6506_"
+    ]
+  },
+  {
+    "id": "engagement-emavelle",
+    "name": "The Emavelle",
+    "price": 62800,
+    "original": 139500,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire"
+    ],
+    "carats": [
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+    ],
+    "newestRank": 141,
+    "variants": [
+      "L79.6505.",
+      "WL79.6505_",
+      "RL79.6505_"
+    ]
+  },
+  {
+    "id": "engagement-pavisse",
+    "name": "The Pavisse",
+    "price": 60800,
+    "original": 135100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Pave"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "newestRank": 140,
+    "variants": [
+      "L78.6504.",
+      "WL78.6504_",
+      "RL52.3476_"
+    ]
+  },
+  {
+    "id": "engagement-belyna",
+    "name": "The Belyna",
+    "price": 106400,
+    "original": 236400,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 0,
+    "variants": [
+      "L300.8588.",
+      "WL300.8587_",
+      "RL300.8587_"
+    ]
+  },
+  {
+    "id": "engagement-vela",
+    "name": "The Vela",
+    "price": 132800,
+    "original": 295100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Vintage",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 45,
+    "variants": [
+      "L254.1310.",
+      "WL254.1310.",
+      "RL254.1310_"
+    ]
+  },
+  {
+    "id": "engagement-noira",
+    "name": "The Noira",
+    "price": 120900,
+    "original": 268700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 43,
+    "variants": [
+      "L255.1311.",
+      "WL255.1311.",
+      "RL255.1311_"
+    ]
+  },
+  {
+    "id": "engagement-alova",
+    "name": "The Alova",
+    "price": 93200,
+    "original": 207000,
+    "shapes": [
+      "Oval",
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 7,
+    "variants": [
+      "L293.8580.",
+      "WL293.8580_",
+      "RL293.8580_"
+    ]
+  },
+  {
+    "id": "engagement-ziven",
+    "name": "The Ziven",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 47,
+    "variants": [
+      "L251.1002.",
+      "WL251.1002.",
+      "RL251.1002_"
+    ]
+  },
+  {
+    "id": "engagement-aure",
+    "name": "The Aure",
+    "price": 82000,
+    "original": 182100,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 46,
+    "variants": [
+      "L252.1003.",
+      "WL252.1003.",
+      "RL252.1003_"
+    ]
+  },
+  {
+    "id": "engagement-auve",
+    "name": "The Auve",
+    "price": 99800,
+    "original": 221700,
+    "shapes": [
+      "Elongated Cushion"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 44,
+    "variants": [
+      "L253.2018.",
+      "WL253.2018.",
+      "RL253.2018_"
+    ]
+  },
+  {
+    "id": "engagement-avel",
+    "name": "The Avel",
+    "price": 120900,
+    "original": 268700,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 42,
+    "variants": [
+      "L256.1317.",
+      "WL256.1317.",
+      "RL256.1317_"
+    ]
+  },
+  {
+    "id": "engagement-elyra",
+    "name": "The Elyra",
+    "price": 150000,
+    "original": 333200,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Vintage",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 41,
+    "variants": [
+      "L257.1313.",
+      "WL257.1313.",
+      "RL257.1313_"
+    ]
+  },
+  {
+    "id": "engagement-mira",
+    "name": "The Mira",
+    "price": 171800,
+    "original": 381700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Vintage",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 40,
+    "variants": [
+      "L258.1314.",
+      "WL258.1314.",
+      "RL258.1314_"
+    ]
+  },
+  {
+    "id": "engagement-lora",
+    "name": "The Lora",
+    "price": 150000,
+    "original": 333200,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Vintage",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 39,
+    "variants": [
+      "L259.1315.",
+      "WL259.1315.",
+      "RL259.1315_"
+    ]
+  },
+  {
+    "id": "engagement-myrel",
+    "name": "The Myrel",
+    "price": 120900,
+    "original": 268700,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 37,
+    "variants": [
+      "L261.1467.",
+      "WL261.1467.",
+      "RL261.1467_"
+    ]
+  },
+  {
+    "id": "engagement-zeris",
+    "name": "The Zeris",
+    "price": 144700,
+    "original": 321500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 36,
+    "variants": [
+      "L263.1468.",
+      "WL263.1468.",
+      "RL263.1468_"
+    ]
+  },
+  {
+    "id": "engagement-kiora",
+    "name": "The Kiora",
+    "price": 144700,
+    "original": 321500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 35,
+    "variants": [
+      "L264.1469.",
+      "WL264.1469.",
+      "RL264.1469_"
+    ]
+  },
+  {
+    "id": "engagement-lela",
+    "name": "The Lela",
+    "price": 144700,
+    "original": 321500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 34,
+    "variants": [
+      "L265.1470.",
+      "WL265.1470.",
+      "PL265.1470."
+    ]
+  },
+  {
+    "id": "engagement-aira",
+    "name": "The Aira",
+    "price": 160600,
+    "original": 356700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 33,
+    "variants": [
+      "L266.2019.",
+      "WL266.2019.",
+      "PL266.2019."
+    ]
+  },
+  {
+    "id": "engagement-ceova",
+    "name": "The Ceova",
+    "price": 160600,
+    "original": 356700,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 32,
+    "variants": [
+      "L267.2020.",
+      "WL267.2020.",
+      "PL267.2020."
+    ]
+  },
+  {
+    "id": "engagement-lorin",
+    "name": "The Lorin",
+    "price": 120900,
+    "original": 268700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 38,
+    "variants": [
+      "L260.1316.",
+      "WL260.1316.",
+      "RL260.1316_"
+    ]
+  },
+  {
+    "id": "engagement-erela",
+    "name": "The Erela",
+    "price": 160600,
+    "original": 356700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 31,
+    "variants": [
+      "L268.2021.",
+      "WL268.2021.",
+      "RL268.2021_"
+    ]
+  },
+  {
+    "id": "engagement-lior",
+    "name": "The Lior",
+    "price": 156600,
+    "original": 347900,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 30,
+    "variants": [
+      "L269.8081.",
+      "WL269.8081_",
+      "RL269.8081_"
+    ]
+  },
+  {
+    "id": "engagement-kira",
+    "name": "The Kira",
+    "price": 156600,
+    "original": 347900,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 29,
+    "variants": [
+      "L270.8082.",
+      "WL270.8082_",
+      "RL270.8082_"
+    ]
+  },
+  {
+    "id": "engagement-alya",
+    "name": "The Alya",
+    "price": 156600,
+    "original": 347900,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 27,
+    "variants": [
+      "L271.8083.",
+      "WL271.8083_",
+      "RL271.8083_"
+    ]
+  },
+  {
+    "id": "engagement-zyrel",
+    "name": "The Zyrel",
+    "price": 164500,
+    "original": 365500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 28,
+    "variants": [
+      "L272.8084.",
+      "WL272.8084_",
+      "RL272.8084_"
+    ]
+  },
+  {
+    "id": "engagement-kora",
+    "name": "The Kora",
+    "price": 164500,
+    "original": 365500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 26,
+    "variants": [
+      "L273.8085.",
+      "WL273.8085_",
+      "RL273.8085_"
+    ]
+  },
+  {
+    "id": "engagement-selyn",
+    "name": "The Selyn",
+    "price": 164500,
+    "original": 365500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 25,
+    "variants": [
+      "L274.8086.",
+      "WL274.8086_",
+      "RL274.8086_"
+    ]
+  },
+  {
+    "id": "engagement-vora",
+    "name": "The Vora",
+    "price": 152600,
+    "original": 339100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 24,
+    "variants": [
+      "L275.8087.",
+      "WL275.8087_",
+      "RL275.8087_"
+    ]
+  },
+  {
+    "id": "engagement-veya",
+    "name": "The Veya",
+    "price": 152600,
+    "original": 339100,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 23,
+    "variants": [
+      "L276.8088.",
+      "WL276.8088_",
+      "RL276.8088_"
+    ]
+  },
+  {
+    "id": "engagement-vion",
+    "name": "The Vion",
+    "price": 179700,
+    "original": 399300,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire",
+      "Side Stone",
+      "Pave"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 22,
+    "variants": [
+      "L277.8089.",
+      "WL277.8089_",
+      "RL277.8089_"
+    ]
+  },
+  {
+    "id": "engagement-ziora ",
+    "name": "The Ziora",
+    "price": 103100,
+    "original": 229000,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 21,
+    "variants": [
+      "L278.8091.",
+      "WL278.8091_",
+      "RL278.8091_"
+    ]
+  },
+  {
+    "id": "engagement-aera",
+    "name": "The Aera",
+    "price": 140700,
+    "original": 312700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 20,
+    "variants": [
+      "L279.8092.",
+      "WL279.8092_",
+      "RL279.8092_"
+    ]
+  },
+  {
+    "id": "engagement-elora",
+    "name": "The Elora",
+    "price": 140700,
+    "original": 312700,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 19,
+    "variants": [
+      "L280.8093.",
+      "WL280.8093_",
+      "RL280.8093_"
+    ]
+  },
+  {
+    "id": "engagement-lura",
+    "name": "The Lura",
+    "price": 140700,
+    "original": 312700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 18,
+    "variants": [
+      "L281.8094.",
+      "WL281.8094_",
+      "RL281.8094_"
+    ]
+  },
+  {
+    "id": "engagement-virel",
+    "name": "The Virel",
+    "price": 114300,
+    "original": 253900,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 17,
+    "variants": [
+      "L282.8095.",
+      "WL282.8095_",
+      "RL282.8095_"
+    ]
+  },
+  {
+    "id": "engagement-nira",
+    "name": "The Nira",
+    "price": 135500,
+    "original": 301000,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 16,
+    "variants": [
+      "L283.8096.",
+      "WL283.8096_",
+      "RL283.8096_"
+    ]
+  },
+  {
+    "id": "engagement-lira",
+    "name": "The Lira",
+    "price": 135500,
+    "original": 301000,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 15,
+    "variants": [
+      "L284.8097.",
+      "WL284.8097_",
+      "RL284.8097_"
+    ]
+  },
+  {
+    "id": "engagement-sorin",
+    "name": "The Sorin",
+    "price": 80600,
+    "original": 179100,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 14,
+    "variants": [
+      "L285.8098.",
+      "WL285.8098_",
+      "RL285.8098_"
+    ]
+  },
+  {
+    "id": "engagement-lyna",
+    "name": "The Lyna",
+    "price": 83900,
+    "original": 186400,
+    "shapes": [
+      "Oval",
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 13,
+    "variants": [
+      "L286.8570.",
+      "WL286.8570_",
+      "RL286.8570_"
+    ]
+  },
+  {
+    "id": "engagement-evara",
+    "name": "The Evara",
+    "price": 78600,
+    "original": 174700,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 12,
+    "variants": [
+      "L287.8572.",
+      "WL287.8572_",
+      "RL287.8572_"
+    ]
+  },
+  {
+    "id": "engagement-oryn",
+    "name": "The Oryn",
+    "price": 94500,
+    "original": 210000,
+    "shapes": [
+      "Round"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 11,
+    "variants": [
+      "L288.8573.",
+      "WL288.8573_",
+      "RL288.8573_"
+    ]
+  },
+  {
+    "id": "engagement-ryn",
+    "name": "The Ryn",
+    "price": 93200,
+    "original": 207000,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 10,
+    "variants": [
+      "L289.8575.",
+      "WL289.8575_",
+      "RL289.8575_"
+    ]
+  },
+  {
+    "id": "engagement-koora",
+    "name": "The Koora",
+    "price": 105100,
+    "original": 233400,
+    "shapes": [
+      "Emerald"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 9,
+    "variants": [
+      "L290.8577.",
+      "WL290.8577_",
+      "RL290.8577_"
+    ]
+  },
+  {
+    "id": "engagement-fiova",
+    "name": "The Fiova",
+    "price": 110400,
+    "original": 245200,
+    "shapes": [
+      "Radiant",
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Nature",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 8,
+    "variants": [
+      "L291.8578.",
+      "WL291.8578_",
+      "RL291.8578_"
+    ]
+  },
+  {
+    "id": "engagement-bria",
+    "name": "The Bria",
+    "price": 124900,
+    "original": 277500,
+    "shapes": [
+      "Oval"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 6,
+    "variants": [
+      "L292.8579.",
+      "WL292.8579_",
+      "RL292.8579_"
+    ]
+  },
+  {
+    "id": "engagement-qela",
+    "name": "The Qela",
+    "price": 102400,
+    "original": 227500,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 5,
+    "variants": [
+      "L294.8581.",
+      "WL294.8581_",
+      "RL294.8581_"
+    ]
+  },
+  {
+    "id": "engagement-felova",
+    "name": "The Felova",
+    "price": 89900,
+    "original": 199700,
+    "shapes": [
+      "Marquise"
+    ],
+    "styles": [
+      "Solitaire",
+      "Hidden Halo",
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 4,
+    "variants": [
+      "L295.8583.",
+      "WL295.8583_",
+      "RL295.8583_"
+    ]
+  },
+  {
+    "id": "engagement-piela",
+    "name": "The Piela",
+    "price": 93800,
+    "original": 208500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone"
+    ],
+    "carats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 3,
+    "variants": [
+      "L296.8582.",
+      "WL296.8582_",
+      "RL296.8582_"
+    ]
+  },
+  {
+    "id": "engagement-loela",
+    "name": "The Loela",
+    "price": 102400,
+    "original": 227500,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone"
+    ],
+    "carats": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 2,
+    "variants": [
+      "L297.8584.",
+      "WL297.8584_",
+      "RL297.8584_"
+    ]
+  },
+  {
+    "id": "engagement-geova",
+    "name": "The Geova",
+    "price": 118300,
+    "original": 262800,
+    "shapes": [
+      "Pear"
+    ],
+    "styles": [
+      "Solitaire",
+      "Three Stone",
+      "Side Stone"
+    ],
+    "carats": [
+      "1.5",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newestRank": 1,
+    "variants": [
+      "L298.8585.",
+      "WL298.8585_",
+      "RL298.8585_"
+    ]
+  }
+]

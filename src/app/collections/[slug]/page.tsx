@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import FineJewelry from "@/components/product/FineJewelry";
+import { notFound } from "next/navigation";
+import { getCollection, otherCollections } from "@/content/fine-jewelry/collections";
+import CollectionPage from "@/components/product/FineJewelry";
 import BestSellerSection from "@/components/product/BestSellerSection";
 import { ROUTES } from "@/constants/routes";
 
@@ -18,9 +20,9 @@ interface CollectionPageProps {
 
 async function CollectionContent({ params }: CollectionPageProps) {
   const { slug } = await params;
-  if (slug === "fine-jewelry" || slug === "fine-jewellery") {
-    return <FineJewelry />;
-  }
+  const collection = getCollection(slug);
+  if (collection) return <CollectionPage collection={collection} />;
+  if (!otherCollections.has(slug)) notFound();
 
   const title = formatCollectionTitle(slug);
 
@@ -64,11 +66,10 @@ function CollectionHeroFallback() {
   );
 }
 
-export default function CollectionPage({ params }: CollectionPageProps) {
+export default function CollectionRoute({ params }: CollectionPageProps) {
   return (
     <Suspense fallback={<CollectionHeroFallback />}>
       <CollectionContent params={params} />
     </Suspense>
   );
 }
-

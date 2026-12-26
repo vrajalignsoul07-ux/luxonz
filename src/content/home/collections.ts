@@ -33,7 +33,7 @@ export const collectionsCarouselContent: CollectionsCarouselContent = {
       id: "wedding-band",
       title: "Wedding Band",
       ctaLabel: "Shop now",
-      href: ROUTES.shopRings,
+      href: ROUTES.category("wedding-band"),
       image: ASSETS.COLLECTIONS.WEDDING_BAND,
       imageAlt: "Modern yellow, rose, and white gold wedding bands with cream silk ribbon",
     },

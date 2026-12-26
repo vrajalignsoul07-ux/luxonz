@@ -419,3 +419,14 @@ body {
     animation: none;
   }
 }
+
+@keyframes filter-drawer-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-filter-drawer[open] {
+    animation: filter-drawer-up 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
