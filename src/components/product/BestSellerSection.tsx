@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BEST_SELLER_ITEMS } from "@/content/home/bestSellers";
 import { ROUTES } from "@/constants/routes";
 import { useWishlist } from "@/lib/wishlist";
@@ -32,9 +32,21 @@ const METAL_SWATCHES: ReadonlyArray<{
 ];
 
 export default function BestSellerSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
   const wishlist = useWishlist();
   const [activeMetal, setActiveMetal] = useState<Record<string, MetalKey>>({});
   const [activePhotoIndex, setActivePhotoIndex] = useState<Record<string, number>>({});
+
+  function scrollNext() {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    const step = Math.max(el.clientWidth * 0.72, 300);
+    el.scrollBy({ left: step, behavior: "smooth" });
+  }
 
   return (
     <section
@@ -60,6 +72,7 @@ export default function BestSellerSection() {
       {/* Horizontal Carousel Track with 4 Full Cards + Peeking 5th Card */}
       <div className="relative mt-6 w-full sm:mt-8">
         <div
+          ref={scrollRef}
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 pt-2 [scrollbar-width:none] sm:gap-5 sm:px-8 lg:pl-[max(3.5rem,calc((100%_-_1440px)_/_2_+_3.5rem))] lg:pr-8 [&::-webkit-scrollbar]:hidden"
         >
           {BEST_SELLER_ITEMS.map((item) => {
@@ -257,6 +270,17 @@ export default function BestSellerSection() {
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={scrollNext}
+          aria-label="Next best sellers"
+          className="absolute right-4 top-[42%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:right-6 lg:flex"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
       </div>
     </section>
   );
