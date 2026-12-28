@@ -7,6 +7,11 @@ export interface BestSellerItem {
   price: string;
   href: string;
   images: string[];
+  metalImages: {
+    yellow: string[];
+    white: string[];
+    rose: string[];
+  };
   imageAlt: string;
   has360: boolean;
 }
@@ -21,6 +26,14 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
       ASSETS.RINGS.ENGAGEMENT,
       "/images/products/fine-jewelry/orlena/bestseller-side.webp",
     ],
+    metalImages: {
+      yellow: [
+        ASSETS.RINGS.ENGAGEMENT,
+        "/images/products/fine-jewelry/orlena/bestseller-side.webp",
+      ],
+      white: ["/images/products/fine-jewelry/orlena/white.jpg"],
+      rose: ["/images/products/fine-jewelry/orlena/rose.jpg"],
+    },
     imageAlt: "The Orlena oval cut diamond engagement ring in 18k yellow gold",
     has360: false,
   },
@@ -34,6 +47,15 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
       "/images/products/fine-jewelry/bellave/bestseller-34.webp",
       "/images/products/fine-jewelry/bellave/bestseller-side.webp",
     ],
+    metalImages: {
+      yellow: [
+        "/images/products/fine-jewelry/bellave/bestseller-front.webp",
+        "/images/products/fine-jewelry/bellave/bestseller-34.webp",
+        "/images/products/fine-jewelry/bellave/bestseller-side.webp",
+      ],
+      white: ["/images/products/fine-jewelry/bellave/white.jpg"],
+      rose: ["/images/products/fine-jewelry/bellave/rose.jpg"],
+    },
     imageAlt: "The Bellavé oval diamond split shank ring",
     has360: true,
   },
@@ -47,6 +69,15 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
       "/images/products/fine-jewelry/eveloria/bestseller-34.webp",
       "/images/products/fine-jewelry/eveloria/bestseller-side.webp",
     ],
+    metalImages: {
+      yellow: [
+        "/images/products/fine-jewelry/eveloria/bestseller-front.webp",
+        "/images/products/fine-jewelry/eveloria/bestseller-34.webp",
+        "/images/products/fine-jewelry/eveloria/bestseller-side.webp",
+      ],
+      white: ["/images/products/fine-jewelry/eveloria/white.jpg"],
+      rose: ["/images/products/fine-jewelry/eveloria/rose.jpg"],
+    },
     imageAlt: "The Eveloria round diamond split shank ring",
     has360: true,
   },
@@ -59,6 +90,14 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
       "/images/products/fine-jewelry/galissea/bestseller-front.webp",
       "/images/products/fine-jewelry/bellave/bestseller-side.webp",
     ],
+    metalImages: {
+      yellow: [
+        "/images/products/fine-jewelry/galissea/bestseller-front.webp",
+        "/images/products/fine-jewelry/bellave/bestseller-side.webp",
+      ],
+      white: ["/images/products/fine-jewelry/galissea/white.jpg"],
+      rose: ["/images/products/fine-jewelry/galissea/rose.jpg"],
+    },
     imageAlt: "The Galissea oval cut diamond solitaire ring",
     has360: true,
   },
@@ -71,6 +110,14 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
       "/images/products/fine-jewelry/orissia/bestseller-front.webp",
       "/images/products/fine-jewelry/orissia/bestseller-34.webp",
     ],
+    metalImages: {
+      yellow: [
+        "/images/products/fine-jewelry/orissia/bestseller-front.webp",
+        "/images/products/fine-jewelry/orissia/bestseller-34.webp",
+      ],
+      white: ["/images/products/fine-jewelry/orissia/white.jpg"],
+      rose: ["/images/products/fine-jewelry/orissia/rose.jpg"],
+    },
     imageAlt: "The Orissia oval cut diamond hidden halo ring",
     has360: true,
   },

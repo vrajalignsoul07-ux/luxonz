@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { CollectionProduct } from "@/types/collection.types";
+import { useWishlist } from "@/lib/wishlist";
 import ProductSpin from "./ProductSpin";
 
 const price = new Intl.NumberFormat("en-IN", {
@@ -20,10 +21,14 @@ export default function ProductCard({ product, spinning, setSpin }: {
   const sequence = variants[metal]?.sequence;
   const original = product.original && product.original > product.price ? product.original : null;
   const closeSpin = () => setSpin(null);
-  const [liked, setLiked] = useState(false);
+  const wishlist = useWishlist();
+  const liked = wishlist.has(product.id);
   const [side, setSide] = useState(false);
   const photo = side && product.sideImage ? product.sideImage : variants[metal]?.image ?? product.image;
   const productHref = productPath(product.id);
+  const shape = product.attributes.shape?.join(", ") ?? "";
+  const style = product.attributes.style?.join(", ") ?? "";
+  const subtitle = [shape && `${shape} Cut`, "Diamond", style, "Ring"].filter(Boolean).join(" ");
 
   return (
     <article className="font-[family-name:var(--font-albert)] text-[15.5px] leading-[1.3] font-semibold">
@@ -48,7 +53,23 @@ export default function ProductCard({ product, spinning, setSpin }: {
           <ProductSpin key={sequence} sequence={sequence} name={product.name} onClose={closeSpin} />
         )}
         {original && <span className="pointer-events-none absolute top-3 -left-[29px] grid w-[100px] -rotate-45 place-items-center bg-[#ce303c] font-[family-name:var(--font-afacad)] text-[11px] leading-[18px] font-bold tracking-[0.6px] text-white">{Math.round(100 - product.price * 100 / original)}% OFF</span>}
-        <button type="button" className="absolute top-1 right-1 grid size-10 cursor-pointer place-items-center text-[26px] leading-[1.3] text-black" aria-pressed={liked} aria-label={`Favorite ${product.name}`} onClick={() => setLiked(!liked)}>
+        <button
+          type="button"
+          className="absolute top-1 right-1 grid size-10 cursor-pointer place-items-center text-[26px] leading-[1.3] text-black"
+          aria-pressed={liked}
+          aria-label={`Favorite ${product.name}`}
+          onClick={() =>
+            wishlist.toggle({
+              id: product.id,
+              name: product.name,
+              subtitle,
+              price: product.price,
+              original: original ?? undefined,
+              image: variants[metal]?.image ?? product.image,
+              href: productHref,
+            })
+          }
+        >
           <svg width="18" height="18" viewBox="0 0 24 24" fill={liked ? "#ce303c" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M12 21 3.5 12.5C-2 6.5 6 0 12 6c6-6 14 0.5 8.5 6.5Z" />
           </svg>

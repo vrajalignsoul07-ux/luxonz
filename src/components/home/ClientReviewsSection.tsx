@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CLIENT_REVIEWS } from "@/content/home/clientReviews";
 
-const AUTOPLAY_MS = 6000;
-const STEP_CARDS = 2;
+const AUTOPLAY_MS = 4000;
+const STEP_CARDS = 1;
 
 function FiveStars({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -87,8 +87,11 @@ export default function ClientReviewsSection() {
     const current = new DOMMatrix(getComputedStyle(node).transform).m41;
     node.getAnimations().forEach(animation => animation.cancel());
     node.animate(
-      [{ transform: `translateX(${current + delta * width}px)` }, { transform: "translateX(0)" }],
-      { duration: 1050, easing: "cubic-bezier(.22, 1, .36, 1)" }
+      [
+        { transform: `translate3d(${current + delta * width}px, 0, 0)` },
+        { transform: "translate3d(0, 0, 0)" },
+      ],
+      { duration: 1500, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" }
     );
   }, [offset]);
 
@@ -170,7 +173,7 @@ export default function ClientReviewsSection() {
             if (Math.abs(dx) > 45) (dx < 0 ? slideNext : slidePrev)();
           }}
         >
-          <div ref={track} className="flex" style={{ marginLeft: `-${STEP_CARDS * cardWidthPct}%`, width: "100%" }}>
+          <div ref={track} className="flex will-change-transform [backface-visibility:hidden]" style={{ marginLeft: `-${STEP_CARDS * cardWidthPct}%`, width: "100%" }}>
             {Array.from({ length: cardsPerView + STEP_CARDS * 2 }, (_, idx) => {
               const position = offset + idx - STEP_CARDS;
               const review = CLIENT_REVIEWS[((position % total) + total) % total];

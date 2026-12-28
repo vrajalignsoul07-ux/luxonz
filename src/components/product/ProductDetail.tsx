@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { metalOptions } from "@/content/fine-jewelry";
 import { productPath } from "@/constants/routes";
+import { useWishlist } from "@/lib/wishlist";
 
 import ProductBreadcrumb from "./ProductBreadcrumb";
 import ProductGallery from "./ProductGallery";
@@ -74,7 +75,8 @@ export default function ProductDetail({ product, similar, variants }: DetailProp
   const [more, setMore] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
   const [engraving, setEngraving] = useState("");
-  const [liked, setLiked] = useState(false);
+  const wishlist = useWishlist();
+  const liked = wishlist.has(product.id);
   const [info, setInfo] = useState(detailsLabel);
   const variant = variants?.find(v => v.carat === carat && v.metal === metal) ?? product;
   const sku = "sku" in variant ? variant.sku : "";
@@ -92,7 +94,7 @@ export default function ProductDetail({ product, similar, variants }: DetailProp
     if (!earrings && !selection.validate()) return;
     const cart: { id: string; quantity: number }[] = JSON.parse(localStorage.getItem("luxonz-cart") ?? "[]");
     const id = [sku || product.id, carat, metal, selection.size, engraving.trim()].map(encodeURIComponent).join("-");
-    const item = { id, name, carat, metal, price: variant.price, size: selection.size, engraving: engraving.trim(), image: base + front, href: productPath(product.id), quantity: 1 };
+    const item = { id, name, subtitle, carat, metal, price: variant.price, original: variant.original ?? 0, size: selection.size, engraving: engraving.trim(), image: base + front, href: productPath(product.id), quantity: 1 };
     const existing = cart.find(row => row.id === id);
     if (existing) existing.quantity++;
     else cart.push(item);
@@ -157,7 +159,24 @@ export default function ProductDetail({ product, similar, variants }: DetailProp
           <div className="my-3 flex flex-col items-center gap-1"><p className="mt-1 text-lg text-gray-500">Total Price</p>{price}</div>
           {selection.error && <SizeError />}
           <button onClick={addToCart} className="h-[52px] w-full rounded-full bg-[#0a173e] font-serif text-sm tracking-widest text-white transition-colors hover:bg-[#24345f]">ADD TO CART</button>
-          <button aria-pressed={liked} onClick={() => setLiked(!liked)} className="mt-3 h-9 w-full text-sm">{liked ? "♥ ADDED TO WISHLIST" : "♡ ADD TO WISHLIST"}</button>
+          <button
+            type="button"
+            aria-pressed={liked}
+            onClick={() =>
+              wishlist.toggle({
+                id: product.id,
+                name,
+                subtitle,
+                price: variant.price,
+                original: variant.original ?? undefined,
+                image: base + front,
+                href: productPath(product.id),
+              })
+            }
+            className="mt-3 h-9 w-full text-sm"
+          >
+            {liked ? "♥ ADDED TO WISHLIST" : "♡ ADD TO WISHLIST"}
+          </button>
           <div className="my-3 grid grid-cols-4 py-4 text-center text-xs">{Object.entries({delivery:"Free Delivery",warranty:"Warranty",packaging:"Elegant Packaging",returns:"30 Days Free Return"}).map(([icon,label]) => <div key={icon}><Image src={"/icons/benefit-" + icon + ".png"} width={36} height={36} alt="" className="mx-auto mb-2" />{label}</div>)}</div>
           <div className="mb-4 flex min-h-[82px] items-center justify-around gap-2 rounded-lg border border-[#e7d8bc] bg-gradient-to-r from-white to-[#efe5ce] px-3 text-xs">
             <span>Purchases over<br /><strong className="font-serif text-xl">$3,000</strong> CAD</span>

@@ -77,11 +77,7 @@ async function PolicyContent({ params }: PolicyPageProps) {
 
   return (
     <div className="w-full bg-white py-12 text-[#656565] sm:py-16">
-      <div
-        className={`mx-auto px-5 font-[Montserrat,Helvetica,Arial,sans-serif] text-[16px] font-normal leading-[1.6] ${
-          isPageVariant ? "max-w-[766px]" : "max-w-[726px]"
-        }`}
-      >
+      <div className="mx-auto w-full max-w-[1440px] px-5 font-[Montserrat,Helvetica,Arial,sans-serif] text-[16px] font-normal leading-[1.6] sm:px-8 lg:px-14">
         {isPageVariant ? (
           <h1 className="mb-10 font-serif text-[36px] font-normal capitalize leading-[1.3] tracking-[0.6px] text-[#121212] sm:text-[52px]">
             {policy.title}
@@ -128,7 +124,7 @@ async function PolicyContent({ params }: PolicyPageProps) {
 
         {/* Policy Sections */}
         {policy.sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-32">
+          <section key={section.id} id={section.id} className="scroll-mt-[210px]">
             <h3 className="mb-2 mt-7 font-serif text-[22px] font-normal uppercase leading-[1.4] tracking-[0.6px] text-black">
               {section.heading}
             </h3>

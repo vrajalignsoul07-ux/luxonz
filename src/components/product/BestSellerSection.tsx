@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { BEST_SELLER_ITEMS } from "@/content/home/bestSellers";
 import { ROUTES } from "@/constants/routes";
+import { useWishlist } from "@/lib/wishlist";
 
 type MetalKey = "yellow" | "white" | "rose";
 
@@ -32,7 +33,7 @@ const METAL_SWATCHES: ReadonlyArray<{
 
 export default function BestSellerSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [wishlist, setWishlist] = useState<Record<string, boolean>>({});
+  const wishlist = useWishlist();
   const [activeMetal, setActiveMetal] = useState<Record<string, MetalKey>>({});
   const [activePhotoIndex, setActivePhotoIndex] = useState<Record<string, number>>({});
 
@@ -41,10 +42,6 @@ export default function BestSellerSection() {
     if (!el) return;
     const step = Math.max(el.clientWidth * 0.72, 300);
     el.scrollBy({ left: direction === "next" ? step : -step, behavior: "smooth" });
-  }
-
-  function toggleWishlist(id: string) {
-    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 
   return (
@@ -86,10 +83,21 @@ export default function BestSellerSection() {
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 pt-2 [scrollbar-width:none] sm:gap-5 sm:px-8 lg:pl-[max(3.5rem,calc((100%_-_1440px)_/_2_+_3.5rem))] lg:pr-8 [&::-webkit-scrollbar]:hidden"
         >
           {BEST_SELLER_ITEMS.map((item) => {
-            const isLiked = Boolean(wishlist[item.id]);
+            const isLiked = wishlist.has(item.id);
             const selectedMetal = activeMetal[item.id] ?? "yellow";
+            const gallery = item.metalImages[selectedMetal] ?? item.images;
             const photoIdx = activePhotoIndex[item.id] ?? 0;
-            const currentImage = item.images[photoIdx] ?? item.images[0];
+            const currentImage = gallery[photoIdx] ?? gallery[0];
+
+            const stepPhoto = (delta: number) => {
+              setActivePhotoIndex((prev) => ({
+                ...prev,
+                [item.id]: ((prev[item.id] ?? 0) + delta + gallery.length) % gallery.length,
+              }));
+            };
+
+            const [shortName, ...rest] = item.title.split(" — ");
+            const subtitle = rest.join(" — ") || undefined;
 
             return (
               <article
@@ -111,7 +119,17 @@ export default function BestSellerSection() {
                   {/* Top-Right Wishlist Heart (clean bare icon matching Luxumoon) */}
                   <button
                     type="button"
-                    onClick={() => toggleWishlist(item.id)}
+                    onClick={() =>
+                      wishlist.toggle({
+                        id: item.id,
+                        name: shortName,
+                        subtitle,
+                        price: 0,
+                        priceLabel: item.price,
+                        image: currentImage,
+                        href: item.href,
+                      })
+                    }
                     aria-label={
                       isLiked
                         ? `Remove ${item.title} from wishlist`
@@ -146,31 +164,67 @@ export default function BestSellerSection() {
                     </span>
                   )}
 
+                  {/* Per-Card Left/Right Photo Arrows */}
+                  {gallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          stepPhoto(-1);
+                        }}
+                        aria-label={`Previous photo of ${item.title}`}
+                        className="absolute left-2 top-1/2 z-10 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/20 bg-surface/90 text-ink-deep shadow-sm transition hover:scale-105 hover:bg-surface lg:opacity-0 lg:group-hover:opacity-100"
+                      >
+                        <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          stepPhoto(1);
+                        }}
+                        aria-label={`Next photo of ${item.title}`}
+                        className="absolute right-2 top-1/2 z-10 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/20 bg-surface/90 text-ink-deep shadow-sm transition hover:scale-105 hover:bg-surface lg:opacity-0 lg:group-hover:opacity-100"
+                      >
+                        <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
+                        </svg>
+                      </button>
+                    </>
+                  )}
+
                   {/* Bottom-Center Interactive Image Angle Dots */}
-                  <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
-                    {item.images.map((_, idx) => {
-                      const isDotActive = idx === photoIdx;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() =>
-                            setActivePhotoIndex((prev) => ({
-                              ...prev,
-                              [item.id]: idx,
-                            }))
-                          }
-                          aria-label={`View angle ${idx + 1} of ${item.title}`}
-                          aria-pressed={isDotActive}
-                          className={`cursor-pointer rounded-full transition-all ${
-                            isDotActive
-                              ? "h-1.5 w-1.5 bg-ink-deep"
-                              : "h-1.5 w-1.5 bg-ink-deep/25 hover:bg-ink-deep/60"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
+                  {gallery.length > 1 && (
+                    <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
+                      {gallery.map((_, idx) => {
+                        const isDotActive = idx === photoIdx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() =>
+                              setActivePhotoIndex((prev) => ({
+                                ...prev,
+                                [item.id]: idx,
+                              }))
+                            }
+                            aria-label={`View angle ${idx + 1} of ${item.title}`}
+                            aria-pressed={isDotActive}
+                            className={`cursor-pointer rounded-full transition-all ${
+                              isDotActive
+                                ? "h-1.5 w-1.5 bg-ink-deep"
+                                : "h-1.5 w-1.5 bg-ink-deep/25 hover:bg-ink-deep/60"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Card Info: Full-width Title on Top, Price Left + Swatches Right Below */}
@@ -195,12 +249,16 @@ export default function BestSellerSection() {
                           <button
                             key={swatch.key}
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
                               setActiveMetal((prev) => ({
                                 ...prev,
                                 [item.id]: swatch.key,
-                              }))
-                            }
+                              }));
+                              setActivePhotoIndex((prev) => ({
+                                ...prev,
+                                [item.id]: 0,
+                              }));
+                            }}
                             aria-label={`${swatch.label} finish`}
                             aria-pressed={isActive}
                             className={`h-[19px] w-[19px] cursor-pointer rounded-full transition-transform hover:scale-110 ${

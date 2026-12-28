@@ -2,10 +2,58 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import BestSellerSection from "@/components/product/BestSellerSection";
+import { ROUTES } from "@/constants/routes";
 
-type CartItem = { href?: string; image?: string; id: string; name: string; price: number; carat: string; metal: string; size: string; engraving?: string; quantity: number };
-const format = (amount: number) => `Rs. ${amount.toLocaleString("en-IN")}.00`;
+type CartItem = {
+  id: string;
+  name: string;
+  subtitle?: string;
+  href?: string;
+  image?: string;
+  price: number;
+  original?: number;
+  carat: string;
+  metal: string;
+  size: string;
+  engraving?: string;
+  quantity: number;
+};
+
+const GIFT_PACKAGING_PRICE = 1700;
+const CARAT_OPTIONS = ["1", "1.5", "2", "2.5", "3", "3.5", "4"];
+const METAL_OPTIONS = [
+  "10K Yellow Gold",
+  "10K White Gold",
+  "10K Rose Gold",
+  "14K Yellow Gold",
+  "14K White Gold",
+  "14K Rose Gold",
+  "18K Yellow Gold",
+  "18K White Gold",
+  "18K Rose Gold",
+  "Platinum",
+];
+const RING_SIZES = Array.from({ length: 35 }, (_, i) => String(3 + i / 4));
+
+const PAYMENT_BADGES = [
+  { label: "AMEX", bg: "bg-[#2E77BC]", text: "text-white" },
+  { label: "Apple Pay", bg: "bg-white", text: "text-[#111111]" },
+  { label: "Bancontact", bg: "bg-white", text: "text-[#005498]" },
+  { label: "Diners", bg: "bg-white", text: "text-[#0079BE]" },
+  { label: "Discover", bg: "bg-white", text: "text-[#E76F00]" },
+  { label: "G Pay", bg: "bg-white", text: "text-[#3C4043]" },
+  { label: "Mastercard", bg: "bg-[#1A1F2E]", text: "text-[#F79E1B]" },
+  { label: "MB WAY", bg: "bg-white", text: "text-[#111111]" },
+  { label: "PayPal", bg: "bg-white", text: "text-[#003087]" },
+  { label: "Satispay", bg: "bg-[#E94534]", text: "text-white" },
+  { label: "shop", bg: "bg-[#5A31F4]", text: "text-white" },
+  { label: "VISA", bg: "bg-[#1A1F71]", text: "text-white" },
+];
+
+const formatMoney = (amount: number) =>
+  `Rs. ${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 function subscribe(callback: () => void) {
   window.addEventListener("luxonz:cart-updated", callback);
@@ -16,8 +64,28 @@ function subscribe(callback: () => void) {
   };
 }
 
+function DeliveryDateText() {
+  const [range, setRange] = useState("25–32 business days");
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const formatted = [25, 32].map((days) => {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      });
+      setRange(`${formatted[0]} to ${formatted[1]}`);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return <strong className="font-semibold text-white">{range}</strong>;
+}
+
 export default function CartPage() {
-  const stored = useSyncExternalStore(subscribe, () => localStorage.getItem("luxonz-cart") ?? "[]", () => null);
+  const stored = useSyncExternalStore(
+    subscribe,
+    () => localStorage.getItem("luxonz-cart") ?? "[]",
+    () => null
+  );
   const ready = stored !== null;
   let items: CartItem[] = [];
   try {
@@ -27,18 +95,750 @@ export default function CartPage() {
     items = [];
   }
 
+  const [giftPackaging, setGiftPackaging] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [giftNote, setGiftNote] = useState("");
+  const [discountOpen, setDiscountOpen] = useState(false);
+  const [discountCode, setDiscountCode] = useState("");
+  const [discountMessage, setDiscountMessage] = useState("");
+  const [editingItem, setEditingItem] = useState<CartItem | null>(null);
+  const [editCarat, setEditCarat] = useState("");
+  const [editMetal, setEditMetal] = useState("");
+  const [editSize, setEditSize] = useState("");
+  const [editEngraving, setEditEngraving] = useState("");
+  const [checkoutToast, setCheckoutToast] = useState(false);
+
   function save(next: CartItem[]) {
     localStorage.setItem("luxonz-cart", JSON.stringify(next));
     window.dispatchEvent(new Event("luxonz:cart-updated"));
   }
 
-  const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
-  return <section className="mx-auto min-h-[55vh] max-w-[1250px] px-5 py-12 text-[#101b3f] sm:py-16">
-    <div className="flex items-end justify-between border-b border-[#e5e0d5] pb-5"><div><p className="text-xs uppercase tracking-[.22em]">Your selections</p><h1 className="mt-2 font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl">Your Shopping Cart</h1></div><span className="pb-1 text-sm">{items.reduce((count, item) => count + item.quantity, 0)} items</span></div>
-    {!ready ? <p className="py-12 text-center">Loading your bag…</p> : items.length === 0 ? <div className="py-16 text-center"><p className="font-[family-name:var(--font-cormorant)] text-3xl">Your cart is empty</p><p className="mt-2 text-sm text-[#6c7280]">Find a piece you love and it will be waiting here.</p><Link href="/collections/fine-jewelry" className="mt-7 inline-flex rounded-full bg-[#101b3f] px-7 py-3 text-sm text-white">Continue shopping</Link></div> : <div className="grid gap-10 py-8 lg:grid-cols-[1.55fr_.8fr]">
-      <div className="divide-y divide-[#e5e0d5]">{items.map((item) => <article key={item.id} className="grid grid-cols-[100px_1fr] gap-4 py-5 first:pt-0 sm:grid-cols-[140px_1fr_auto]"><div className="relative aspect-square overflow-hidden rounded-xl bg-[#f5f4f1]"><Image src={item.image ?? "/images/products/fine-jewelry/delorenth/yellow.jpg"} alt={item.name} fill sizes="140px" className="object-cover" /></div><div><Link href={item.href ?? "/products/the-delorenth-3-ct-elongated-cushion-hidden-halo-thick-band-solitaire-ring"} className="font-[family-name:var(--font-cormorant)] text-2xl hover:underline">{item.name}</Link><p className="mt-1 text-sm text-[#656d7f]">{[item.carat && item.carat + " ct", item.metal, item.size && "Size " + item.size].filter(Boolean).join(" · ")}</p>{item.engraving && <p className="mt-1 text-sm text-[#656d7f]">Engraving: {item.engraving}</p>}<div className="mt-3 flex items-center gap-3"><label htmlFor={`qty-${item.id}`} className="text-xs">Qty</label><select id={`qty-${item.id}`} value={item.quantity} onChange={(event) => save(items.map((row) => row.id === item.id ? { ...row, quantity: Number(event.target.value) } : row))} className="rounded border border-[#d7d0c3] px-2 py-1 text-sm">{[1, 2, 3, 4, 5].map((qty) => <option key={qty}>{qty}</option>)}</select><button type="button" onClick={() => save(items.filter((row) => row.id !== item.id))} className="text-xs underline">Remove</button></div></div><p className="col-start-2 font-semibold sm:col-start-auto">{format(item.price * item.quantity)}</p></article>)}</div>
-      <aside className="h-fit rounded-2xl bg-[#f7f6f3] p-6 sm:p-7"><h2 className="font-[family-name:var(--font-cormorant)] text-3xl">Order Summary</h2><div className="mt-5 flex justify-between border-b border-[#ded9cf] pb-4 text-sm"><span>Subtotal</span><span>{format(subtotal)}</span></div><p className="mt-4 text-xs leading-5 text-[#687083]">Shipping and taxes are calculated at checkout. Complimentary delivery is included.</p><button type="button" className="mt-6 min-h-12 w-full rounded-full bg-[#101b3f] px-5 font-semibold text-white">Proceed to checkout</button><Link href="/collections/fine-jewelry" className="mt-4 block text-center text-sm underline">Continue shopping</Link><div className="mt-6 border-t border-[#ded9cf] pt-5"><p className="text-sm font-semibold">Need help choosing?</p><p className="mt-1 text-xs leading-5 text-[#687083]">Our jewelry specialists are here to help with sizing, stones, and your order.</p><Link href="/contact-us" className="mt-2 inline-block text-sm underline">Contact us</Link></div></aside>
-    </div>}
-    <section className="mt-8 border-t border-[#e5e0d5] pt-8"><h2 className="text-center font-[family-name:var(--font-cormorant)] text-3xl">Compliments your order</h2><div className="mx-auto mt-5 max-w-3xl rounded-xl border border-[#e5e0d5] p-5 sm:flex sm:items-center sm:justify-between"><div><p className="font-semibold">Elegant gift packaging</p><p className="mt-1 text-sm text-[#687083]">A beautiful presentation for a moment worth remembering.</p></div><span className="mt-3 inline-block text-sm sm:mt-0">Included with your order</span></div></section>
-  </section>;
+  function openChangeOptions(item: CartItem) {
+    setEditingItem(item);
+    setEditCarat(item.carat || "1");
+    setEditMetal(item.metal || "10K Yellow Gold");
+    setEditSize(item.size || "7");
+    setEditEngraving(item.engraving || "");
+  }
+
+  function saveOptions() {
+    if (!editingItem) return;
+    save(
+      items.map((row) =>
+        row.id === editingItem.id
+          ? {
+              ...row,
+              carat: editCarat,
+              metal: editMetal,
+              size: editSize,
+              engraving: editEngraving.trim(),
+            }
+          : row
+      )
+    );
+    setEditingItem(null);
+  }
+
+  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const itemsSubtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = itemsSubtotal + (giftPackaging && items.length > 0 ? GIFT_PACKAGING_PRICE : 0);
+  const totalSavings = items.reduce((sum, item) => {
+    const orig = item.original && item.original > item.price ? item.original : 0;
+    return sum + (orig ? (orig - item.price) * item.quantity : 0);
+  }, 0);
+
+  return (
+    <div className="w-full bg-white text-[#0A173E]">
+      <section className="mx-auto w-full max-w-[1600px] px-5 pb-14 pt-8 sm:px-8 lg:px-12 lg:pt-10">
+        {/* Top Back Arrow + Centered Header */}
+        <div className="relative mb-9 flex flex-col items-center text-center">
+          <Link
+            href={ROUTES.shop}
+            aria-label="Continue shopping"
+            className="absolute left-0 top-1 grid size-9 place-items-center rounded-full border border-[#E7E3D8] bg-white text-[#0A173E] transition hover:border-[#0A173E]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} className="size-4" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6 6-6-6 6-6" />
+            </svg>
+          </Link>
+
+          <p className="font-[family-name:var(--font-afacad)] text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#8A6A35]">
+            ◆ YOUR BAG ◆
+          </p>
+          <h1 className="mt-2 font-sans text-[30px] font-bold uppercase leading-[1.1] tracking-[0.02em] text-[#0A173E] sm:text-[36px]">
+            YOUR{" "}
+            <span className="relative inline-block font-serif italic font-normal normal-case tracking-normal">
+              Selection
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 14"
+                fill="none"
+                className="absolute -bottom-1 left-0 h-3 w-full"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M3 10.5C50 3 125 2.5 177 8.5"
+                  stroke="#C8323A"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h1>
+          <p className="mt-3 font-[family-name:var(--font-afacad)] text-[15px] text-[#4A5168]">
+            {!ready
+              ? "Loading your bag…"
+              : items.length === 0
+                ? "Your bag is empty, for now."
+                : `${totalCount} ${totalCount === 1 ? "piece" : "pieces"}, handcrafted to order for you`}
+          </p>
+        </div>
+
+        {/* Empty Cart State */}
+        {ready && items.length === 0 && (
+          <div className="mx-auto max-w-[680px] pb-8 pt-6 text-center">
+            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-full bg-[#FBF8F1] text-[#8A6A35]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.3} className="size-8" aria-hidden="true">
+                <path d="M6 3h12l4 6-10 12L2 9l4-6Z" strokeLinejoin="round" />
+                <path d="M2 9h20M12 21 8.5 9 12 3l3.5 6L12 21Z" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <h2 className="font-serif text-[28px] font-normal italic text-[#0A173E] sm:text-[32px]">
+              Waiting for something beautiful.
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-md font-[family-name:var(--font-afacad)] text-[16px] leading-relaxed text-[#4A5168]">
+              Explore our lab-grown diamond collections, or let us design a piece that is entirely yours.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href={ROUTES.category("engagement-rings")}
+                className="rounded-[5px] bg-[#0A173E] px-6 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#13224F]"
+              >
+                Shop Engagement Rings
+              </Link>
+              <Link
+                href={ROUTES.category("wedding-band")}
+                className="rounded-[5px] border border-[#0A173E] bg-white px-6 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A173E] transition hover:bg-[#FBF8F1]"
+              >
+                Shop Wedding Bands
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {[
+                { label: "Free insured shipping", icon: "M2 7h11v9H2zM13 10h4l3 3v3h-7z" },
+                { label: "30-day returns", icon: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" },
+                { label: "Lifetime warranty", icon: "M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z" },
+              ].map((badge) => (
+                <div
+                  key={badge.label}
+                  className="flex flex-col items-center gap-2 rounded-[10px] border border-[#E7E3D8] bg-white px-4 py-5 text-center"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="size-5 text-[#8A6A35]" aria-hidden="true">
+                    <path d={badge.icon} strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="font-[family-name:var(--font-afacad)] text-[14px] text-[#4A5168]">
+                    {badge.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-7 font-[family-name:var(--font-afacad)] text-[15px] text-[#4A5168]">
+              Need help choosing?{" "}
+              <Link href={ROUTES.contact} className="font-semibold text-[#0A173E] underline underline-offset-4">
+                Talk to us
+              </Link>
+            </p>
+          </div>
+        )}
+
+        {/* Filled Cart Layout */}
+        {ready && items.length > 0 && (
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_410px] xl:gap-10">
+            {/* Left Column: Items, Gift Note & Trust Row */}
+            <div>
+              <div className="space-y-4">
+                {items.map((item, idx) => {
+                  const origPrice = item.original && item.original > item.price ? item.original : 0;
+                  const itemSavings = origPrice ? (origPrice - item.price) * item.quantity : 0;
+                  const displayTitle = item.subtitle ? `${item.name} – ${item.subtitle}` : item.name;
+
+                  return (
+                    <article
+                      key={item.id}
+                      className="rounded-[12px] border border-[#E7E3D8] bg-white p-4 sm:p-5"
+                    >
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                        <Link
+                          href={item.href ?? ROUTES.shop}
+                          className="relative size-[96px] shrink-0 overflow-hidden rounded-[8px] bg-[#FBF8F1]"
+                        >
+                          <Image
+                            src={item.image ?? "/images/products/fine-jewelry/delorenth/yellow.jpg"}
+                            alt={item.name}
+                            fill
+                            sizes="96px"
+                            className="object-cover"
+                          />
+                        </Link>
+
+                        <div className="min-w-0 flex-1">
+                          <Link
+                            href={item.href ?? ROUTES.shop}
+                            className="font-sans text-[15px] font-semibold leading-snug text-[#0A173E] hover:text-[#8A6A35]"
+                          >
+                            {displayTitle}
+                          </Link>
+
+                          {/* Option Pills */}
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {item.carat && (
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                                Carat Weight <strong className="font-semibold text-[#0A173E]">{item.carat}</strong>
+                              </span>
+                            )}
+                            {item.metal && (
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                                Metal Type <strong className="font-semibold text-[#0A173E]">{item.metal}</strong>
+                              </span>
+                            )}
+                            {item.size && (
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                                Ring Size <strong className="font-semibold text-[#0A173E]">{item.size}</strong>
+                              </span>
+                            )}
+                          </div>
+
+                          {item.engraving && (
+                            <p className="mt-1.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#6B7280]">
+                              Engraving: {item.engraving}
+                            </p>
+                          )}
+
+                          {/* Quantity Stepper + Actions */}
+                          <div className="mt-3.5 flex flex-wrap items-center gap-4">
+                            <div className="inline-flex h-[32px] items-center rounded-[5px] border border-[#E7E3D8] bg-white">
+                              <button
+                                type="button"
+                                aria-label="Decrease quantity"
+                                onClick={() =>
+                                  item.quantity <= 1
+                                    ? save(items.filter((row) => row.id !== item.id))
+                                    : save(
+                                        items.map((row) =>
+                                          row.id === item.id ? { ...row, quantity: row.quantity - 1 } : row
+                                        )
+                                      )
+                                }
+                                className="grid h-full w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
+                              >
+                                −
+                              </button>
+                              <span className="min-w-[26px] text-center font-sans text-[13px] font-semibold text-[#0A173E]">
+                                {item.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label="Increase quantity"
+                                onClick={() =>
+                                  save(
+                                    items.map((row) =>
+                                      row.id === item.id ? { ...row, quantity: row.quantity + 1 } : row
+                                    )
+                                  )
+                                }
+                                className="grid h-full w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
+                              >
+                                +
+                              </button>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => openChangeOptions(item)}
+                              className="cursor-pointer font-[family-name:var(--font-afacad)] text-[13.5px] text-[#4A5168] underline underline-offset-[3px] transition hover:text-[#0A173E]"
+                            >
+                              Change options
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => save(items.filter((row) => row.id !== item.id))}
+                              className="cursor-pointer font-[family-name:var(--font-afacad)] text-[13.5px] text-[#4A5168] underline underline-offset-[3px] transition hover:text-[#C8323A]"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Right Price Column */}
+                        <div className="shrink-0 sm:text-right">
+                          {origPrice > 0 && (
+                            <p className="font-[family-name:var(--font-cormorant)] text-[14px] font-medium text-[#8D93A0] line-through lining-nums">
+                              {formatMoney(origPrice * item.quantity)}
+                            </p>
+                          )}
+                          <p className="font-[family-name:var(--font-cormorant)] text-[19px] font-bold leading-tight text-[#0A173E] lining-nums">
+                            {formatMoney(item.price * item.quantity)}
+                          </p>
+                          {itemSavings > 0 && (
+                            <p className="mt-0.5 font-[family-name:var(--font-cormorant)] text-[13.5px] font-semibold text-[#2E7D4F] lining-nums">
+                              You save {formatMoney(itemSavings)}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Added Gift Packaging Sub-row (attached to first item) */}
+                      {idx === 0 && giftPackaging && (
+                        <div className="mt-4 border-t border-[#EFECE4] pt-3.5">
+                          <p className="mb-2 font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-[#8A6A35]">
+                            ADDED TO THIS PIECE
+                          </p>
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2.5">
+                              <span className="grid size-8 place-items-center rounded-[6px] bg-[#FBF8F1] text-[#8A6A35]">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-4" aria-hidden="true">
+                                  <rect x="3" y="8" width="18" height="4" rx="1" />
+                                  <path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+                                </svg>
+                              </span>
+                              <span className="font-sans text-[13.5px] font-medium text-[#0A173E]">
+                                Gift Packaging
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="font-[family-name:var(--font-cormorant)] text-[14.5px] font-semibold text-[#0A173E] lining-nums">
+                                +{formatMoney(GIFT_PACKAGING_PRICE)}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label="Remove Gift Packaging"
+                                onClick={() => setGiftPackaging(false)}
+                                className="grid size-6 cursor-pointer place-items-center rounded-full border border-[#E7E3D8] text-[14px] leading-none text-[#4A5168] hover:border-[#0A173E] hover:text-[#0A173E]"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Expandable Gift Message / Note */}
+              <div className="mt-5">
+                <button
+                  type="button"
+                  aria-expanded={noteOpen}
+                  onClick={() => setNoteOpen((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-2 font-[family-name:var(--font-afacad)] text-[15px] font-medium text-[#0A173E] hover:text-[#8A6A35]"
+                >
+                  <span aria-hidden="true" className="text-[16px] leading-none">
+                    {noteOpen ? "−" : "+"}
+                  </span>
+                  <span>Add a gift message or note</span>
+                </button>
+                {noteOpen && (
+                  <textarea
+                    rows={3}
+                    value={giftNote}
+                    onChange={(e) => setGiftNote(e.target.value)}
+                    placeholder="Your message, engraving request or delivery note"
+                    className="mt-2.5 w-full resize-y rounded-[8px] border border-[#E7E3D8] bg-white px-4 py-3 font-[family-name:var(--font-afacad)] text-[14.5px] text-[#0A173E] outline-none placeholder:text-[#8D93A0] focus:border-[#0A173E]"
+                  />
+                )}
+              </div>
+
+              {/* Trust Badges + Need Help Choosing Row */}
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1.9fr]">
+                {[
+                  { label: "Free insured shipping", icon: "M2 7h11v9H2zM13 10h4l3 3v3h-7z" },
+                  { label: "30-day returns", icon: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" },
+                  { label: "Lifetime warranty", icon: "M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z" },
+                ].map((badge) => (
+                  <div
+                    key={badge.label}
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-[10px] border border-[#E7E3D8] bg-white px-3 py-4 text-center"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="size-4.5 text-[#8A6A35]" aria-hidden="true">
+                      <path d={badge.icon} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="font-[family-name:var(--font-afacad)] text-[13px] leading-tight text-[#4A5168]">
+                      {badge.label}
+                    </span>
+                  </div>
+                ))}
+
+                <Link
+                  href={ROUTES.contact}
+                  className="flex items-center justify-between gap-3 rounded-[10px] border border-[#0A173E] bg-white px-4 py-4 transition hover:bg-[#FBF8F1] sm:col-span-3 lg:col-span-1"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 text-[#8A6A35]">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-4.5" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="font-sans text-[13.5px] font-semibold text-[#0A173E]">
+                        Need help choosing?
+                      </p>
+                      <p className="font-[family-name:var(--font-afacad)] text-[12.5px] leading-snug text-[#6B7280]">
+                        Not sure about size, stone or band? Ask us.
+                      </p>
+                    </div>
+                  </div>
+                  <span aria-hidden="true" className="text-lg text-[#0A173E]">
+                    →
+                  </span>
+                </Link>
+              </div>
+
+              <p className="mt-4 text-center font-[family-name:var(--font-afacad)] text-[14px] text-[#4A5168] lg:pr-4 lg:text-right">
+                Prefer a call?{" "}
+                <Link
+                  href={ROUTES.customEngagementRings}
+                  className="font-semibold text-[#0A173E] underline underline-offset-4 hover:text-[#8A6A35]"
+                >
+                  Book a free consultation
+                </Link>
+              </p>
+            </div>
+
+            {/* Right Column: Sticky Dark Navy ORDER SUMMARY Card */}
+            <aside className="lg:sticky lg:top-[110px]">
+              <div className="rounded-[14px] bg-[#0A173E] p-6 text-white shadow-[0_18px_40px_-14px_rgba(10,23,62,0.35)]">
+                <h2 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-white">
+                  ORDER SUMMARY
+                </h2>
+
+                {/* Gift Packaging Toggle Box */}
+                <div className="mt-4 flex items-center justify-between gap-3 rounded-[8px] border border-white/15 bg-white/[0.06] p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-[6px] bg-white text-[#0A173E]">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
+                        <rect x="3" y="8" width="18" height="4" rx="1" />
+                        <path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+                        <path d="M12 8c-1.5-3-5-3.5-5-1s3.5 1 5 1Zm0 0c1.5-3 5-3.5 5-1s-3.5 1-5 1Z" />
+                      </svg>
+                    </span>
+                    <div className="leading-tight">
+                      <p className="font-sans text-[13px] font-semibold text-white">
+                        Gift Packaging
+                      </p>
+                      <p className="mt-0.5 font-[family-name:var(--font-cormorant)] text-[14px] text-white/80 lining-nums">
+                        {formatMoney(GIFT_PACKAGING_PRICE)}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={giftPackaging}
+                    aria-label="Gift packaging"
+                    onClick={() => setGiftPackaging((prev) => !prev)}
+                    className={`relative h-[24px] w-[42px] shrink-0 cursor-pointer rounded-full border transition-colors ${
+                      giftPackaging
+                        ? "border-[#E6D3A8] bg-[#E6D3A8]/30"
+                        : "border-white/25 bg-white/10"
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-[2px] size-[18px] rounded-full bg-white transition-transform ${
+                        giftPackaging ? "left-[20px]" : "left-[2px]"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Subtotal & Shipping */}
+                <div className="mt-5 space-y-2.5 border-b border-white/15 pb-4 text-[14px]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/80">Subtotal</span>
+                    <span className="font-[family-name:var(--font-cormorant)] text-[16px] font-semibold text-white lining-nums">
+                      {formatMoney(subtotal)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/80">Shipping</span>
+                    <span className="text-white/95">Free, insured</span>
+                  </div>
+                </div>
+
+                {/* Collapsible Discount Code */}
+                <div className="border-b border-white/15 py-3.5">
+                  <button
+                    type="button"
+                    aria-expanded={discountOpen}
+                    onClick={() => setDiscountOpen((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 font-sans text-[13px] font-medium text-white/95 hover:text-[#E6D3A8]"
+                  >
+                    <span aria-hidden="true">{discountOpen ? "−" : "+"}</span>
+                    <span>Discount code</span>
+                  </button>
+                  {discountOpen && (
+                    <div className="mt-3">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={discountCode}
+                          onChange={(e) => {
+                            setDiscountCode(e.target.value);
+                            setDiscountMessage("");
+                          }}
+                          placeholder="Enter code"
+                          className="h-9 flex-1 rounded-[5px] border border-white/20 bg-white/10 px-3 font-sans text-[13px] text-white outline-none placeholder:text-white/50 focus:border-[#E6D3A8]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDiscountMessage(
+                              discountCode.trim()
+                                ? "Discount codes are applied at checkout."
+                                : "Please enter a discount code."
+                            )
+                          }
+                          className="h-9 cursor-pointer rounded-[5px] bg-white px-4 font-sans text-[12.5px] font-semibold text-[#0A173E] transition hover:bg-[#E6D3A8]"
+                        >
+                          Apply
+                        </button>
+                      </div>
+                      {discountMessage && (
+                        <p className="mt-1.5 text-[11.5px] text-white/75">{discountMessage}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Total */}
+                <div className="pb-4 pt-4">
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-white">
+                      TOTAL
+                    </span>
+                    <span className="font-[family-name:var(--font-cormorant)] text-[25.5px] font-bold leading-[27px] text-white lining-nums">
+                      {formatMoney(subtotal)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-right text-[11.5px] text-white/60">
+                    Taxes calculated at checkout.
+                  </p>
+                </div>
+
+                {/* Savings Banner */}
+                {totalSavings > 0 && (
+                  <p className="mb-3.5 rounded-[6px] bg-[rgba(159,216,180,0.14)] px-2.5 py-2 text-center font-[family-name:var(--font-cormorant)] text-[14.5px] font-bold text-[#BFE6CC] lining-nums">
+                    ◆ You&apos;re saving {formatMoney(totalSavings)} on this order
+                  </p>
+                )}
+
+                {/* Delivery Estimate Pill */}
+                <div className="mb-4 flex items-center gap-2 rounded-[6px] border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[13px] text-white/85">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-4 shrink-0 text-[#E6D3A8]" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="1.5" />
+                    <path d="M8 3v4M16 3v4M3 10h18" />
+                  </svg>
+                  <span>
+                    Arrives <DeliveryDateText />
+                  </span>
+                </div>
+
+                {/* Checkout Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCheckoutToast(true);
+                    setTimeout(() => setCheckoutToast(false), 3000);
+                  }}
+                  className="flex h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-[5px] bg-[#E6D3A8] px-5 font-sans text-[15px] font-semibold uppercase tracking-[0.12em] text-[#0A173E] transition hover:bg-[#d8c18b]"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} className="size-4" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                  <span>SECURE CHECKOUT</span>
+                </button>
+
+                {checkoutToast && (
+                  <p role="status" className="mt-2.5 text-center text-[12px] text-[#E6D3A8]">
+                    Checkout will connect to your payment gateway when configured.
+                  </p>
+                )}
+
+                {/* Payment Badges */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+                  {PAYMENT_BADGES.map((badge) => (
+                    <span
+                      key={badge.label}
+                      className={`inline-flex h-[20px] items-center justify-center rounded-[3px] px-1.5 text-[8.5px] font-bold tracking-[0.03em] ${badge.bg} ${badge.text}`}
+                    >
+                      {badge.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
+        )}
+      </section>
+
+      {/* Below-cart Best Sellers */}
+      <BestSellerSection />
+
+      {/* Change Options Modal */}
+      {editingItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Change options"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setEditingItem(null);
+          }}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-4"
+        >
+          <div className="relative max-h-[90dvh] w-full max-w-[520px] overflow-y-auto rounded-[16px] bg-white p-6 text-[#0A173E] shadow-2xl sm:p-7">
+            <button
+              type="button"
+              aria-label="Close change options"
+              onClick={() => setEditingItem(null)}
+              className="absolute right-4 top-3.5 grid size-8 cursor-pointer place-items-center rounded-full text-[24px] leading-none text-[#4A5168] hover:bg-[#F3EFE6]"
+            >
+              ×
+            </button>
+
+            {/* Header */}
+            <div className="mb-5 flex items-center gap-4 border-b border-[#EFE6D2] pb-4 pr-8">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-[8px] bg-[#FBF8F1]">
+                <Image
+                  src={editingItem.image ?? "/images/products/fine-jewelry/delorenth/yellow.jpg"}
+                  alt={editingItem.name}
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8A6A35]">
+                  CHANGE OPTIONS
+                </p>
+                <h2 className="font-sans text-[16px] font-semibold text-[#0A173E]">
+                  {editingItem.name}
+                </h2>
+                <p className="font-[family-name:var(--font-cormorant)] text-[16px] font-bold text-[#0A173E] lining-nums">
+                  {formatMoney(editingItem.price)}
+                </p>
+              </div>
+            </div>
+
+            {/* Carat Weight */}
+            <div className="mb-5">
+              <p className="mb-2 text-[13.5px] font-semibold">
+                Carat Weight: <span className="font-normal text-[#6B7280]">{editCarat}</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {CARAT_OPTIONS.map((ct) => (
+                  <button
+                    key={ct}
+                    type="button"
+                    aria-pressed={editCarat === ct}
+                    onClick={() => setEditCarat(ct)}
+                    className={`min-w-[44px] cursor-pointer rounded-[6px] border px-2.5 py-2 text-[12.5px] font-medium transition ${
+                      editCarat === ct
+                        ? "border-[1.5px] border-[#0A173E] bg-[#FBF8F1] text-[#0A173E]"
+                        : "border-[#E7E3D8] bg-white text-[#4A5168] hover:border-[#0A173E]"
+                    }`}
+                  >
+                    {ct}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Metal Type */}
+            <div className="mb-5">
+              <p className="mb-2 text-[13.5px] font-semibold">
+                Metal Type: <span className="font-normal text-[#6B7280]">{editMetal}</span>
+              </p>
+              <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+                {METAL_OPTIONS.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={editMetal === m}
+                    onClick={() => setEditMetal(m)}
+                    className={`flex size-[68px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[8px] border text-[10px] transition ${
+                      editMetal === m
+                        ? "border-[1.5px] border-[#0A173E] bg-[#FBF8F1]"
+                        : "border-[#E7E3D8] bg-white hover:border-[#0A173E]"
+                    }`}
+                  >
+                    <Image
+                      src={`/icons/metal-types/${m.toLowerCase().replaceAll(" ", "-")}.svg`}
+                      alt=""
+                      width={28}
+                      height={28}
+                    />
+                    <span>{m.replace(/^\d+K /, "")}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Ring Size */}
+            <div className="mb-5">
+              <label htmlFor="edit-ring-size" className="mb-2 block text-[13.5px] font-semibold">
+                Ring Size:
+              </label>
+              <select
+                id="edit-ring-size"
+                value={editSize}
+                onChange={(e) => setEditSize(e.target.value)}
+                className="h-11 w-full cursor-pointer rounded-[8px] border border-[#E7E3D8] bg-white px-3.5 text-[14px] text-[#0A173E] outline-none focus:border-[#0A173E]"
+              >
+                {RING_SIZES.map((sz) => (
+                  <option key={sz} value={sz}>
+                    {sz}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Engraving */}
+            <details className="group mb-6 rounded-[8px] border border-[#EFE6D2] bg-[#FAF8F3] p-3">
+              <summary className="flex cursor-pointer justify-between text-[13.5px] font-medium">
+                Add Engraving
+                <span className="transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <input
+                type="text"
+                value={editEngraving}
+                onChange={(e) => setEditEngraving(e.target.value)}
+                placeholder="Enter your engraving"
+                className="mt-2.5 w-full rounded-[6px] border border-[#E7E3D8] bg-white px-3 py-2 text-[13.5px] outline-none focus:border-[#0A173E]"
+              />
+            </details>
+
+            <button
+              type="button"
+              onClick={saveOptions}
+              className="h-[48px] w-full cursor-pointer rounded-[6px] bg-[#0A173E] font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#13224F]"
+            >
+              SAVE CHANGES
+            </button>
+
+            <p className="mt-3 text-center font-[family-name:var(--font-afacad)] text-[13.5px] text-[#4A5168]">
+              Not sure of your size?{" "}
+              <Link href={ROUTES.contact} className="font-semibold text-[#0A173E] underline underline-offset-2">
+                Ask us
+              </Link>
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }

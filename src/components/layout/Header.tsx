@@ -37,6 +37,8 @@ import {
   WhatsAppIcon,
   WishlistIcon,
 } from "./HeaderIcons";
+import { useWishlist } from "@/lib/wishlist";
+import AuthModal from "@/components/auth/AuthModal";
 import MegaMenuPanel from "./MegaMenuPanel";
 import SearchOverlay from "./SearchOverlay";
 
@@ -50,6 +52,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<MegaMenuKey | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const [selectedCountry, setSelectedCountry] = useState("india");
   const [selectedLanguage, setSelectedLanguage] = useState("en");
@@ -61,6 +64,7 @@ export default function Header() {
     headerContent.defaultLanguage
   );
   const [cartCount, setCartCount] = useState(0);
+  const { count: wishlistCount } = useWishlist();
 
   const selectedCurrencyMeta =
     WORLD_CURRENCIES.find((item) => item.value === selectedCountry) ??
@@ -141,14 +145,14 @@ export default function Header() {
   }, [searchOpen]);
 
   useEffect(() => {
-    if (mobileMenuOpen || regionModalOpen || searchOpen) {
+    if (mobileMenuOpen || regionModalOpen || searchOpen || authModalOpen) {
       document.body.style.overflow = "hidden";
       return () => {
         document.body.style.overflow = "";
       };
     }
     return undefined;
-  }, [mobileMenuOpen, regionModalOpen, searchOpen]);
+  }, [mobileMenuOpen, regionModalOpen, searchOpen, authModalOpen]);
 
   function handleApplyRegion() {
     setAppliedCurrency(
@@ -224,12 +228,16 @@ export default function Header() {
               aria-label={headerContent.wishlist}
               className="inline-flex h-9 w-9 items-center justify-center text-dark"
             >
-              <WishlistIcon className="h-[19px] w-[19px]" />
+              <span className="relative"><WishlistIcon className="h-[19px] w-[19px]" />{wishlistCount > 0 && <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-[#101b3f] px-1 text-[10px] leading-4 text-white">{wishlistCount}</span>}</span>
             </Link>
             <button
               type="button"
+              onClick={() => {
+                closeAllMenus();
+                setAuthModalOpen(true);
+              }}
               aria-label={headerContent.profile}
-              className="-mr-1.5 inline-flex h-9 w-9 items-center justify-center text-dark"
+              className="-mr-1.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center text-dark"
             >
               <ProfileIcon className="h-[19px] w-[19px]" />
             </button>
@@ -245,16 +253,14 @@ export default function Header() {
           >
             {/* Left Utility: Diamond Icon + CONTACT US */}
             <div className="relative flex items-center" ref={contactRef}>
-              <button
-                type="button"
-                aria-haspopup="menu"
-                aria-expanded={contactOpen}
-                onClick={() => setContactOpen((prev) => !prev)}
+              <Link
+                href={ROUTES.contact}
+                onClick={closeAllMenus}
                 className="group inline-flex items-center gap-2.5 font-[family-name:var(--font-afacad)] text-[15px] font-normal uppercase leading-[27px] tracking-[0.6px] text-dark transition-colors hover:text-dark-70"
               >
                 <DiamondLineIcon className="h-7 w-7 text-dark transition-transform duration-300 group-hover:scale-110" />
                 <span>{headerContent.contactUs}</span>
-              </button>
+              </Link>
 
               {contactOpen && (
                 <div
@@ -394,12 +400,16 @@ export default function Header() {
                 aria-label={headerContent.wishlist}
                 className="inline-flex h-10 w-10 items-center justify-center text-dark transition-all duration-200 hover:scale-110 hover:text-dark-70"
               >
-                <WishlistIcon className="h-[20px] w-[20px]" />
+                <span className="relative"><WishlistIcon className="h-[20px] w-[20px]" />{wishlistCount > 0 && <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-[#101b3f] px-1 text-[10px] leading-4 text-white">{wishlistCount}</span>}</span>
               </Link>
               <button
                 type="button"
+                onClick={() => {
+                  closeAllMenus();
+                  setAuthModalOpen(true);
+                }}
                 aria-label={headerContent.profile}
-                className="inline-flex h-10 w-10 items-center justify-center text-dark transition-all duration-200 hover:scale-110 hover:text-dark-70"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-dark transition-all duration-200 hover:scale-110 hover:text-dark-70"
               >
                 <ProfileIcon className="h-[20px] w-[20px]" />
               </button>
@@ -1044,6 +1054,8 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </>
   );
 }
