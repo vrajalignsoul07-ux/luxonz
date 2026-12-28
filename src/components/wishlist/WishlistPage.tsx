@@ -3,7 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
-import { useWishlist } from "@/lib/wishlist";
+import products from "@/content/fine-jewelry/products.json";
+import { normalizeWishlistId, useWishlist } from "@/lib/wishlist";
+
+const PRODUCT_BY_ID = new Map(
+  products.map((p) => [normalizeWishlistId(p.id), p])
+);
 
 const formatInr = (value: number) =>
   `Rs. ${value.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
@@ -101,16 +106,22 @@ export default function WishlistPage() {
         {ready && items.length > 0 && (
           <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {items.map((item) => {
+              const catalogMatch = PRODUCT_BY_ID.get(normalizeWishlistId(item.id));
+              const resolvedPrice =
+                item.price > 0 ? item.price : catalogMatch?.price ?? 0;
+              const resolvedOriginal =
+                typeof item.original === "number" && item.original > resolvedPrice
+                  ? item.original
+                  : catalogMatch?.original ?? 0;
               const hasDiscount =
-                typeof item.original === "number" &&
-                item.original > item.price &&
-                item.price > 0;
+                resolvedOriginal > resolvedPrice && resolvedPrice > 0;
               const discountPct = hasDiscount
-                ? Math.round(100 - (item.price * 100) / (item.original as number))
+                ? Math.round(100 - (resolvedPrice * 100) / resolvedOriginal)
                 : 0;
-              const displayPrice = item.priceLabel
-                ? item.priceLabel
-                : formatInr(item.price);
+              const displayPrice =
+                resolvedPrice > 0
+                  ? formatInr(resolvedPrice)
+                  : item.priceLabel ?? "";
 
               return (
                 <article key={item.id} className="group flex flex-col">
@@ -173,7 +184,7 @@ export default function WishlistPage() {
                       <span>{displayPrice}</span>
                       {hasDiscount && (
                         <del className="text-[15px] font-normal text-[#8D93A0]">
-                          {formatInr(item.original as number)}
+                          {formatInr(resolvedOriginal)}
                         </del>
                       )}
                     </p>
