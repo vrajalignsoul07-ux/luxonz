@@ -237,6 +237,7 @@ export const MEGA_MENUS: Record<MegaMenuKey, MegaMenuSection> = {
           { label: "Diamond Types", href: ROUTES.education + "/diamonds-types" },
           { label: "Anatomy", href: ROUTES.education + "/anatomy" },
           { label: "Sparkle", href: ROUTES.education + "/sparkle" },
+          { label: "Symmetry", href: ROUTES.education + "/symmetry" },
         ],
       },
       {

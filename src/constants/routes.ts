@@ -2,8 +2,9 @@ const labDiamonds = "/collections/lab-diamonds?view=lab-diamonds&mode=diamond";
 
 export const LANDING_ROUTES = {
   home: "/",
+  search: (query: string) => "/search?" + new URLSearchParams({ q: query.trim(), "options[prefix]": "last" }),
   customEngagementRings: "/pages/custom-engagement-rings",
-  virtualAppointment: "/virtual-appointment",
+  virtualAppointment: "https://calendly.com/luxumoonjewels1/30min",
   contact: "/contact-us",
   faq: "/faq",
   blog: "/blog",

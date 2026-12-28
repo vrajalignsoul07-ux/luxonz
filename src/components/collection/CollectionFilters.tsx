@@ -29,9 +29,9 @@ function DiamondShapeFilter({ collection, audience, onAudience, selected, toggle
           ))}
         </div>
       )}
-      {choices.length > 0 && <div className={`flex justify-center-safe gap-3 overflow-x-auto pb-5 [scrollbar-width:thin] ${tabs ? "" : "min-[769px]:mt-10 min-[769px]:mb-5 border-b border-[#eaeaea]"} ${layout === "standard" ? "pt-[3px] min-[769px]:max-[900px]:mt-6" : ""}`} role="group" aria-label={collection.shapeLabel}>
+      {choices.length > 0 && <div className={`flex justify-center-safe gap-3 overflow-x-auto pt-[3px] pb-5 [scrollbar-width:thin] ${tabs ? "" : "min-[769px]:mt-10 min-[769px]:mb-5 border-b border-[#eaeaea]"} ${layout === "standard" ? "min-[769px]:max-[900px]:mt-6" : ""}`} role="group" aria-label={collection.shapeLabel}>
         {choices.map((name) => (
-          <button key={name} className="flex size-[88px] flex-none cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e7e3d8] font-[family-name:var(--font-albert)] text-[12px] leading-[1.15] font-normal tracking-[0.6px] transition duration-200 hover:-translate-y-0.5 hover:border-[#0a173e] aria-pressed:border-[#0a173e] aria-pressed:bg-[#fbf8f1] aria-pressed:shadow-[inset_0_0_0_1px_#0a173e] min-[900px]:size-24" type="button" aria-pressed={selected.shape?.includes(name) ?? false} onClick={() => toggle(name)}>
+          <button key={name} className="flex size-[88px] flex-none cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e7e3d8] font-[family-name:var(--font-albert)] text-[12px] leading-[1.15] font-normal tracking-[0.6px] transition duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-offset-[-3px] hover:border-[#0a173e] aria-pressed:border-[#0a173e] aria-pressed:bg-[#fbf8f1] aria-pressed:shadow-[inset_0_0_0_1px_#0a173e] min-[900px]:size-24" type="button" aria-pressed={selected.shape?.includes(name) ?? false} onClick={() => toggle(name)}>
             {collection.shapeIcons[name] && <Image src={collection.shapeIcons[name]} alt="" width={50} height={50} className="max-[900px]:w-11" />}
             {name}
           </button>

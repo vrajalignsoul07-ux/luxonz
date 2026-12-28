@@ -29,7 +29,7 @@ export interface JewelryCollection {
   breadcrumb: string;
   description: string;
   layout: "standard" | "compact" | "tabbed";
-  banner?: { prefix: string; href: string; label: string };
+  banner?: { subtitle?: string; prefix: string; href: string; label: string };
   items: CollectionProduct[];
   showCount: boolean;
   pageSize?: number;

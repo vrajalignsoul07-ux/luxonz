@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, type FormEvent, type RefObject } from "react";
 import { ROUTES, productPath } from "@/constants/routes";
+import { searchProducts } from "@/lib/search";
 import { headerContent } from "@/content";
 import { productCatalog } from "@/content/fine-jewelry/collections";
 import { CloseIcon, SearchIcon } from "./HeaderIcons";
@@ -31,7 +32,6 @@ const SHOP_BY_SHAPE = [
 
 const TRENDING_IDS = ["orlena", "bellave", "orissia", "eveloria"];
 
-const allProducts = Array.from(productCatalog.values());
 const trendingProducts = TRENDING_IDS.flatMap((id) => {
   const entry = productCatalog.get(id) ?? productCatalog.get("engagement-" + id);
   return entry ? [entry] : [];
@@ -44,39 +44,6 @@ const SUGGESTION_SUFFIXES = [
   "solitaire ring",
   "hidden halo",
 ];
-
-const SHAPE_MATCHES = [
-  "round",
-  "oval",
-  "emerald",
-  "pear",
-  "marquise",
-  "princess",
-  "radiant",
-  "asscher",
-  "heart",
-];
-
-function getResultsUrl(rawQuery: string): string {
-  const q = rawQuery.trim().toLowerCase();
-  if (q.includes("cushion")) {
-    return ROUTES.engagementFilter("shape", "Elongated Cushion");
-  }
-  const shape = SHAPE_MATCHES.find((s) => q.includes(s));
-  if (shape) {
-    return ROUTES.engagementFilter("shape", shape[0].toUpperCase() + shape.slice(1));
-  }
-  if (q.includes("hidden halo")) return ROUTES.engagementFilter("ring_style", "Hidden Halo");
-  if (q.includes("solitaire")) return ROUTES.engagementFilter("ring_style", "Solitaire");
-  if (q.includes("three stone")) return ROUTES.engagementFilter("ring_style", "Three Stone");
-  if (q.includes("vintage")) return ROUTES.engagementFilter("ring_style", "Vintage");
-  if (q.includes("pave")) return ROUTES.engagementFilter("ring_style", "Pave");
-  if (q.includes("eternity")) return ROUTES.weddingFilter("Eternity");
-  if (q.includes("anniversary")) return ROUTES.category("anniversary-rings");
-  if (q.includes("earring")) return ROUTES.category("diamonds-earrings");
-  if (q.includes("band")) return ROUTES.category("wedding-band");
-  return ROUTES.category("engagement-rings");
-}
 
 const formatPrice = (value: number) =>
   "Rs. " + value.toLocaleString("en-IN", { maximumFractionDigits: 0 });
@@ -98,30 +65,7 @@ export default function SearchOverlay({
   const trimmed = query.trim();
   const lower = trimmed.toLowerCase();
 
-  const matches = useMemo(() => {
-    if (!lower) return [];
-    const seen = new Set<string>();
-    const results = [];
-    for (const entry of allProducts) {
-      const { item, collection } = entry;
-      if (seen.has(item.name)) continue;
-      const haystack = [
-        item.name,
-        collection.title,
-        ...(item.attributes.shape ?? []),
-        ...(item.attributes.style ?? []),
-        ...(item.attributes.metal ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (haystack.includes(lower)) {
-        seen.add(item.name);
-        results.push(entry);
-        if (results.length >= 5) break;
-      }
-    }
-    return results;
-  }, [lower]);
+  const matches = useMemo(() => searchProducts(lower).slice(0, 5), [lower]);
 
   const suggestions = useMemo(() => {
     if (!trimmed) return [];
@@ -129,11 +73,11 @@ export default function SearchOverlay({
       prefix: lower,
       suffix,
       full: suffix ? `${lower} ${suffix}` : lower,
-      href: getResultsUrl(suffix ? `${lower} ${suffix}` : lower),
+      href: ROUTES.search(suffix ? `${lower} ${suffix}` : lower),
     }));
   }, [trimmed, lower]);
 
-  const allResultsHref = getResultsUrl(trimmed);
+  const allResultsHref = ROUTES.search(trimmed);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -157,7 +101,7 @@ export default function SearchOverlay({
       >
         <form onSubmit={handleSubmit} className="mx-auto flex w-full max-w-[820px] items-center gap-3">
           <div className="flex h-[52px] flex-1 items-center gap-3 rounded-full border border-[#e7e3d8] bg-white px-5 transition-colors focus-within:border-[#0a173e]">
-            <SearchIcon className="h-5 w-5 shrink-0 text-[#0a173e]" />
+            <button type="submit" aria-label="Submit search" className="cursor-pointer"><SearchIcon className="size-5 text-[#0a173e]" /></button>
             <input
               ref={inputRef}
               type="search"
@@ -219,7 +163,7 @@ export default function SearchOverlay({
                   ) : (
                     <ul className="space-y-2.5">
                       {matches.map(({ item, collection }) => {
-                        const shape = item.attributes.shape?.[0];
+                        const shape = item.attributes.shape?.join(" / ");
                         const style = item.attributes.style?.[0];
                         const fullTitle = [
                           item.name,

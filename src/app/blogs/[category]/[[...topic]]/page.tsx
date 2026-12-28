@@ -8,19 +8,15 @@ import { ROUTES } from "@/constants/routes";
 import { comparisons, lessons } from "@/content/education";
 import GradeComparison from "@/components/blogs/GradeComparison";
 
-const [diamonds, rings] = MEGA_MENUS.education.columns;
-const sections = [
-  { ...diamonds, links: [...diamonds.links, { label: "Symmetry", href: ROUTES.education + "/symmetry" }] },
-  rings,
-];
+const sections = MEGA_MENUS.education.columns;
 const cards = [
   {
-    image: "/images/journal/education-center-diamonds-YJRYOZIQ_127f6a0d-c749-42a0-9c9d-be974d355588.webp",
+    image: "/images/journal/lux-menu-diamonds.png",
     text: "Learn how cut, color, clarity and carat weight affect the look of a diamond. Compare shapes and see how the angles of each facet change the way a stone reflects light.",
   },
   {
-    image: "/images/journal/education-center-engagement-rings-mobile-QYCJ2MO3.webp",
-    text: "Explore engagement ring styles, from classic solitaires to vintage settings. Compare the ways a setting holds a diamond and choose a metal that suits your everyday wear.",
+    image: "/images/journal/lux-menu-engagement-aurentha.png",
+    text: "Compare styles, settings and metals to find an engagement ring that feels comfortable, suits your taste and fits your budget.",
   },
 ];
 
@@ -51,7 +47,7 @@ async function EducationContent({ params }: EducationProps) {
   const path = "/blogs/" + category;
   if (path !== ROUTES.education && path !== ROUTES.ringEducation) notFound();
 
-  if (topic) {
+  if (topic?.length) {
     const section = sections.find((group) => group.headingHref?.startsWith(path + "/"));
     const article = section?.links.find((link) => link.href === path + "/" + topic.join("/"));
     const parts = lessons[topic[0]];
@@ -88,7 +84,7 @@ async function EducationContent({ params }: EducationProps) {
           ))}
         </nav>
         <div className="mx-auto max-w-[800px] space-y-14 px-5 pt-12 pb-20">
-          {parts.map(({ title, text, comparison, image }, index) => (
+          {parts.map(({ title, text, comparison, image, sections: chapters }, index) => (
             <section key={title}>
               <h2 className="mb-5 border-b-2 border-black pb-2.5 font-serif text-[22px] leading-none font-medium uppercase sm:text-[26px]">
                 {index === 0 ? "Everything you need to know about " : ""}{title}
@@ -97,8 +93,14 @@ async function EducationContent({ params }: EducationProps) {
                 <Image src={`/images/journal/guide-${image ?? topic[0] + "-" + index}.webp`} alt={title}
                   width={760} height={760} unoptimized className="mb-6 h-auto w-full rounded-lg" />
               )}
-              <p className="text-lg leading-7">{text}</p>
-              {comparison && <GradeComparison label={title} options={comparisons[comparison]} />}
+              <p className="mb-[15px] text-sm leading-[27px]">{text}</p>
+              {chapters.map(({ heading, body }) => (
+                <div key={heading}>
+                  <h3 className="mt-[30px] mb-2.5 font-serif text-lg leading-[1.3] font-semibold uppercase">{heading}</h3>
+                  <p className="mb-[15px] text-sm leading-[27px]">{body}</p>
+                </div>
+              ))}
+              {comparison && <GradeComparison kind={comparison} label={title} options={comparisons[comparison]} />}
             </section>
           ))}
         </div>
@@ -108,29 +110,45 @@ async function EducationContent({ params }: EducationProps) {
 
   return (
     <>
-      <section className="relative items-center bg-[#f6f6f6] md:flex md:aspect-[16/5] md:min-h-0">
-        <Image src="/images/journal/education-center-banner-desktop-5QRP4MYN.webp" alt="" fill unoptimized className="hidden object-cover md:block" />
-        <Image src="/images/journal/education-center-banner-mobile-YPWWQK2J.webp" alt="" fill unoptimized className="object-cover md:hidden" />
-        <div className="relative mx-auto w-full max-w-[600px] p-5 pt-[calc(60%+20px)] text-[#333] md:py-0 md:translate-x-[5px] md:px-0">
-          <span className="block font-[Arial] leading-4 md:leading-[1.2]">Welcome to our</span>
-          <h1 className="my-2.5 font-serif text-[28px] leading-[1.3] text-black md:text-[40px]">EDUCATION CENTER</h1>
-          <p className="max-w-[500px] font-[family-name:var(--font-afacad)] text-base leading-4 md:leading-[27px]">Shop smarter. Learn about Diamonds, Moissanite, and Engagement rings to get more out of your budget</p>
+      <section className="relative flex aspect-square items-end bg-[#141b2d] p-5 text-white min-[750px]:aspect-[16/5] min-[750px]:items-center min-[750px]:pl-[60px]">
+        <picture className="absolute inset-0">
+          <source media="(max-width: 749px)" srcSet="/images/journal/lux-education-banner-mobile.jpg" />
+          <Image src="/images/journal/lux-education-banner.jpg" alt="" fill unoptimized loading="eager" className="object-cover" />
+        </picture>
+        <div className="relative max-w-[480px] min-[750px]:w-2/5">
+          <span className="block leading-[1.2]">Welcome to our</span>
+          <h1 className="my-2.5 text-[28px] leading-[1.15] font-bold tracking-[1px] min-[750px]:text-[clamp(28px,3vw,40px)]">EDUCATION CENTER</h1>
+          <p className="font-[family-name:var(--font-afacad)] text-base leading-[1.6]">Explore diamonds, ring styles, settings and metals with practical guides to choosing your ring.</p>
         </div>
       </section>
-      <section className="grid justify-center gap-[30px] bg-[#fafafa] px-5 py-20 md:grid-cols-[repeat(2,minmax(0,360px))]">
-        {sections.map((section, index) => (
-          <article key={section.heading} className="max-w-[360px] overflow-hidden rounded-xl bg-white shadow-sm">
-            <Image src={cards[index].image} width={360} height={200} alt="" className="aspect-[9/5] w-full object-cover" />
-            <div className="p-[15px]">
-              <h2 className="font-semibold uppercase leading-[1.3] text-[#1a1a1a]">{section.heading}</h2>
-              <p className="mt-[5px] text-xs leading-[1.6] text-[#555]">{cards[index].text}</p>
-              <div className="my-3 flex flex-wrap gap-x-6 font-[family-name:var(--font-afacad)] text-xs font-medium uppercase leading-7 text-[#757575]">
-                {section.links.map((link) => <Link key={link.href} href={link.href} className="hover:underline">{link.label}</Link>)}
+      <section aria-label="Education guides" className="bg-[#fafafa] px-5 pt-20 pb-[60px]">
+        <div className="mx-auto grid max-w-[750px] gap-5 min-[700px]:grid-cols-2 min-[769px]:gap-[30px]">
+          {sections.map((section, index) => (
+            <article key={section.heading} className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-[0_10px_30px_#0000000a] transition-[translate,box-shadow] duration-400 ease-[cubic-bezier(.165,.84,.44,1)] hover:shadow-[0_20px_40px_#00000014] motion-safe:hover:-translate-y-2">
+              <div className="relative h-[180px] overflow-hidden bg-[#f0f0f0] min-[769px]:h-[200px]">
+                <Image src={cards[index].image} fill unoptimized alt="" className="object-cover transition-transform duration-600 ease-in-out motion-safe:group-hover:scale-[1.08]" />
               </div>
-              <Link href={section.links[0].href} className="underline underline-offset-4">Learn More</Link>
-            </div>
-          </article>
-        ))}
+              <div className="flex flex-1 flex-col p-2.5 min-[769px]:p-[15px]">
+                <h2 className="mb-[5px] text-base leading-[1.3] font-semibold tracking-[0.5px] text-[#1a1a1a] uppercase">{section.heading}</h2>
+                <p className="mb-[5px] flex-1 text-xs leading-[1.6] text-[#555]">{cards[index].text}</p>
+                <div className="mb-2.5 flex flex-wrap border-t border-[#f0f0f0] pt-2 font-[family-name:var(--font-afacad)] text-xs leading-7 font-medium tracking-[0.5px] text-[#757575] uppercase">
+                  {section.links.filter(link => !link.href.endsWith("/symmetry")).map(link => (
+                    <span key={link.href} className="whitespace-nowrap not-last:after:mx-2 not-last:after:text-[#e0e0e0] not-last:after:content-['|']">
+                      <Link href={link.href} className="relative z-10 transition-colors hover:text-black hover:underline">{link.label}</Link>
+                    </span>
+                  ))}
+                </div>
+                <Link href={section.links[0].href} aria-label={"Learn more about " + section.heading}
+                  className="flex items-center gap-2 text-[13px] leading-[1.8] font-bold text-black after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset">
+                  Learn More
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-2">
+                    <path d="M4 12h16m-7-7 7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   );

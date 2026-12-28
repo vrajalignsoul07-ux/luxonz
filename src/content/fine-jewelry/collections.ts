@@ -117,7 +117,7 @@ const definitions: [string, Definition][] = [
     comingSoonStyles: ["Halo"],
     description: "Explore Luxonz lab-grown diamond engagement rings in 14k or 18k gold and platinum. Discover classic solitaires, hidden halos and pavé settings. Choose a diamond shape or browse by ring style to find your favorite design.",
     items: engagement.map((item) => product(item, "engagement-rings", "engagement-")),
-    banner: banner("/images/banners/engagement-"),
+    banner: { ...banner("/images/banners/engagement-wide-"), subtitle: "Choose the stone, then the setting" },
     labels: { carat, metal, style: filters.style },
   }],
   ["fine-jewelry", {

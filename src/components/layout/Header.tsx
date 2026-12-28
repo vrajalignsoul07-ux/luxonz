@@ -40,6 +40,7 @@ import {
 import { useWishlist } from "@/lib/wishlist";
 import AuthModal from "@/components/auth/AuthModal";
 import MegaMenuPanel from "./MegaMenuPanel";
+import { useRouter } from "next/navigation";
 import SearchOverlay from "./SearchOverlay";
 
 export default function Header() {
@@ -48,6 +49,7 @@ export default function Header() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [regionModalOpen, setRegionModalOpen] = useState(false);
+  const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -841,9 +843,14 @@ export default function Header() {
           aria-label={headerContent.navigation}
           className="fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+58px)] z-[60] flex flex-col overflow-y-auto bg-surface text-dark lg:hidden"
         >
-          <div className="px-5 pb-4 pt-5">
+          <form className="px-5 pb-4 pt-5" onSubmit={(event) => {
+            event.preventDefault();
+            if (!searchQuery.trim()) return;
+            closeAllMenus();
+            router.push(ROUTES.search(searchQuery));
+          }}>
             <label className="flex h-[46px] items-center gap-3 rounded-full border border-dark-20 bg-cream px-5 focus-within:border-dark">
-              <SearchIcon className="h-[18px] w-[18px] shrink-0 text-dark-70" />
+              <button type="submit" aria-label="Submit search"><SearchIcon className="size-[18px] text-dark-70" /></button>
               <input
                 type="search"
                 value={searchQuery}
@@ -852,7 +859,7 @@ export default function Header() {
                 className="w-full bg-transparent text-[15px] font-medium text-dark placeholder:text-dark-60 focus:outline-none"
               />
             </label>
-          </div>
+          </form>
 
           <nav className="border-t border-dark-20">
             {PRIMARY_NAV_ITEMS.map((item) => {

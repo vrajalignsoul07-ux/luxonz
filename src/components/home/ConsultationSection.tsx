@@ -1,18 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import Script from "next/script";
+import { useEffect, useState, type MouseEvent } from "react";
 import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
 
-const DAYS = [
-  { id: "fri-25", label: "FRI", date: "25" },
-  { id: "mon-28", label: "MON", date: "28" },
-  { id: "tue-29", label: "TUE", date: "29" },
-  { id: "wed-30", label: "WED", date: "30" },
-  { id: "thu-31", label: "THU", date: "31" },
-] as const;
+function upcomingDays() {
+  const date = new Date();
+  const days = [];
+  while (days.length < 5) {
+    date.setDate(date.getDate() + 1);
+    if (date.getDay() === 0 || date.getDay() === 6) continue;
+    const month = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+    const id = month + "-" + String(date.getDate()).padStart(2, "0");
+    days.push({
+      id,
+      label: date.toLocaleDateString("en-US", { weekday: "short" }),
+      date: date.getDate(),
+      href: ROUTES.virtualAppointment + "?month=" + month + "&date=" + id,
+    });
+  }
+  return days;
+}
+
+function calendar() {
+  return (window as Window & { Calendly?: {
+    initPopupWidget: (options: { url: string }) => void;
+    closePopupWidget: () => void;
+  } }).Calendly;
+}
 
 const TOPICS = [
   "DIAMOND SHAPE",
@@ -24,7 +41,33 @@ const TOPICS = [
 ] as const;
 
 export default function ConsultationSection() {
-  const [selectedDay, setSelectedDay] = useState<string>(DAYS[0].id);
+  const [days, setDays] = useState<ReturnType<typeof upcomingDays>>([]);
+  const [selectedDay, setSelectedDay] = useState<string>();
+
+  useEffect(() => {
+    const refresh = () => setDays(upcomingDays());
+    const frame = requestAnimationFrame(refresh);
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && document.querySelector(".calendly-overlay")) {
+        calendar()?.closePopupWidget();
+      }
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("keydown", close);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("keydown", close);
+    };
+  }, []);
+
+  function book(event: MouseEvent<HTMLAnchorElement>, day = "") {
+    const widget = calendar();
+    if (!widget?.initPopupWidget || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setSelectedDay(day);
+    widget.initPopupWidget({ url: event.currentTarget.href });
+  }
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
 
   return (
@@ -32,6 +75,8 @@ export default function ConsultationSection() {
       aria-labelledby="consultation-heading"
       className="relative w-full overflow-x-clip bg-navy-deep py-16 lg:py-24"
     >
+      <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" precedence="default" />
+      <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:px-10">
         {/* Left Column: Dark Navy Editorial Copy */}
         <div className="text-left">
@@ -86,8 +131,10 @@ export default function ConsultationSection() {
             call and get clear, honest answers before you decide.
           </p>
 
-          <Link
+          <a
             href={ROUTES.virtualAppointment}
+            target="_blank" rel="noopener noreferrer"
+            onClick={(event) => book(event)}
             className="group mt-7 inline-flex items-center gap-2.5 rounded-[5px] bg-gold-light px-6 py-3.5 font-[family-name:var(--font-afacad)] text-[14px] font-semibold leading-[25.2px] tracking-[0.6px] text-dark shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] transition-colors hover:bg-gold-pale"
           >
             <span>Book a Free Call</span>
@@ -97,7 +144,7 @@ export default function ConsultationSection() {
             >
               →
             </span>
-          </Link>
+          </a>
         </div>
 
         {/* Right Column: Interactive Warm Cream Booking Card */}
@@ -137,15 +184,17 @@ export default function ConsultationSection() {
               <span className="mr-2.5 text-[#C8323A]">01</span>
               CHOOSE A DAY
             </p>
-            <div className="mt-2.5 grid grid-cols-5 gap-2">
-              {DAYS.map((day) => {
-                const isSelected = selectedDay === day.id;
+            <div className="mt-2.5 grid min-h-[60px] grid-cols-5 gap-2">
+              {days.map((day) => {
+                const isSelected = (selectedDay ?? days[0].id) === day.id;
                 return (
-                  <button
+                  <a
                     key={day.id}
-                    type="button"
-                    onClick={() => setSelectedDay(day.id)}
-                    aria-pressed={isSelected}
+                    href={day.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={"Book a call on " + day.id}
+                    onClick={(event) => book(event, day.id)}
                     className={`flex cursor-pointer flex-col items-center justify-center h-[60px] rounded-[5px] border text-center transition-colors ${
                       isSelected
                         ? "border-navy-deep bg-navy-deep text-surface"
@@ -162,7 +211,7 @@ export default function ConsultationSection() {
                     <span className="mt-0.5 text-[14px] font-semibold">
                       {day.date}
                     </span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -174,8 +223,10 @@ export default function ConsultationSection() {
               <span className="mr-2.5 text-[#C8323A]">02</span>
               PICK A TIME
             </p>
-            <Link
+            <a
               href={ROUTES.virtualAppointment}
+              target="_blank" rel="noopener noreferrer"
+              onClick={(event) => book(event)}
               className="group mt-2.5 flex w-full items-center justify-between h-[50px] rounded-[5px] bg-navy-deep px-4 text-[13px] font-medium text-surface transition-colors hover:bg-navy-royal"
             >
               <span className="inline-flex items-center gap-2.5">
@@ -191,7 +242,7 @@ export default function ConsultationSection() {
               >
                 →
               </span>
-            </Link>
+            </a>
           </div>
 
           {/* 03 ASK US ANYTHING */}

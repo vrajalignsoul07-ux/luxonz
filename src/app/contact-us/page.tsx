@@ -165,7 +165,7 @@ export default function ContactUsPage() {
 
           {/* Card 4: Book a Consultation */}
           <a
-            href="https://calendly.com/luxumoonjewels1/30min"
+            href={ROUTES.virtualAppointment}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-[201px] flex-col items-center justify-center gap-1 rounded-[12px] border border-[#E7E3D8] bg-white px-[14px] pb-[18px] pt-[22px] text-center text-[#0A173E] transition hover:-translate-y-0.5 hover:border-[#0A173E] hover:shadow-md"
@@ -206,7 +206,7 @@ export default function ContactUsPage() {
                 Looking for the perfect engagement ring? Our diamond specialists offer private sessions to guide you through cut, clarity, and setting.
               </p>
               <a
-                href="https://calendly.com/luxumoonjewels1/30min"
+                href={ROUTES.virtualAppointment}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 flex h-[50px] w-full items-center justify-center rounded-[5px] bg-[#E6D3A8] px-6 font-sans text-[15.5px] font-semibold uppercase tracking-[0.12em] text-[#0A173E] transition hover:bg-[#d8c18b]"
