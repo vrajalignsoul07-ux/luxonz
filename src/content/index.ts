@@ -1,5 +1,5 @@
 import { WORLD_CURRENCIES } from "@/config/currencies.config";
-import type { ContactChannelItem, SelectOption } from "./landing.types";
+import type { ContactChannelItem, SelectOption } from "@/types/landing.types";
 
 export const siteMetadata = {
   title: "Lab Grown Diamond Jewellery & Engagement Rings | Luxonz",

@@ -33,3 +33,11 @@ export const LANDING_ROUTES = {
 } as const;
 
 export const ROUTES = LANDING_ROUTES;
+
+export const bellaroseSlug = "the-bellarose-3-ct-oval-diamond-hidden-halo-engagement-ring";
+
+export function productPath(id: string) {
+  if (id === "bellarose") return "/products/" + bellaroseSlug;
+  if (id === "delorenth") return "/products/the-delorenth-3-ct-elongated-cushion-hidden-halo-thick-band-solitaire-ring";
+  return "/products/" + id;
+}

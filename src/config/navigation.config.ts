@@ -5,7 +5,7 @@ import type {
   MegaMenuKey,
   MegaMenuSection,
   PrimaryNavItem,
-} from "@/content/landing.types";
+} from "@/types/landing.types";
 
 export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   {

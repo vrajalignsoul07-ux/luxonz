@@ -23,8 +23,8 @@ import type {
   DiamondMode,
   DiamondSortKey,
   FancyColorKey,
-} from "@/content/diamonds/types";
-import type { DiamondShapeId } from "@/content/landing.types";
+} from "@/types/diamond.types";
+import type { DiamondShapeId } from "@/types/landing.types";
 
 interface DiamondFiltersProps {
   filters: DiamondFilterState;

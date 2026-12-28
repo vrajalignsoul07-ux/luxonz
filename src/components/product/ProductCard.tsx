@@ -1,6 +1,9 @@
+import { rememberProductSource } from "./ProductBreadcrumb";
+import { productPath } from "@/constants/routes";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import type { CollectionProduct } from "@/content/collection.types";
+import Link from "next/link";
+import { useState } from "react";
+import type { CollectionProduct } from "@/types/collection.types";
 import ProductSpin from "./ProductSpin";
 
 const price = new Intl.NumberFormat("en-IN", {
@@ -19,15 +22,15 @@ export default function ProductCard({ product, spinning, setSpin }: {
   const closeSpin = () => setSpin(null);
   const [liked, setLiked] = useState(false);
   const [side, setSide] = useState(false);
-  const preview = useRef<HTMLDialogElement>(null);
   const photo = side && product.sideImage ? product.sideImage : variants[metal]?.image ?? product.image;
+  const productHref = productPath(product.id);
 
   return (
     <article className="font-[family-name:var(--font-albert)] text-[15.5px] leading-[1.3] font-semibold">
       <div className="group/photo relative mb-3.5 aspect-square overflow-hidden rounded-[14px]">
-        <button type="button" disabled={spinning} className="size-full cursor-pointer object-cover" aria-label={`Preview ${product.name}`} onClick={() => preview.current?.showModal()}>
+        <Link href={productHref} onNavigate={() => rememberProductSource(productHref)} className="block size-full cursor-pointer object-cover" aria-label={`View ${product.name}`}>
           <Image src={photo} alt={product.name} width={700} height={700} sizes="(max-width: 599px) 95vw, (max-width: 899px) 50vw, (max-width: 1199px) 33vw, 25vw" className="size-full object-cover" />
-        </button>
+        </Link>
         {product.gallery && product.sideImage && metal === 0 && !spinning && (
           <div className="pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between opacity-0 transition-opacity group-hover/photo:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100">
             {["Previous", "Next"].map((direction) => (
@@ -74,14 +77,9 @@ export default function ProductCard({ product, spinning, setSpin }: {
           ))}
         </div>
       )}
-      <button type="button" onClick={() => preview.current?.showModal()} className="cursor-pointer">{product.name}</button>
+      <Link href={productHref} onNavigate={() => rememberProductSource(productHref)} className="cursor-pointer hover:underline">{product.name}</Link>
+      <Link href={productHref} onNavigate={() => rememberProductSource(productHref)} className="mt-2 inline-block text-[12px] font-semibold uppercase tracking-wide underline underline-offset-4">View details</Link>
       <p className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[18px] leading-[1.3] font-semibold">{price.format(product.price)} {original && <del className="ml-1.5 text-[15px] font-normal text-[#909bb6]">{price.format(original)}</del>}</p>
-      <dialog ref={preview} onClose={() => setSide(false)} className="m-auto max-h-[90dvh] w-[min(90vw,600px)] rounded-[14px] p-4 text-center backdrop:bg-[#0a173e66]" aria-label={product.name}>
-        <button type="button" className="absolute top-1 right-1 grid size-10 cursor-pointer place-items-center text-[26px] leading-[1.3] text-black" aria-label="Close preview" onClick={() => preview.current?.close()}>&times;</button>
-        <Image src={photo} alt={product.name} width={700} height={700} />
-        <p className="mt-1.5 text-[15px]">{product.name} &middot; {price.format(product.price)}</p>
-        {product.sideImage && metal === 0 && <button type="button" onClick={() => setSide(!side)} className="mt-3 cursor-pointer underline">Change view</button>}
-      </dialog>
     </article>
   );
 }

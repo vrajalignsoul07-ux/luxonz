@@ -2,11 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import type { JewelryCollection, Selection, SortKey } from "@/content/collection.types";
+import type { JewelryCollection, Selection, SortKey } from "@/types/collection.types";
 import { initialSelection, visibleProducts } from "@/lib/collections";
-import CollectionHeader from "./CollectionHeader";
-import CollectionFilters from "./CollectionFilters";
-import ProductGrid from "./ProductGrid";
+import CollectionHeader from "@/components/collection/CollectionHeader";
+import CollectionFilters from "@/components/collection/CollectionFilters";
+import ProductGrid from "@/components/product/ProductGrid";
 
 interface CollectionProps {
   collection: JewelryCollection;

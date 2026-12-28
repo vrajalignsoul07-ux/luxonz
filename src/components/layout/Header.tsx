@@ -17,7 +17,7 @@ import {
   mobileDrawerContent,
   regionModalContent,
 } from "@/content";
-import type { MegaMenuKey } from "@/content/landing.types";
+import type { MegaMenuKey } from "@/types/landing.types";
 import {
   CalendarIcon,
   CartIcon,
@@ -38,6 +38,7 @@ import {
   WishlistIcon,
 } from "./HeaderIcons";
 import MegaMenuPanel from "./MegaMenuPanel";
+import SearchOverlay from "./SearchOverlay";
 
 export default function Header() {
   const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuKey | null>(null);
@@ -59,6 +60,7 @@ export default function Header() {
   const [appliedLanguageLabel, setAppliedLanguageLabel] = useState<string>(
     headerContent.defaultLanguage
   );
+  const [cartCount, setCartCount] = useState(0);
 
   const selectedCurrencyMeta =
     WORLD_CURRENCIES.find((item) => item.value === selectedCountry) ??
@@ -79,6 +81,24 @@ export default function Header() {
   const languageRef = useRef<HTMLDivElement>(null);
   const currencyRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function syncCart() {
+      try {
+        const items = JSON.parse(window.localStorage.getItem("luxonz-cart") ?? "[]") as { quantity?: number }[];
+        setCartCount(items.reduce((total, item) => total + (item.quantity ?? 1), 0));
+      } catch {
+        setCartCount(0);
+      }
+    }
+    syncCart();
+    window.addEventListener("luxonz:cart-updated", syncCart);
+    window.addEventListener("storage", syncCart);
+    return () => {
+      window.removeEventListener("luxonz:cart-updated", syncCart);
+      window.removeEventListener("storage", syncCart);
+    };
+  }, []);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -190,13 +210,14 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center justify-end gap-1">
-            <button
-              type="button"
+            <Link
+              href="/cart"
+              onClick={closeAllMenus}
               aria-label={headerContent.cart}
               className="inline-flex h-9 w-9 items-center justify-center text-dark"
             >
-              <CartIcon className="h-[19px] w-[19px]" />
-            </button>
+              <span className="relative"><CartIcon className="h-[19px] w-[19px]" />{cartCount > 0 && <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-[#101b3f] px-1 text-[10px] leading-4 text-white">{cartCount}</span>}</span>
+            </Link>
             <Link
               href={ROUTES.wishlist}
               onClick={closeAllMenus}
@@ -359,13 +380,14 @@ export default function Header() {
               >
                 <SearchIcon className="h-[20px] w-[20px]" />
               </button>
-              <button
-                type="button"
+              <Link
+                href="/cart"
+                onClick={closeAllMenus}
                 aria-label={headerContent.cart}
                 className="inline-flex h-10 w-10 items-center justify-center text-dark transition-all duration-200 hover:scale-110 hover:text-dark-70"
               >
-                <CartIcon className="h-[20px] w-[20px]" />
-              </button>
+                <span className="relative"><CartIcon className="h-[20px] w-[20px]" />{cartCount > 0 && <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-[#101b3f] px-1 text-[10px] leading-4 text-white">{cartCount}</span>}</span>
+              </Link>
               <Link
                 href={ROUTES.wishlist}
                 onClick={closeAllMenus}
@@ -625,6 +647,7 @@ export default function Header() {
             className="flex h-[56px] items-center justify-center gap-3 font-[family-name:var(--font-albert)] xl:gap-10"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
+              const sharedClassName = "relative flex h-full cursor-pointer items-center whitespace-nowrap px-1.5 text-[13px] font-medium uppercase leading-[28.8px] tracking-[0.5px] text-[#0b193e] focus:outline-none focus-visible:ring-1 focus-visible:ring-gold xl:px-2.5 xl:text-[16px]";
               if (!item.hasDropdown && item.href) {
                 return (
                   <Link
@@ -632,30 +655,16 @@ export default function Header() {
                     href={item.href}
                     onMouseEnter={() => setActiveMegaMenu(null)}
                     onClick={closeAllMenus}
-                    className="relative flex h-full items-center whitespace-nowrap px-1.5 text-[13px] font-medium uppercase leading-[28.8px] tracking-[0.5px] text-dark transition-colors hover:text-burgundy xl:px-2.5 xl:text-[16px]"
+                    className={sharedClassName}
                   >
-                    <span>{item.label}</span>
+                    <span className="nav-hover-label">{item.label}</span>
                   </Link>
                 );
               }
 
               const key = item.id as MegaMenuKey;
               const isOpen = activeMegaMenu === key;
-              const sharedClassName = `relative flex h-full cursor-pointer items-center whitespace-nowrap px-1.5 text-[13px] uppercase leading-[28.8px] tracking-[0.5px] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-gold xl:px-2.5 xl:text-[16px] ${
-                isOpen
-                  ? (key === "diamonds" || key === "education") ? "font-medium text-dark" : "font-semibold text-dark"
-                  : "font-medium text-dark hover:text-burgundy"
-              }`;
-              const underline = (
-                <span
-                  aria-hidden="true"
-                  className={`absolute bg-dark transition-transform duration-200 ${(key === "diamonds" || key === "education") ? "inset-x-2.5 bottom-2.5 h-[3px]" : "inset-x-3 bottom-0 h-[2px]"} ${
-                    isOpen ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
-              );
-
-              if (item.href) {
+              if (item.href && key !== "diamonds") {
                 return (
                   <Link
                     key={item.id}
@@ -665,8 +674,7 @@ export default function Header() {
                     onClick={closeAllMenus}
                     className={sharedClassName}
                   >
-                    <span>{item.label}</span>
-                    {underline}
+                    <span className="nav-hover-label">{item.label}</span>
                   </Link>
                 );
               }
@@ -680,8 +688,7 @@ export default function Header() {
                   onClick={() => setActiveMegaMenu((prev) => (prev === key ? null : key))}
                   className={sharedClassName}
                 >
-                  <span>{item.label}</span>
-                  {underline}
+                  <span className="nav-hover-label">{item.label}</span>
                 </button>
               );
             })}
@@ -695,6 +702,7 @@ export default function Header() {
             onMouseLeave={() => setActiveMegaMenu(null)}
           >
             <MegaMenuPanel
+              key={activeMegaMenu}
               section={MEGA_MENUS[activeMegaMenu]}
               onNavigate={() => setActiveMegaMenu(null)}
             />
@@ -708,43 +716,18 @@ export default function Header() {
           aria-hidden="true"
           onMouseEnter={() => setActiveMegaMenu(null)}
           onClick={() => setActiveMegaMenu(null)}
-          className={`animate-backdrop-fade fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+146px)] z-40 hidden lg:block ${activeMegaMenu === "wedding-rings" || activeMegaMenu === "engagement-rings" || activeMegaMenu === "fine-jewelry" || activeMegaMenu === "education" ? "bg-white/10 backdrop-blur-sm" : activeMegaMenu === "diamonds" ? "bg-black/20 backdrop-blur-sm" : "bg-dark/30"}`}
+          className={`animate-backdrop-fade fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+146px)] z-40 hidden bg-white/10 backdrop-blur-sm lg:block`}
         />
       )}
 
       {/* Desktop Search Overlay */}
       {searchOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={headerContent.search}
-          className="fixed inset-0 z-[60] flex flex-col bg-dark/40 backdrop-blur-[2px]"
-          onClick={() => setSearchOpen(false)}
-        >
-          <div
-            className="animate-mega-menu w-full border-b border-dark-20 bg-surface px-6 py-8"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="mx-auto flex w-full max-w-[920px] items-center gap-4 rounded-full border border-dark-20 bg-cream px-6 py-3 focus-within:border-dark">
-              <SearchIcon className="h-5 w-5 shrink-0 text-dark-70" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={headerContent.searchPlaceholder}
-                className="w-full bg-transparent text-base font-medium text-dark placeholder:text-dark-60 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                className="shrink-0 text-xs font-medium uppercase tracking-[0.14em] text-dark transition-colors hover:text-dark-70"
-              >
-                {headerContent.close}
-              </button>
-            </div>
-          </div>
-        </div>
+        <SearchOverlay
+          query={searchQuery}
+          onQueryChange={setSearchQuery}
+          onClose={() => setSearchOpen(false)}
+          inputRef={searchInputRef}
+        />
       )}
 
       {/* Region & Language Modal */}

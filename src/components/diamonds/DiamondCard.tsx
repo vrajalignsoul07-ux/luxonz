@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { formatInrPrice } from "@/content/diamonds";
-import type { DiamondItem } from "@/content/diamonds/types";
+import type { DiamondItem } from "@/types/diamond.types";
 
 interface DiamondCardProps {
   diamond: DiamondItem;

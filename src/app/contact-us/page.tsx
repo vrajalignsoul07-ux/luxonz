@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ContactForm from "@/components/ui/ContactForm";
+import ContactForm from "@/components/contact/ContactForm";
 import { ROUTES } from "@/constants/routes";
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import type { JewelryCollection } from "../collection.types";
+import type { JewelryCollection } from "@/types/collection.types";
 import products from "./products.json";
 
 export { products };

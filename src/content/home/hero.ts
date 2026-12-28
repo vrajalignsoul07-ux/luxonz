@@ -1,6 +1,6 @@
 import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
-import type { HeroContent } from "@/content/landing.types";
+import type { HeroContent } from "@/types/landing.types";
 
 export const heroContent: HeroContent = {
   image: ASSETS.HERO.IMAGE,

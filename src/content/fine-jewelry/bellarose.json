@@ -1,0 +1,492 @@
+[
+  {
+    "carat": "1",
+    "metal": "10K Yellow Gold",
+    "price": 81300,
+    "original": 180600,
+    "sku": "L131-ER-1O-YG-10"
+  },
+  {
+    "carat": "1",
+    "metal": "10K White Gold",
+    "price": 81300,
+    "original": 180600,
+    "sku": "L131-ER-1O-WG-10"
+  },
+  {
+    "carat": "1",
+    "metal": "10K Rose Gold",
+    "price": 81300,
+    "original": 180600,
+    "sku": "L131-ER-1O-RG-10"
+  },
+  {
+    "carat": "1",
+    "metal": "14K Yellow Gold",
+    "price": 91200,
+    "original": 202700,
+    "sku": "L131-ER-1O-YG-14"
+  },
+  {
+    "carat": "1",
+    "metal": "14K White Gold",
+    "price": 91200,
+    "original": 202700,
+    "sku": "L131-ER-1O-WG-14"
+  },
+  {
+    "carat": "1",
+    "metal": "14K Rose Gold",
+    "price": 91200,
+    "original": 202700,
+    "sku": "L131-ER-1O-RG-14"
+  },
+  {
+    "carat": "1",
+    "metal": "18K Yellow Gold",
+    "price": 101200,
+    "original": 224800,
+    "sku": "L131-ER-1O-YG-18"
+  },
+  {
+    "carat": "1",
+    "metal": "18K White Gold",
+    "price": 101200,
+    "original": 224800,
+    "sku": "L131-ER-1O-WG-18"
+  },
+  {
+    "carat": "1",
+    "metal": "18K Rose Gold",
+    "price": 101200,
+    "original": 224800,
+    "sku": "L131-ER-1O-RG-18"
+  },
+  {
+    "carat": "1",
+    "metal": "Platinum",
+    "price": 111100,
+    "original": 246900,
+    "sku": "L131-ER-1O-PL"
+  },
+  {
+    "carat": "1.5",
+    "metal": "10K Yellow Gold",
+    "price": 111100,
+    "original": 246900,
+    "sku": "L131-ER-1.5O-YG-10"
+  },
+  {
+    "carat": "1.5",
+    "metal": "10K White Gold",
+    "price": 111100,
+    "original": 246900,
+    "sku": "L131-ER-1.5O-WG-10"
+  },
+  {
+    "carat": "1.5",
+    "metal": "10K Rose Gold",
+    "price": 111100,
+    "original": 246900,
+    "sku": "L131-ER-1.5O-RG-10"
+  },
+  {
+    "carat": "1.5",
+    "metal": "14K Yellow Gold",
+    "price": 121100,
+    "original": 269000,
+    "sku": "L131-ER-1.5O-YG-14"
+  },
+  {
+    "carat": "1.5",
+    "metal": "14K White Gold",
+    "price": 121100,
+    "original": 269000,
+    "sku": "L131-ER-1.5O-WG-14"
+  },
+  {
+    "carat": "1.5",
+    "metal": "14K Rose Gold",
+    "price": 121100,
+    "original": 269000,
+    "sku": "L131-ER-1.5O-RG-14"
+  },
+  {
+    "carat": "1.5",
+    "metal": "18K Yellow Gold",
+    "price": 131000,
+    "original": 291100,
+    "sku": "L131-ER-1.5O-YG-18"
+  },
+  {
+    "carat": "1.5",
+    "metal": "18K White Gold",
+    "price": 131000,
+    "original": 291100,
+    "sku": "L131-ER-1.5O-WG-18"
+  },
+  {
+    "carat": "1.5",
+    "metal": "18K Rose Gold",
+    "price": 131000,
+    "original": 291100,
+    "sku": "L131-ER-1.5O-RG-18"
+  },
+  {
+    "carat": "1.5",
+    "metal": "Platinum",
+    "price": 141000,
+    "original": 313200,
+    "sku": "L131-ER-1.5O-PL"
+  },
+  {
+    "carat": "2",
+    "metal": "10K Yellow Gold",
+    "price": 154200,
+    "original": 342700,
+    "sku": "L131-ER-2O-YG-10"
+  },
+  {
+    "carat": "2",
+    "metal": "10K White Gold",
+    "price": 154200,
+    "original": 342700,
+    "sku": "L131-ER-2O-WG-10"
+  },
+  {
+    "carat": "2",
+    "metal": "10K Rose Gold",
+    "price": 154200,
+    "original": 342700,
+    "sku": "L131-ER-2O-RG-10"
+  },
+  {
+    "carat": "2",
+    "metal": "14K Yellow Gold",
+    "price": 164200,
+    "original": 364800,
+    "sku": "L131-ER-2O-YG-14"
+  },
+  {
+    "carat": "2",
+    "metal": "14K White Gold",
+    "price": 164200,
+    "original": 364800,
+    "sku": "L131-ER-2O-WG-14"
+  },
+  {
+    "carat": "2",
+    "metal": "14K Rose Gold",
+    "price": 164200,
+    "original": 364800,
+    "sku": "L131-ER-2O-RG-14"
+  },
+  {
+    "carat": "2",
+    "metal": "18K Yellow Gold",
+    "price": 174100,
+    "original": 386900,
+    "sku": "L131-ER-2O-YG-18"
+  },
+  {
+    "carat": "2",
+    "metal": "18K White Gold",
+    "price": 174100,
+    "original": 386900,
+    "sku": "L131-ER-2O-WG-18"
+  },
+  {
+    "carat": "2",
+    "metal": "18K Rose Gold",
+    "price": 174100,
+    "original": 386900,
+    "sku": "L131-ER-2O-RG-18"
+  },
+  {
+    "carat": "2",
+    "metal": "Platinum",
+    "price": 184100,
+    "original": 409000,
+    "sku": "L131-ER-2O-PL"
+  },
+  {
+    "carat": "2.5",
+    "metal": "10K Yellow Gold",
+    "price": 184100,
+    "original": 409000,
+    "sku": "L131-ER-2.5O-YG-10"
+  },
+  {
+    "carat": "2.5",
+    "metal": "10K White Gold",
+    "price": 184100,
+    "original": 409000,
+    "sku": "L131-ER-2.5O-WG-10"
+  },
+  {
+    "carat": "2.5",
+    "metal": "10K Rose Gold",
+    "price": 184100,
+    "original": 409000,
+    "sku": "L131-ER-2.5O-RG-10"
+  },
+  {
+    "carat": "2.5",
+    "metal": "14K Yellow Gold",
+    "price": 194000,
+    "original": 431100,
+    "sku": "L131-ER-2.5O-YG-14"
+  },
+  {
+    "carat": "2.5",
+    "metal": "14K White Gold",
+    "price": 194000,
+    "original": 431100,
+    "sku": "L131-ER-2.5O-WG-14"
+  },
+  {
+    "carat": "2.5",
+    "metal": "14K Rose Gold",
+    "price": 194000,
+    "original": 431100,
+    "sku": "L131-ER-2.5O-RG-14"
+  },
+  {
+    "carat": "2.5",
+    "metal": "18K Yellow Gold",
+    "price": 204000,
+    "original": 453200,
+    "sku": "L131-ER-2.5O-YG-18"
+  },
+  {
+    "carat": "2.5",
+    "metal": "18K White Gold",
+    "price": 204000,
+    "original": 453200,
+    "sku": "L131-ER-2.5O-WG-18"
+  },
+  {
+    "carat": "2.5",
+    "metal": "18K Rose Gold",
+    "price": 204000,
+    "original": 453200,
+    "sku": "L131-ER-2.5O-RG-18"
+  },
+  {
+    "carat": "2.5",
+    "metal": "Platinum",
+    "price": 213900,
+    "original": 475300,
+    "sku": "L131-ER-2.5O-PL"
+  },
+  {
+    "carat": "3",
+    "metal": "10K Yellow Gold",
+    "price": 220500,
+    "original": 490000,
+    "sku": "L131-ER-3O-YG-10"
+  },
+  {
+    "carat": "3",
+    "metal": "10K White Gold",
+    "price": 220500,
+    "original": 490000,
+    "sku": "L131-ER-3O-WG-10"
+  },
+  {
+    "carat": "3",
+    "metal": "10K Rose Gold",
+    "price": 220500,
+    "original": 490000,
+    "sku": "L131-ER-3O-RG-10"
+  },
+  {
+    "carat": "3",
+    "metal": "14K Yellow Gold",
+    "price": 230500,
+    "original": 512100,
+    "sku": "L131-ER-3O-YG-14"
+  },
+  {
+    "carat": "3",
+    "metal": "14K White Gold",
+    "price": 230500,
+    "original": 512100,
+    "sku": "L131-ER-3O-WG-14"
+  },
+  {
+    "carat": "3",
+    "metal": "14K Rose Gold",
+    "price": 230500,
+    "original": 512100,
+    "sku": "L131-ER-3O-RG-14"
+  },
+  {
+    "carat": "3",
+    "metal": "18K Yellow Gold",
+    "price": 240400,
+    "original": 534300,
+    "sku": "L131-ER-3O-YG-18"
+  },
+  {
+    "carat": "3",
+    "metal": "18K White Gold",
+    "price": 240400,
+    "original": 534300,
+    "sku": "L131-ER-3O-WG-18"
+  },
+  {
+    "carat": "3",
+    "metal": "18K Rose Gold",
+    "price": 240400,
+    "original": 534300,
+    "sku": "L131-ER-3O-RG-18"
+  },
+  {
+    "carat": "3",
+    "metal": "Platinum",
+    "price": 250400,
+    "original": 556400,
+    "sku": "L131-ER-3O-PL"
+  },
+  {
+    "carat": "3.5",
+    "metal": "10K Yellow Gold",
+    "price": 250400,
+    "original": 556400,
+    "sku": "L131-ER-3.5O-YG-10"
+  },
+  {
+    "carat": "3.5",
+    "metal": "10K White Gold",
+    "price": 250400,
+    "original": 556400,
+    "sku": "L131-ER-3.5O-WG-10"
+  },
+  {
+    "carat": "3.5",
+    "metal": "10K Rose Gold",
+    "price": 250400,
+    "original": 556400,
+    "sku": "L131-ER-3.5O-RG-10"
+  },
+  {
+    "carat": "3.5",
+    "metal": "14K Yellow Gold",
+    "price": 260300,
+    "original": 578400,
+    "sku": "L131-ER-3.5O-YG-14"
+  },
+  {
+    "carat": "3.5",
+    "metal": "14K White Gold",
+    "price": 260300,
+    "original": 578400,
+    "sku": "L131-ER-3.5O-WG-14"
+  },
+  {
+    "carat": "3.5",
+    "metal": "14K Rose Gold",
+    "price": 260300,
+    "original": 578400,
+    "sku": "L131-ER-3.5O-RG-14"
+  },
+  {
+    "carat": "3.5",
+    "metal": "18K Yellow Gold",
+    "price": 270300,
+    "original": 600600,
+    "sku": "L131-ER-3.5O-YG-18"
+  },
+  {
+    "carat": "3.5",
+    "metal": "18K White Gold",
+    "price": 270300,
+    "original": 600600,
+    "sku": "L131-ER-3.5O-WG-18"
+  },
+  {
+    "carat": "3.5",
+    "metal": "18K Rose Gold",
+    "price": 270300,
+    "original": 600600,
+    "sku": "L131-ER-3.5O-RG-18"
+  },
+  {
+    "carat": "3.5",
+    "metal": "Platinum",
+    "price": 280200,
+    "original": 622700,
+    "sku": "L131-ER-3.5O-PL"
+  },
+  {
+    "carat": "4",
+    "metal": "10K Yellow Gold",
+    "price": 286900,
+    "original": 637400,
+    "sku": "L131-ER-4O-YG-10"
+  },
+  {
+    "carat": "4",
+    "metal": "10K White Gold",
+    "price": 286900,
+    "original": 637400,
+    "sku": "L131-ER-4O-WG-10"
+  },
+  {
+    "carat": "4",
+    "metal": "10K Rose Gold",
+    "price": 286900,
+    "original": 637400,
+    "sku": "L131-ER-4O-RG-10"
+  },
+  {
+    "carat": "4",
+    "metal": "14K Yellow Gold",
+    "price": 296800,
+    "original": 659500,
+    "sku": "L131-ER-4O-YG-14"
+  },
+  {
+    "carat": "4",
+    "metal": "14K White Gold",
+    "price": 296800,
+    "original": 659500,
+    "sku": "L131-ER-4O-WG-14"
+  },
+  {
+    "carat": "4",
+    "metal": "14K Rose Gold",
+    "price": 296800,
+    "original": 659500,
+    "sku": "L131-ER-4O-RG-14"
+  },
+  {
+    "carat": "4",
+    "metal": "18K Yellow Gold",
+    "price": 306800,
+    "original": 681600,
+    "sku": "L131-ER-4O-YG-18"
+  },
+  {
+    "carat": "4",
+    "metal": "18K White Gold",
+    "price": 306800,
+    "original": 681600,
+    "sku": "L131-ER-4O-WG-18"
+  },
+  {
+    "carat": "4",
+    "metal": "18K Rose Gold",
+    "price": 306800,
+    "original": 681600,
+    "sku": "L131-ER-4O-RG-18"
+  },
+  {
+    "carat": "4",
+    "metal": "Platinum",
+    "price": 316700,
+    "original": 703700,
+    "sku": "L131-ER-4O-PL"
+  }
+]

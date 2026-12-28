@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CLIENT_REVIEWS } from "@/content/home/clientReviews";
 
-const AUTOPLAY_MS = 4000;
+const AUTOPLAY_MS = 6000;
 const STEP_CARDS = 2;
 
 function FiveStars({ className = "h-3.5 w-3.5" }: { className?: string }) {
@@ -88,7 +88,7 @@ export default function ClientReviewsSection() {
     node.getAnimations().forEach(animation => animation.cancel());
     node.animate(
       [{ transform: `translateX(${current + delta * width}px)` }, { transform: "translateX(0)" }],
-      { duration: 650, easing: "cubic-bezier(.22, 1, .36, 1)" }
+      { duration: 1050, easing: "cubic-bezier(.22, 1, .36, 1)" }
     );
   }, [offset]);
 

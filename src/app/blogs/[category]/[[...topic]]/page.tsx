@@ -6,7 +6,7 @@ import { MEGA_MENUS } from "@/config/navigation.config";
 import { ROUTES } from "@/constants/routes";
 
 import { comparisons, lessons } from "@/content/education";
-import GradeComparison from "./GradeComparison";
+import GradeComparison from "@/components/blogs/GradeComparison";
 
 const [diamonds, rings] = MEGA_MENUS.education.columns;
 const sections = [

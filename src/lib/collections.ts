@@ -1,4 +1,4 @@
-import type { FilterKey, JewelryCollection, Selection, SortKey } from "@/content/collection.types";
+import type { FilterKey, JewelryCollection, Selection, SortKey } from "@/types/collection.types";
 
 export const slug = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 

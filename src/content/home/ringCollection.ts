@@ -3,7 +3,7 @@ import { ROUTES } from "@/constants/routes";
 import type {
   ResponsibilityBannerContent,
   RingCollectionContent,
-} from "@/content/landing.types";
+} from "@/types/landing.types";
 
 export const ringCollectionContent: RingCollectionContent = {
   eyebrowItems: ["LAB-GROWN DIAMONDS", "IGI CERTIFIED", "FREE SHIPPING"],

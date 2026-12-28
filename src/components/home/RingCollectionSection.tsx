@@ -116,7 +116,7 @@ export default function RingCollectionSection() {
               <Link
                 key={category.number}
                 href={category.href}
-                className={`relative flex flex-col overflow-hidden rounded-[6px] bg-surface shadow-[0_26px_60px_-28px_rgba(11,25,62,0.28)] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:hover:transform-[translateY(-8px)] motion-safe:focus-visible:transform-[translateY(-8px)] motion-safe:active:transform-[translateY(2px)] motion-safe:active:duration-150 ${
+                className={`relative flex flex-col overflow-hidden rounded-[6px] bg-surface shadow-[0_26px_60px_-28px_rgba(11,25,62,0.28)] ${
                   isStaggered ? "sm:translate-y-14" : ""
                 }`}
               >

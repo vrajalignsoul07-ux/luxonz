@@ -22,9 +22,9 @@ import type {
   DiamondMode,
   DiamondSortKey,
   FancyColorKey,
-} from "@/content/diamonds/types";
-import DiamondCard from "./DiamondCard";
-import DiamondFilters from "./DiamondFilters";
+} from "@/types/diamond.types";
+import DiamondCard from "@/components/diamonds/DiamondCard";
+import DiamondFilters from "@/components/diamonds/DiamondFilters";
 
 function buildInitialFilters(params: URLSearchParams): DiamondFilterState {
   const colorParam = params.get("color")?.toLowerCase();

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import BestSellerSection from "@/components/product/BestSellerSection";
-import DesignForm from "./DesignForm";
-import Questions from "./Questions";
+import DesignForm from "@/components/custom-engagement-rings/DesignForm";
+import Questions from "@/components/custom-engagement-rings/Questions";
 
 export const metadata = { title: "Custom Engagement Rings | Luxonz" };
 

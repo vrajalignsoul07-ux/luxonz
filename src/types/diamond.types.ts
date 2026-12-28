@@ -1,4 +1,4 @@
-import type { DiamondShapeId } from "@/content/landing.types";
+import type { DiamondShapeId } from "@/types/landing.types";
 
 export type DiamondMode = "colorless" | "colored";
 

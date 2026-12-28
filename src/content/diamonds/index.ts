@@ -1,5 +1,5 @@
 
-import type { DiamondShapeId } from "@/content/landing.types";
+import type { DiamondShapeId } from "@/types/landing.types";
 import type {
   ClarityGrade,
   ColorIntensity,
@@ -10,7 +10,7 @@ import type {
   DiamondItem,
   DiamondSortKey,
   FancyColorKey,
-} from "./types";
+} from "@/types/diamond.types";
 
 export const DIAMOND_SHAPES: { id: DiamondShapeId; label: string; title: string }[] = [
   { id: "round", label: "Round", title: "Round Cut" },

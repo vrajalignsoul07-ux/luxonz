@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCollection, otherCollections } from "@/content/fine-jewelry/collections";
-import CollectionPage from "@/components/product/FineJewelry";
-import LabDiamondsPage from "@/components/product/LabDiamondsPage";
+import CollectionPage from "@/components/collection/FineJewelry";
+import LabDiamondsPage from "@/components/diamonds/LabDiamondsPage";
 import BestSellerSection from "@/components/product/BestSellerSection";
 import { ROUTES } from "@/constants/routes";
 

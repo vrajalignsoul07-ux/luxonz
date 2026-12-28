@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import type { StyleSlideItem } from "@/content/landing.types";
+import type { StyleSlideItem } from "@/types/landing.types";
 
 export const diamondSlides: (StyleSlideItem & { reflectionAt: string })[] = [
   {

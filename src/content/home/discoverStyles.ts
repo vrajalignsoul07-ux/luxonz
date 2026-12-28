@@ -1,6 +1,6 @@
 import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
-import type { DiscoverStylesContent } from "@/content/landing.types";
+import type { DiscoverStylesContent } from "@/types/landing.types";
 
 export const discoverStylesContent: DiscoverStylesContent = {
   title: "DISCOVER STYLES",

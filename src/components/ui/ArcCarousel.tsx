@@ -15,7 +15,7 @@ import {
   type PanInfo,
 } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { StyleSlideItem } from "@/content/landing.types";
+import type { StyleSlideItem } from "@/types/landing.types";
 
 const ARC_EASE = [0.22, 1, 0.36, 1] as const;
 const SLIDE_DURATION_S = 0.8;

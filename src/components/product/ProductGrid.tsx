@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { JewelryCollection } from "@/content/collection.types";
+import type { JewelryCollection } from "@/types/collection.types";
 import ProductCard from "./ProductCard";
 
 function CollectionEmptyState({ collection }: { collection: JewelryCollection }) {

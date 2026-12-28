@@ -1,5 +1,5 @@
 import { ASSETS } from "@/constants/assets";
-import { ROUTES } from "@/constants/routes";
+import { productPath } from "@/constants/routes";
 
 export interface BestSellerItem {
   id: string;
@@ -16,7 +16,7 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
     id: "the-orlena",
     title: "The Orlena — Oval Cut Diamond Ring",
     price: "$1,048",
-    href: ROUTES.category("engagement-rings"),
+    href: productPath("orlena"),
     images: [
       ASSETS.RINGS.ENGAGEMENT,
       "/images/products/fine-jewelry/orlena/bestseller-side.webp",
@@ -28,7 +28,7 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
     id: "the-bellave",
     title: "The Bellavé — Oval Diamond Split Shank",
     price: "$835",
-    href: ROUTES.shopByQuery("category=solitaire"),
+    href: productPath("bellave"),
     images: [
       "/images/products/fine-jewelry/bellave/bestseller-front.webp",
       "/images/products/fine-jewelry/bellave/bestseller-34.webp",
@@ -41,7 +41,7 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
     id: "the-eveloria",
     title: "The Eveloria — Round Diamond Split Shank",
     price: "$835",
-    href: ROUTES.shopByQuery("category=solitaire"),
+    href: productPath("eveloria"),
     images: [
       "/images/products/fine-jewelry/eveloria/bestseller-front.webp",
       "/images/products/fine-jewelry/eveloria/bestseller-34.webp",
@@ -54,7 +54,7 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
     id: "the-galissea",
     title: "The Galissea — Oval Cut Diamond Solitaire",
     price: "$853",
-    href: ROUTES.shopByQuery("category=solitaire"),
+    href: productPath("galissea"),
     images: [
       "/images/products/fine-jewelry/galissea/bestseller-front.webp",
       "/images/products/fine-jewelry/bellave/bestseller-side.webp",
@@ -66,7 +66,7 @@ export const BEST_SELLER_ITEMS: BestSellerItem[] = [
     id: "the-orissia",
     title: "The Orissia — Oval Diamond Hidden Halo",
     price: "$835",
-    href: ROUTES.shopByQuery("category=hidden-halo"),
+    href: productPath("orissia"),
     images: [
       "/images/products/fine-jewelry/orissia/bestseller-front.webp",
       "/images/products/fine-jewelry/orissia/bestseller-34.webp",

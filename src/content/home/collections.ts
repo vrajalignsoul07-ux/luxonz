@@ -1,6 +1,6 @@
 import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
-import type { CollectionsCarouselContent } from "@/content/landing.types";
+import type { CollectionsCarouselContent } from "@/types/landing.types";
 
 export const collectionsCarouselContent: CollectionsCarouselContent = {
   title: "Our Collections",

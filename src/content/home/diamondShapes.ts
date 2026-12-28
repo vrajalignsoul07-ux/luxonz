@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import type { DiamondShapesSectionContent } from "@/content/landing.types";
+import type { DiamondShapesSectionContent } from "@/types/landing.types";
 
 export const diamondShapesContent: DiamondShapesSectionContent = {
   eyebrow: "TEN SIGNATURE CUTS",

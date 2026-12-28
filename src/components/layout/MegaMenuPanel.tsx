@@ -1,7 +1,7 @@
 import { slug } from "@/lib/collections";
 import Image from "next/image";
 import Link from "next/link";
-import type { MegaMenuSection } from "@/content/landing.types";
+import type { MegaMenuSection } from "@/types/landing.types";
 import { ColoredDiamondIcon, DiamondShapeIcon } from "./HeaderIcons";
 
 interface MegaMenuPanelProps {

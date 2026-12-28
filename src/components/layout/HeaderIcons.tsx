@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ASSETS } from "@/constants/assets";
-import type { DiamondShapeId } from "@/content/landing.types";
+import type { DiamondShapeId } from "@/types/landing.types";
 
 interface IconProps {
   className?: string;

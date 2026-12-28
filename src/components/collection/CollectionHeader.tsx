@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
-import type { JewelryCollection } from "@/content/collection.types";
+import type { JewelryCollection } from "@/types/collection.types";
 
 function Breadcrumb({ label, compact }: { label: string; compact: boolean }) {
   return (

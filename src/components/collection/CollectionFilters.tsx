@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { FilterKey, JewelryCollection, Selection, SortKey } from "@/content/collection.types";
+import type { FilterKey, JewelryCollection, Selection, SortKey } from "@/types/collection.types";
 
 interface FilterProps {
   collection: JewelryCollection;

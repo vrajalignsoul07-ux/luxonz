@@ -1,5 +1,5 @@
 import { ROUTES } from "@/constants/routes";
-import type { CollectionProduct, FilterKey, JewelryCollection } from "@/content/collection.types";
+import type { CollectionProduct, FilterKey, JewelryCollection } from "@/types/collection.types";
 import { bands, bandDescription, bandStyles } from "@/content/wedding-band";
 import { slug } from "@/lib/collections";
 import engagement from "./engagement-rings.json";
@@ -33,7 +33,7 @@ function product(item: Source, category: string, prefix = ""): CollectionProduct
   })) : [];
   const cuts = "shape" in item ? [item.shape] : "shapes" in item ? item.shapes : item.styles;
   return {
-    id: item.id, name: item.name, price: item.price, original: item.original,
+    id: category === "wedding-bands" ? "wedding-" + item.id : productSlug(item.id), name: item.name, price: item.price, original: item.original,
     ...("newestRank" in item ? { newestRank: item.newestRank } : { date: item.date }),
     image: base + "yellow.jpg",
     sideImage: "alternate" in item && item.alternate ? base + "side.jpg" : undefined,
@@ -182,3 +182,9 @@ export const otherCollections = new Set([
   "rings", "earrings", "bracelets", "for-her", "for-him",
   "eternities", "stud-earrings", "tennis-bracelets",
 ]);
+
+export const productCatalog = new Map(
+  Array.from(registry.values()).flatMap(collection =>
+    collection.items.map(item => [item.id, { item, collection }] as const)
+  )
+);
