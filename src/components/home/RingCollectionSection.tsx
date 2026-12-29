@@ -11,9 +11,9 @@ export default function RingCollectionSection() {
     >
       <div className={`${collectionContainer} grid grid-cols-1 items-center gap-8 lg:grid-cols-[500fr_611fr] lg:gap-14`}>
         {/* Left Editorial Column (Luxumoon "LOVE, MADE TO LAST" split structure) */}
-        <div>
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           {/* Eyebrow Row with gold diamond sparkles (AfacadFlux 11.5px / 700 / 0.14em) */}
-          <div className="flex flex-wrap items-center gap-2.5 font-[family-name:var(--font-afacad)] text-[11.5px] font-bold uppercase leading-[27px] tracking-[0.14em] text-gold">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 font-[family-name:var(--font-afacad)] text-[11.5px] font-bold uppercase leading-[27px] tracking-[0.14em] text-gold lg:justify-start">
             {ringCollectionContent.eyebrowItems.map((item, index) => (
               <span key={item} className="inline-flex items-center gap-2.5">
                 {index > 0 && (
@@ -36,7 +36,7 @@ export default function RingCollectionSection() {
             <span className="block font-sans text-[clamp(40px,5.7vw,76px)] font-bold italic uppercase leading-[1.02] tracking-[-0.01em]">
               {ringCollectionContent.headingTop}
             </span>
-            <span className="flex items-baseline gap-2.5 sm:gap-4">
+            <span className="flex items-baseline justify-center gap-2.5 sm:gap-4 lg:justify-start">
               <span className="font-sans text-[clamp(40px,5.7vw,76px)] font-bold italic uppercase leading-[1.02] tracking-[-0.01em]">
                 TO
               </span>
@@ -71,7 +71,7 @@ export default function RingCollectionSection() {
           </p>
 
           {/* Primary Button + Underlined Link (AfacadFlux 14px / 600 / 0.6px) */}
-          <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-[26px]">
+          <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:gap-[26px]">
             <Link
               href={ringCollectionContent.primaryCta.href}
               className="group inline-flex items-center gap-2.5 rounded-[4px] bg-burgundy-dark px-5 py-3.5 font-[family-name:var(--font-afacad)] text-[14px] font-semibold leading-[25.2px] tracking-[0.6px] text-surface transition-colors duration-200 hover:bg-burgundy sm:gap-3 sm:px-[23px]"
@@ -94,7 +94,7 @@ export default function RingCollectionSection() {
           </div>
 
           {/* Hairline Divider + 3 Trust Stats (Bodoni Moda 22px italic + Poppins 11px/600) */}
-          <div className="mt-6 grid grid-cols-3 gap-2 border-t border-dark-20 pt-5 sm:mt-9 sm:flex sm:gap-[34px]">
+          <div className="mt-6 grid w-full grid-cols-3 gap-2 border-t border-dark-20 pt-5 sm:mt-9 sm:flex sm:w-auto sm:gap-[34px]">
             {ringCollectionContent.trustStats.map((stat) => (
               <div key={stat.label}>
                 <p className="font-[family-name:var(--font-bodoni)] text-[20px] font-normal italic leading-[1.1] tracking-[0.6px] text-burgundy-dark sm:text-[22px]">
@@ -108,8 +108,8 @@ export default function RingCollectionSection() {
           </div>
         </div>
 
-        {/* Right Staggered Editorial Numbered Ring Cards (2 tall cards matching Luxumoon) */}
-        <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 sm:items-start sm:pb-14">
+        {/* Right Staggered Editorial Numbered Ring Cards (2 side-by-side on mobile & desktop) */}
+        <div className="grid grid-cols-2 gap-3 sm:items-start sm:gap-[18px] sm:pb-14">
           {ringCollectionContent.categories.map((category, index) => {
             const isStaggered = index === 1;
             return (
@@ -153,18 +153,18 @@ export default function RingCollectionSection() {
                   />
 
                   {/* Bottom Floating White Rounded Label Pill */}
-                  <div className="absolute inset-x-3 bottom-3 z-20 flex items-center justify-between rounded-[4px] bg-surface/95 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(11,25,62,0.2)] backdrop-blur-[2px]">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-[family-name:var(--font-bodoni)] text-[14px] font-normal italic leading-[25.2px] text-[#C8323A]">
+                  <div className="absolute inset-x-2 bottom-2 z-20 flex items-center justify-between rounded-[4px] bg-surface/95 px-2.5 py-2 shadow-[0_8px_24px_-12px_rgba(11,25,62,0.2)] backdrop-blur-[2px] sm:inset-x-3 sm:bottom-3 sm:px-4 sm:py-3">
+                    <div className="flex min-w-0 items-baseline gap-1.5 sm:gap-2.5">
+                      <span className="font-[family-name:var(--font-bodoni)] text-[12px] font-normal italic leading-[20px] text-[#C8323A] sm:text-[14px] sm:leading-[25.2px]">
                         {category.number}
                       </span>
-                      <span className="font-[family-name:var(--font-afacad)] text-[13px] font-bold uppercase leading-[23.4px] tracking-[0.08em] text-burgundy-dark">
+                      <span className="truncate font-[family-name:var(--font-afacad)] text-[11px] font-bold uppercase leading-[18px] tracking-[0.06em] text-burgundy-dark sm:text-[13px] sm:leading-[23.4px] sm:tracking-[0.08em]">
                         {category.label}
                       </span>
                     </div>
                     <span
                       aria-hidden="true"
-                      className="text-sm text-burgundy-dark"
+                      className="shrink-0 text-xs text-burgundy-dark sm:text-sm"
                     >
                       →
                     </span>

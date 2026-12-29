@@ -13,8 +13,9 @@ function CollectionEmptyState({ collection }: { collection: JewelryCollection })
   );
 }
 
-export default function ProductGrid({ collection, visible, total, onLoadMore, spin, setSpin }: {
+export default function ProductGrid({ columns, collection, visible, total, onLoadMore, spin, setSpin }: {
   collection: JewelryCollection;
+  columns: 1 | 2;
   visible: JewelryCollection["items"];
   total: number;
   onLoadMore: () => void;
@@ -24,7 +25,7 @@ export default function ProductGrid({ collection, visible, total, onLoadMore, sp
   if (!visible.length) return <CollectionEmptyState collection={collection} />;
   return (
     <>
-      <div className="grid grid-cols-1 gap-[30px] min-[600px]:grid-cols-2 min-[900px]:grid-cols-3 min-[1200px]:grid-cols-4">
+      <div className={`grid min-[769px]:grid-cols-2 min-[769px]:gap-[30px] min-[900px]:grid-cols-3 min-[1200px]:grid-cols-4 ${columns === 2 ? "grid-cols-2 gap-x-1.5 gap-y-4 max-[769px]:[&_article]:text-[13px] max-[769px]:[&_del]:text-xs max-[769px]:[&_p]:text-[15px]" : "grid-cols-1 gap-10"}`}>
         {visible.map((product) => <ProductCard key={product.id} product={product} spinning={spin === product.id} setSpin={setSpin} />)}
       </div>
       {collection.showCount && (

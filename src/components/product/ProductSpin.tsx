@@ -1,5 +1,6 @@
 "use client";
 
+import ImageIcon from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const source = "https://cdn.shopify.com/s/files/1/0716/8635/7183/files/";
@@ -162,6 +163,29 @@ export default function ProductSpin({ sequence, name, onClose }: {
           {status === "loading" ? "Loading..." : "360\u00b0 view unavailable"}
         </span>
       )}
+    </>
+  );
+}
+
+export function CardRotation({ sequence, name, active, onToggle }: {
+  sequence: string;
+  name: string;
+  active: boolean;
+  onToggle: (active: boolean) => void;
+}) {
+  return (
+    <>
+      {active && <ProductSpin key={sequence} sequence={sequence} name={name} onClose={() => onToggle(false)} />}
+      <button type="button"
+        className={active
+          ? "absolute bottom-5 left-4 z-10 grid h-6 w-[52px] cursor-pointer place-items-center rounded-full bg-white text-[11px] font-semibold text-[#0a173e] shadow-md"
+          : "absolute bottom-[14px] left-[15px] z-10 cursor-pointer max-[769px]:bottom-1 max-[769px]:left-1 max-[769px]:w-12"}
+        aria-label={(active ? "Close" : "Open") + " 360 degree view of " + name}
+        aria-pressed={active}
+        onClick={() => onToggle(!active)}
+      >
+        {active ? "Close" : <ImageIcon src="/icons/360.svg" alt="" width={63} height={37} unoptimized />}
+      </button>
     </>
   );
 }

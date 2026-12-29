@@ -1,61 +1,36 @@
 import Image from "next/image";
-import { ASSETS } from "@/constants/assets";
+import Link from "next/link";
+import { ROUTES } from "@/constants/routes";
 
 export default function ResponsibilityBanner() {
   return (
-    <section aria-labelledby="gift-banner-heading" className="w-full">
-      <a
-        href="https://www.luxumoon.com/collections/engagement-rings"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative block w-full overflow-hidden bg-burgundy-dark text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+    <section aria-labelledby="gift-banner-heading">
+      <Link
+        href={ROUTES.category("engagement-rings")}
+        className="group relative flex min-h-[180px] items-center overflow-hidden bg-[#070c22] font-afacad text-[#fbf3e6] focus-visible:ring-2 focus-visible:ring-inset max-[749px]:after:absolute max-[749px]:after:inset-0 max-[749px]:after:bg-[linear-gradient(90deg,transparent_50%,rgba(7,12,34,.55)_62%)]"
       >
-        {/* Full-bleed uploaded crimson studs velvet banner with smooth hover zoom */}
         <Image
-          src={ASSETS.BRAND.STUDS_STRIP}
+          src="/images/banners/studs-navy.jpeg"
           alt=""
           fill
-          sizes="100vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          unoptimized
+          className="object-cover object-[12.4%_center] transition-transform duration-700 motion-safe:group-hover:scale-[1.035] min-[750px]:object-center"
         />
-
-        {/* Subtle center vignette for crisp text legibility */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 56% 120% at 50% 50%, rgba(140,28,36,0.42) 0%, rgba(140,28,36,0.12) 65%, transparent 100%)",
-          }}
-        />
-
-        {/* Centered Gift Offer Content */}
-        <div className="relative z-10 mx-auto flex min-h-[112px] max-w-3xl flex-col items-center justify-center px-4 pb-8 pt-3 sm:min-h-[132px] sm:px-6 sm:pb-10 sm:pt-4 lg:min-h-[144px]">
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold-light sm:text-[11px] sm:tracking-[0.26em]">
-            OUR CHRISTMAS GIFT TO YOU
+        <div className="relative z-10 flex w-full flex-col items-end gap-1.5 py-4 pr-[4%] pl-[56%] text-right min-[750px]:items-center min-[750px]:px-[23%] min-[750px]:text-center">
+          <p className="text-[10px] leading-[1.8] font-semibold tracking-[0.16em] text-[#e8c992] uppercase min-[750px]:text-[11px]">
+            Our gift to you
           </p>
-
-          <h2
-            id="gift-banner-heading"
-            className="mt-1 font-bodoni text-[24px] font-normal leading-tight text-surface sm:mt-1.5 sm:text-[36px] lg:text-[42px]"
-          >
-            Free <span className="italic text-gold-light">1 TCW</span> diamond studs
+          <h2 id="gift-banner-heading" className="font-bodoni text-[20px] leading-[1.05] min-[750px]:text-[clamp(26px,2.8vw,44px)]">
+            Free <em className="text-[#e8c992]">1 TCW</em> diamond studs
           </h2>
-
-          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-cream-90 sm:mt-2 sm:text-[13px]">
+          <div className="flex flex-wrap items-center justify-end gap-2 text-xs leading-[1.35] min-[750px]:justify-center min-[750px]:gap-4 min-[750px]:text-[15px]">
             <span>On purchases over CAD $3,000</span>
-            <span className="inline-flex items-center gap-1.5 border-b border-gold-light/80 pb-0.5 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-light transition-colors duration-300 group-hover:border-surface group-hover:text-surface">
-              <span>CLAIM YOURS</span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1.5"
-              >
-                →
-              </span>
+            <span className="inline-flex items-center gap-1.5 border-b border-current pb-0.5 text-xs leading-[1.8] font-bold tracking-[0.16em] text-[#e8c992] uppercase group-hover:text-white">
+              Claim yours <span aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1">&rarr;</span>
             </span>
           </div>
         </div>
-      </a>
+      </Link>
     </section>
   );
 }

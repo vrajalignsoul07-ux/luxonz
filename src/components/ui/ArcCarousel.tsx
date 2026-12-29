@@ -115,6 +115,31 @@ function TrackSlot({
   );
 }
 
+function MobileSlide({ item, index, count, position }: {
+  item: CarouselItem;
+  index: number;
+  count: number;
+  position: MotionValue<number>;
+}) {
+  const slot = useTransform(() => {
+    const distance = index - position.get();
+    return distance - count * Math.round(distance / count);
+  });
+  const x = useTransform(slot, value => value * 43 + "vw");
+  const y = useTransform(slot, [-1, 0, 1], ["-12vw", "0vw", "-12vw"]);
+  const scale = useTransform(slot, [-1, 0, 1], [0.56, 1, 0.56]);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ x, y, scale }}
+      className="pointer-events-none absolute aspect-square w-[57vw] max-w-[270px]"
+    >
+      <SlideImage item={item} sizes="(max-width: 474px) 57vw, 270px" />
+    </motion.div>
+  );
+}
+
 function Caption({ item, active }: { item: CarouselItem; active: boolean }) {
   return (
     <>
@@ -125,7 +150,7 @@ function Caption({ item, active }: { item: CarouselItem; active: boolean }) {
       >
         {item.title}
       </Link>
-      <p className="mt-5 max-w-[600px] font-[family-name:var(--font-afacad)] text-[16px] font-normal leading-[1.3] tracking-normal text-ink-deep sm:text-[19px] lg:text-[22px]">
+      <p className="mt-2 sm:mt-5 max-w-[600px] font-[family-name:var(--font-afacad)] text-[16px] font-normal leading-[1.3] tracking-normal text-ink-deep sm:text-[19px] lg:text-[22px]">
         {item.description}
       </p>
     </>
@@ -158,7 +183,8 @@ export default function ArcCarousel({
   const position = useMotionValue(initialIndex);
   const reduceMotion = useReducedMotion();
   const dragOrigin = useRef(initialIndex);
-  const step = (viewportWidth + 30) / 5;
+  const mobile = viewportWidth < 640;
+  const step = mobile ? viewportWidth * 0.43 : (viewportWidth + 30) / 5;
   const continuous = followDrag && viewportWidth >= 640;
   const trackCursor = navState.index;
   const activeIndex = ((trackCursor % total) + total) % total;
@@ -179,10 +205,10 @@ export default function ArcCarousel({
   }, [position, reduceMotion]);
 
   useEffect(() => {
-    if (continuous) settle(trackCursor);
+    if (continuous || mobile) settle(trackCursor);
     else position.set(trackCursor);
     return () => position.stop();
-  }, [continuous, position, settle, trackCursor]);
+  }, [continuous, mobile, position, settle, trackCursor]);
 
   function panTrack(_event: PointerEvent, info: PanInfo) {
     position.set(dragOrigin.current - info.offset.x / step);
@@ -192,7 +218,9 @@ export default function ArcCarousel({
     const current = position.get();
     let target = Math.round(current);
     if (event.type === "pointercancel") target = trackCursor;
-    else if (target === trackCursor && Math.abs(info.velocity.x) > 300 && Math.abs(info.offset.x) > 10) {
+    else if (mobile && target === trackCursor && Math.abs(info.offset.x) >= SWIPE_THRESHOLD_PX) {
+      target -= Math.sign(info.offset.x);
+    } else if (target === trackCursor && Math.abs(info.velocity.x) > 300 && Math.abs(info.offset.x) > 10) {
       target -= Math.sign(info.velocity.x);
     }
     if (target === trackCursor) settle(target);
@@ -234,6 +262,15 @@ export default function ArcCarousel({
     }
   }
 
+  const panHandlers = {
+    onPanStart: () => {
+      position.stop();
+      dragOrigin.current = position.get();
+    },
+    onPan: panTrack,
+    onPanEnd: releaseTrack,
+  };
+
   const trackDrag = {
     drag: "x" as const,
     dragConstraints: { left: 0, right: 0 },
@@ -249,7 +286,7 @@ export default function ArcCarousel({
         aria-labelledby={headingId}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="relative isolate w-full overflow-hidden bg-surface py-16 focus:outline-none focus-visible:ring-1 focus-visible:ring-dark-20 lg:py-14"
+        className="relative isolate w-full overflow-hidden bg-surface pt-8 pb-14 sm:pt-16 sm:pb-16 focus:outline-none focus-visible:ring-1 focus-visible:ring-dark-20 lg:py-14"
       >
         {/* Centered Serif Heading */}
         <motion.div
@@ -260,7 +297,7 @@ export default function ArcCarousel({
         >
           <h2
             id={headingId}
-            className="font-serif text-[28px] font-normal uppercase leading-[1.3] tracking-[0.6px] text-ink-deep sm:text-[36px] lg:text-[40px]"
+            className="font-serif text-[clamp(28px,9vw,36px)] font-normal uppercase leading-[1.3] tracking-[0.6px] text-ink-deep sm:text-[36px] lg:text-[40px]"
           >
             {title}
           </h2>
@@ -268,14 +305,7 @@ export default function ArcCarousel({
 
         {/* Keep spare slides offscreen for continuous wraparound. */}
         <motion.div
-          {...(continuous ? {
-            onPanStart: () => {
-              position.stop();
-              dragOrigin.current = position.get();
-            },
-            onPan: panTrack,
-            onPanEnd: releaseTrack,
-          } : trackDrag)}
+          {...(continuous ? panHandlers : trackDrag)}
           className="relative mt-6 hidden cursor-grab touch-pan-y select-none active:cursor-grabbing h-[280px] w-full items-center justify-center sm:flex lg:mt-8 lg:h-[360px] xl:h-[440px]"
         >
           {Array.from({ length: total * 2 }, (_, trackIndex) => {
@@ -335,38 +365,22 @@ export default function ArcCarousel({
           })}
         </motion.div>
 
-        {/* Mobile swipe area */}
-        <div
-          className={`mt-8 grid w-full overflow-hidden px-6 sm:hidden ${
-            activeItem.reflectionAt ? "pb-11" : ""
-          }`}
+        <motion.div
+          {...panHandlers}
+          className="relative mt-5 flex h-[min(85vw,390px)] w-full touch-pan-y cursor-grab items-center justify-center select-none active:cursor-grabbing sm:hidden"
         >
-          <AnimatePresence initial={false} custom={direction}>
-            <motion.div
-              key={activeItem.id}
-              custom={direction}
-              variants={textVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-              {...trackDrag}
-              className="col-start-1 row-start-1 mx-auto w-[82vw] max-w-[320px] touch-pan-y cursor-grab select-none active:cursor-grabbing"
-            >
-              <div className="relative aspect-[16/10] w-full">
-                <SlideImage item={activeItem} sizes="84vw" />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+          {items.map((item, index) => (
+            <MobileSlide key={item.id} item={item} index={index} count={total} position={position} />
+          ))}
+        </motion.div>
 
         {/* Caption and navigation */}
-        <div className="relative mx-auto mt-3 flex max-w-[700px] items-center justify-center px-12 text-center sm:mt-4">
+        <div className="relative mx-auto flex max-w-[700px] items-center justify-center px-12 text-center sm:mt-4">
           <button
             type="button"
             onClick={goPrev}
             aria-label={`Previous ${itemLabel}`}
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-black sm:left-0"
+            className="absolute left-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-black sm:left-0"
           >
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.5 5 8.5 12l7 7" />
@@ -409,7 +423,7 @@ export default function ArcCarousel({
             type="button"
             onClick={goNext}
             aria-label={`Next ${itemLabel}`}
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-black sm:right-0"
+            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-black sm:right-0"
           >
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 5l7 7-7 7" />

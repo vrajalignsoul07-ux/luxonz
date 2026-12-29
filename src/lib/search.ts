@@ -6,13 +6,17 @@ function normalize(text: string) {
     .replace(/[^a-z0-9.]+/g, " ").trim();
 }
 
+const bandNames = new Set(Array.from(productCatalog.values())
+  .filter(({ item }) => item.id.startsWith("wedding-"))
+  .map(({ item }) => item.name));
+
 const catalog = Array.from(productCatalog.values(), entry => {
   const { item, collection } = entry;
   const { shape, style, wedding, metal, carat } = item.attributes;
   const isBand = item.id.startsWith("wedding-");
   const category = item.id === "tcw" ? "Diamond Earrings" : isBand ? "Wedding Band" : collection.title;
   const fields = [
-    item.name, category, ...(shape ?? []), ...(style ?? []), ...(wedding ?? []),
+    item.name, category, bandNames.has(item.name) ? "band" : "", ...(shape ?? []), ...(style ?? []), ...(wedding ?? []),
     ...(metal ?? []), ...(carat ?? []).map(value => value + " ct carat"),
     ...metalOptions.filter(option => metal?.includes(option.finish)).map(option => option.label),
     ...(!isBand && shape?.length ? ["diamond cut"] : []),
@@ -36,4 +40,29 @@ export function searchProducts(query: string) {
     seen.add(key);
     return true;
   });
+}
+
+export function searchSuggestions(query: string) {
+  const prefix = normalize(query);
+  if (!prefix) return [];
+  const terms = prefix.split(" ");
+  const partial = terms.pop()!;
+  const completions = new Set<string>();
+  for (const { words } of catalog) {
+    if (!terms.every(term => words.includes(term))) continue;
+    for (const word of words) {
+      if (word.startsWith(partial)) completions.add([...terms, word].join(" "));
+    }
+  }
+  const choices = Array.from(completions).sort();
+  const first = choices[0];
+  if (!first) return [];
+  const isShape = catalog.some(({ entry }) => entry.item.attributes.shape?.some(shape => normalize(shape) === first));
+  if (isShape) {
+    choices.length = 1;
+    for (const suffix of ["band", "bezel", "bezel solitaire ring", "bypass solitaire", "solitaire ring", "hidden halo"]) {
+      if (!first.split(" ").includes(suffix.split(" ")[0])) choices.push(first + " " + suffix);
+    }
+  }
+  return choices.slice(0, 5).map(full => ({ full, prefix, suffix: full.slice(prefix.length) }));
 }

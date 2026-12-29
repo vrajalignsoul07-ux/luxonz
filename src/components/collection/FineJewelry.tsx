@@ -30,6 +30,7 @@ function CollectionGrid({ collection }: CollectionProps) {
   const [selected, setSelected] = useState<Selection>(() =>
     initialSelection(collection, params, audience?.choices ?? collection.shapes)
   );
+  const [columns, setColumns] = useState<1 | 2>(collection.layout === "tabbed" ? 1 : 2);
   const [sort, setSort] = useState<SortKey>(collection.sorting[0]?.key ?? "featured");
   const pendingStyle = selected.style?.some((style) => collection.comingSoonStyles?.includes(style));
   const page = pendingStyle ? { ...collection, items: [] } : collection;
@@ -51,14 +52,14 @@ function CollectionGrid({ collection }: CollectionProps) {
   return (
     <CollectionHeader collection={page}>
       {!!collection.items.length && (
-        <CollectionFilters collection={collection} audience={audience?.value} onAudience={changeAudience}
+        <CollectionFilters columns={columns} onColumns={setColumns} collection={collection} audience={audience?.value} onAudience={changeAudience}
           selected={pendingStyle ? {} : selected} onChange={changeFilters} sort={sort} onSort={(value) => {
             setSpin(null);
             setLimit(collection.pageSize);
             setSort(value);
           }} />
       )}
-      <ProductGrid collection={page} visible={visible.slice(0, limit)} total={visible.length}
+      <ProductGrid columns={columns} collection={page} visible={visible.slice(0, limit)} total={visible.length}
         onLoadMore={() => setLimit((count) => count && collection.pageSize ? count + collection.pageSize : count)}
         spin={spin} setSpin={setSpin} />
     </CollectionHeader>

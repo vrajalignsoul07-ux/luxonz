@@ -46,7 +46,7 @@ export default function Footer() {
       }}
     >
       {/* Main 4-Column Footer Links (generous full-width balance matching Luxumoon) */}
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 pb-10 pt-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-[1.55fr_0.85fr_0.85fr_1fr] lg:gap-14 lg:px-16 lg:pb-12 lg:pt-14">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-4 px-6 pb-10 pt-12 sm:px-10 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.55fr_0.85fr_0.85fr_1fr] lg:gap-14 lg:px-16 lg:pb-12 lg:pt-14">
         {/* Column 1: Brand Description + Address + Social (AfacadFlux 20px / 400 / 27px) */}
         <div className="max-w-[400px] space-y-4 text-[16px] font-normal leading-[27px] text-ivory-warm/90 sm:text-[18px] lg:text-[20px]">
           <p>
@@ -113,53 +113,49 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Column 2: JEWELRY (AfacadFlux 30px / 500 heading + 20px / 400 links) */}
-        <div>
-          <h3 className="text-[20px] font-medium uppercase leading-[27px] tracking-normal text-surface sm:text-[24px] lg:text-[30px]">
-            JEWELRY
-          </h3>
-          <ul className="mt-4 space-y-3 text-[16px] font-normal leading-[27px] text-ivory-warm/85 sm:text-[18px] lg:text-[20px]">
-            {JEWELRY_LINKS.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="transition-colors hover:text-gold-light">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Link Columns: Collapsible accordions on mobile, expanded grid on tablet & desktop */}
+        {[
+          { title: "JEWELRY", links: JEWELRY_LINKS },
+          { title: "ABOUT", links: ABOUT_LINKS },
+          { title: "SUPPORT", links: SUPPORT_LINKS },
+        ].map((group) => (
+          <div key={group.title}>
+            {/* Mobile Accordion (< 768px) */}
+            <details className="group border-b border-white/15 pb-3 md:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[18px] font-medium uppercase leading-[27px] text-surface">
+                <span>{group.title}</span>
+                <span className="text-[22px] font-light leading-none transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <ul className="mt-3 space-y-2.5 pb-1 text-[16px] font-normal leading-[26px] text-ivory-warm/85">
+                {group.links.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className="transition-colors hover:text-gold-light">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
 
-        {/* Column 3: ABOUT */}
-        <div>
-          <h3 className="text-[20px] font-medium uppercase leading-[27px] tracking-normal text-surface sm:text-[24px] lg:text-[30px]">
-            ABOUT
-          </h3>
-          <ul className="mt-4 space-y-3 text-[16px] font-normal leading-[27px] text-ivory-warm/85 sm:text-[18px] lg:text-[20px]">
-            {ABOUT_LINKS.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="transition-colors hover:text-gold-light">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Column 4: SUPPORT */}
-        <div>
-          <h3 className="text-[20px] font-medium uppercase leading-[27px] tracking-normal text-surface sm:text-[24px] lg:text-[30px]">
-            SUPPORT
-          </h3>
-          <ul className="mt-4 space-y-3 text-[16px] font-normal leading-[27px] text-ivory-warm/85 sm:text-[18px] lg:text-[20px]">
-            {SUPPORT_LINKS.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="transition-colors hover:text-gold-light">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+            {/* Tablet & Desktop Expanded Column (≥ 768px) */}
+            <div className="hidden md:block">
+              <h3 className="text-[24px] font-medium uppercase leading-[27px] tracking-normal text-surface lg:text-[30px]">
+                {group.title}
+              </h3>
+              <ul className="mt-4 space-y-3 text-[18px] font-normal leading-[27px] text-ivory-warm/85 lg:text-[20px]">
+                {group.links.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className="transition-colors hover:text-gold-light">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Hairline Divider + Payment Badges */}

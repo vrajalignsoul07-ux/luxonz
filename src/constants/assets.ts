@@ -13,6 +13,8 @@ export const ASSETS = {
     IGI_LOGO: "/images/brand/igi-logo.png",
     GARLAND: "/images/campaigns/christmas-2026/xmas26-garland-real.jpg",
     STUDS_STRIP: "/images/campaigns/christmas-2026/xmas26-studs-strip.avif",
+    DESIGN_STUDIO: "/images/banners/design-studio.jpeg",
+    DESIGN_STUDIO_PHONE: "/images/banners/design-studio-phone.jpeg",
     YOUR_RING_RED: "/images/campaigns/christmas-2026/xmas26-your-ring-red.avif",
   },
   HERO: {

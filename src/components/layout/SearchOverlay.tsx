@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, type FormEvent, type RefObject } from "react";
 import { ROUTES, productPath } from "@/constants/routes";
-import { searchProducts } from "@/lib/search";
+import { searchProducts, searchSuggestions } from "@/lib/search";
 import { headerContent } from "@/content";
 import { productCatalog } from "@/content/fine-jewelry/collections";
 import { CloseIcon, SearchIcon } from "./HeaderIcons";
@@ -37,14 +37,6 @@ const trendingProducts = TRENDING_IDS.flatMap((id) => {
   return entry ? [entry] : [];
 });
 
-const SUGGESTION_SUFFIXES = [
-  "",
-  "band",
-  "bezel",
-  "solitaire ring",
-  "hidden halo",
-];
-
 const formatPrice = (value: number) =>
   "Rs. " + value.toLocaleString("en-IN", { maximumFractionDigits: 0 });
 
@@ -63,20 +55,6 @@ export default function SearchOverlay({
 }: SearchOverlayProps) {
   const router = useRouter();
   const trimmed = query.trim();
-  const lower = trimmed.toLowerCase();
-
-  const matches = useMemo(() => searchProducts(lower).slice(0, 5), [lower]);
-
-  const suggestions = useMemo(() => {
-    if (!trimmed) return [];
-    return SUGGESTION_SUFFIXES.map((suffix) => ({
-      prefix: lower,
-      suffix,
-      full: suffix ? `${lower} ${suffix}` : lower,
-      href: ROUTES.search(suffix ? `${lower} ${suffix}` : lower),
-    }));
-  }, [trimmed, lower]);
-
   const allResultsHref = ROUTES.search(trimmed);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -124,89 +102,12 @@ export default function SearchOverlay({
 
       {/* Aligned Search Results Container */}
       <div
-        className="relative z-10 mx-auto -mt-[37px] w-full max-w-[820px] px-4 sm:px-6"
+        className="relative z-10 mx-auto mt-2 w-full max-w-[820px] px-4 sm:-mt-[37px] sm:px-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="w-full overflow-hidden rounded-[14px] border border-[#e7e3d8] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:w-[calc(100%-48px)]">
           {trimmed ? (
-            /* Live 2-Column Predictive Search Dropdown */
-            <div className="p-4 sm:p-6">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-[200px_1fr] sm:gap-6">
-                <div>
-                  <h3 className="mb-2 border-b border-[#efefef] pb-2 font-albert text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6a35]">
-                    Suggestions
-                  </h3>
-                  <ul className="space-y-0.5">
-                    {suggestions.map((s) => (
-                      <li key={s.full}>
-                        <Link
-                          href={s.href}
-                          onClick={onClose}
-                          className="block rounded-[6px] px-2.5 py-2 font-sans text-[13.5px] leading-snug text-[#0a173e] transition hover:bg-[#fbf8f1] hover:underline hover:underline-offset-2"
-                        >
-                          <span>{s.prefix}</span>
-                          {s.suffix && <strong className="font-semibold"> {s.suffix}</strong>}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="mb-2 border-b border-[#efefef] pb-2 font-albert text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6a35]">
-                    Products
-                  </h3>
-                  {matches.length === 0 ? (
-                    <p className="py-6 text-center font-afacad text-[14.5px] text-[#6b7280]">
-                      No matching products found.
-                    </p>
-                  ) : (
-                    <ul className="space-y-2.5">
-                      {matches.map(({ item, collection }) => {
-                        const shape = item.attributes.shape?.join(" / ");
-                        const style = item.attributes.style?.[0];
-                        const fullTitle = [
-                          item.name,
-                          [shape && `${shape} Cut`, style, collection.title === "Engagement Rings" ? "Engagement Ring" : collection.title]
-                            .filter(Boolean)
-                            .join(" "),
-                        ].join(" – ");
-                        return (
-                          <li key={item.id}>
-                            <Link
-                              href={productPath(item.id)}
-                              onClick={onClose}
-                              className="group flex items-center gap-3 rounded-[8px] p-1 transition hover:bg-[#fbf8f1]"
-                            >
-                              <div className="relative size-[48px] shrink-0 overflow-hidden rounded-[8px] bg-[#f6f3ec]">
-                                <Image
-                                  src={item.image}
-                                  alt={item.name}
-                                  fill
-                                  sizes="48px"
-                                  className="object-cover"
-                                />
-                              </div>
-                              <span className="line-clamp-2 font-sans text-[13.5px] font-semibold leading-snug text-[#0a173e] group-hover:text-[#8a6a35]">
-                                {fullTitle}
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-              </div>
-
-              <Link
-                href={allResultsHref}
-                onClick={onClose}
-                className="mt-5 flex h-[44px] w-full items-center justify-center rounded-full bg-[#0a173e] px-6 font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#142d70]"
-              >
-                View All Results for &ldquo;{trimmed.toUpperCase()}&rdquo;
-              </Link>
-            </div>
+            <SearchPredictions query={trimmed} onClose={onClose} />
           ) : (
             /* Default Panel with Scrollable Content & Bottom Consultation Bar */
             <div className="max-h-[calc(100dvh-var(--announcement-height)-145px)] overflow-y-scroll [scrollbar-color:#d9c89f_#f9f6ee] [scrollbar-width:thin]">
@@ -236,7 +137,7 @@ export default function SearchOverlay({
                   <h3 className="mb-3 font-albert text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6a35]">
                     Shop by Shape
                   </h3>
-                  <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+                  <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-8">
                     {SHOP_BY_SHAPE.map((shape) => (
                       <Link
                         key={shape.label}
@@ -329,6 +230,93 @@ export default function SearchOverlay({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+export function SearchPredictions({ query, onClose, mobile = false }: { query: string; onClose: () => void; mobile?: boolean }) {
+  const trimmed = query.trim();
+  const matches = useMemo(() => searchProducts(trimmed).slice(0, 5), [trimmed]);
+  const suggestions = useMemo(() => searchSuggestions(trimmed), [trimmed]);
+  const allResultsHref = ROUTES.search(trimmed);
+
+  return (
+    <div className={mobile ? "flex max-h-[min(540px,calc(100dvh-var(--announcement-height)-152px))] flex-col" : "p-4 sm:p-6"}>
+      <div className={mobile ? "grid gap-6 overflow-y-auto overscroll-contain px-4 py-3 [scrollbar-color:#e8d4a6_white] [scrollbar-width:thin]" : "grid grid-cols-1 gap-5 sm:grid-cols-[200px_1fr] sm:gap-6"}>
+        <div>
+          <h3 className="mb-2 border-b border-[#efefef] pb-2 font-albert text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6a35]">
+            Suggestions
+          </h3>
+          <ul className="space-y-0.5">
+            {suggestions.map((s) => (
+              <li key={s.full}>
+                <Link
+                  href={ROUTES.search(s.full)}
+                  onClick={onClose}
+                  className="block rounded-[6px] sm:px-2.5 py-1.5 sm:py-2 font-sans text-[13.5px] leading-snug text-[#0a173e] transition hover:bg-[#fbf8f1] hover:underline hover:underline-offset-2"
+                >
+                  <span>{s.prefix}</span>
+                  {s.suffix && <strong className="font-semibold">{s.suffix}</strong>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+  
+        <div>
+          <h3 className="mb-2 border-b border-[#efefef] pb-2 font-albert text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6a35]">
+            Products
+          </h3>
+          {matches.length === 0 ? (
+            <p className="py-6 text-center font-afacad text-[14.5px] text-[#6b7280]">
+              No matching products found.
+            </p>
+          ) : (
+            <ul className="space-y-2.5">
+              {matches.map(({ item, collection }) => {
+                const shape = item.attributes.shape?.join(" / ");
+                const style = item.attributes.style?.[0];
+                const fullTitle = [
+                  item.name,
+                  [shape && `${shape} Cut`, style, collection.title === "Engagement Rings" ? "Engagement Ring" : collection.title]
+                    .filter(Boolean)
+                    .join(" "),
+                ].join(" – ");
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={productPath(item.id)}
+                      onClick={onClose}
+                      className="group flex items-center gap-4 rounded-[8px] py-0.5 sm:p-1 transition hover:bg-[#fbf8f1]"
+                    >
+                      <div className="relative size-[48px] shrink-0 overflow-hidden rounded-[8px] bg-[#f6f3ec]">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          sizes="48px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <span className="line-clamp-2 font-sans text-[13.5px] font-semibold leading-snug text-[#0a173e] group-hover:text-[#8a6a35]">
+                        {fullTitle}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+  
+      <Link
+        href={allResultsHref}
+        onClick={onClose}
+        className="mt-2.5 mb-2.5 sm:mb-0 sm:mt-5 flex min-h-[42px] shrink-0 mx-3.5 sm:mx-0 items-center justify-center rounded-full bg-[#0a173e] px-6 font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#142d70]"
+      >
+        <span className="truncate">View All Results for &ldquo;{trimmed.toUpperCase()}&rdquo;</span>
+      </Link>
     </div>
   );
 }

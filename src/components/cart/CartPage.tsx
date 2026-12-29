@@ -2,26 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useRef } from "react";
+import { useCart, GIFT_PACKAGING_PRICE, type CartItem } from "@/lib/useCart";
 import BestSellerSection from "@/components/product/BestSellerSection";
 import { ROUTES } from "@/constants/routes";
 
-type CartItem = {
-  id: string;
-  name: string;
-  subtitle?: string;
-  href?: string;
-  image?: string;
-  price: number;
-  original?: number;
-  carat: string;
-  metal: string;
-  size: string;
-  engraving?: string;
-  quantity: number;
-};
-
-const GIFT_PACKAGING_PRICE = 1700;
 const CARAT_OPTIONS = ["1", "1.5", "2", "2.5", "3", "3.5", "4"];
 const METAL_OPTIONS = [
   "10K Yellow Gold",
@@ -55,15 +40,6 @@ const PAYMENT_BADGES = [
 const formatMoney = (amount: number) =>
   `Rs. ${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-function subscribe(callback: () => void) {
-  window.addEventListener("luxonz:cart-updated", callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener("luxonz:cart-updated", callback);
-    window.removeEventListener("storage", callback);
-  };
-}
-
 function DeliveryDateText() {
   const [range, setRange] = useState("25–32 business days");
   useEffect(() => {
@@ -81,34 +57,32 @@ function DeliveryDateText() {
 }
 
 export default function CartPage() {
-  const stored = useSyncExternalStore(
-    subscribe,
-    () => localStorage.getItem("luxonz-cart") ?? "[]",
-    () => null
-  );
-  const ready = stored !== null;
-  let items: CartItem[] = [];
-  try {
-    const parsed = JSON.parse(stored ?? "[]");
-    if (Array.isArray(parsed)) items = parsed;
-  } catch {
-    items = [];
-  }
+  const { ready, items, giftPackaging, giftNote, discountCode, updateOptions, totalCount, subtotal, totalSavings } = useCart();
+  const summary = useRef<HTMLElement>(null);
+  const [showBar, setShowBar] = useState(false);
+  const filled = items.length > 0;
 
-  const [giftPackaging, setGiftPackaging] = useState(false);
+  useEffect(() => {
+    const node = summary.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowBar(entry.boundingClientRect.top > window.innerHeight - 110);
+    }, { rootMargin: "0px 0px -110px 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [filled]);
+
   const [noteOpen, setNoteOpen] = useState(false);
-  const [giftNote, setGiftNote] = useState("");
   const [discountOpen, setDiscountOpen] = useState(false);
-  const [discountCode, setDiscountCode] = useState("");
   const [discountMessage, setDiscountMessage] = useState("");
   const [editingItem, setEditingItem] = useState<CartItem | null>(null);
   const [editCarat, setEditCarat] = useState("");
   const [editMetal, setEditMetal] = useState("");
   const [editSize, setEditSize] = useState("");
   const [editEngraving, setEditEngraving] = useState("");
-  const [checkoutToast, setCheckoutToast] = useState(false);
 
   function save(next: CartItem[]) {
+    if (!next.length) sessionStorage.removeItem("luxonz-cart-options");
     localStorage.setItem("luxonz-cart", JSON.stringify(next));
     window.dispatchEvent(new Event("luxonz:cart-updated"));
   }
@@ -139,23 +113,15 @@ export default function CartPage() {
     setEditingItem(null);
   }
 
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const itemsSubtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const subtotal = itemsSubtotal + (giftPackaging && items.length > 0 ? GIFT_PACKAGING_PRICE : 0);
-  const totalSavings = items.reduce((sum, item) => {
-    const orig = item.original && item.original > item.price ? item.original : 0;
-    return sum + (orig ? (orig - item.price) * item.quantity : 0);
-  }, 0);
-
   return (
     <div className="w-full bg-white text-[#0A173E]">
-      <section className="mx-auto w-full max-w-[1600px] px-5 pb-14 pt-8 sm:px-8 lg:px-12 lg:pt-10">
+      <section className="mx-auto w-full max-w-[1600px] px-4 pb-7 pt-3 sm:px-8 sm:pt-8 sm:pb-14 lg:px-12 lg:pt-10">
         {/* Top Back Arrow + Centered Header */}
-        <div className="relative mb-9 flex flex-col items-center text-center">
+        <div className="relative mb-3 sm:mb-9 flex flex-col items-center text-center">
           <Link
             href={ROUTES.shop}
             aria-label="Continue shopping"
-            className="absolute left-0 top-1 grid size-9 place-items-center rounded-full border border-[#E7E3D8] bg-white text-[#0A173E] transition hover:border-[#0A173E]"
+            className="absolute left-0 top-6 sm:top-1 grid size-8 sm:size-9 place-items-center rounded-full border border-[#E7E3D8] bg-white text-[#0A173E] transition hover:border-[#0A173E]"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} className="size-4" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6 6-6-6 6-6" />
@@ -185,7 +151,7 @@ export default function CartPage() {
               </svg>
             </span>
           </h1>
-          <p className="mt-3 font-[family-name:var(--font-afacad)] text-[15px] text-[#4A5168]">
+          <p className="mt-1 sm:mt-3 font-[family-name:var(--font-afacad)] text-[15px] text-[#4A5168]">
             {!ready
               ? "Loading your bag…"
               : items.length === 0
@@ -255,7 +221,7 @@ export default function CartPage() {
 
         {/* Filled Cart Layout */}
         {ready && items.length > 0 && (
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_410px] xl:gap-10">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_410px] xl:gap-10">
             {/* Left Column: Items, Gift Note & Trust Row */}
             <div>
               <div className="space-y-4">
@@ -267,12 +233,12 @@ export default function CartPage() {
                   return (
                     <article
                       key={item.id}
-                      className="rounded-[12px] border border-[#E7E3D8] bg-white p-4 sm:p-5"
+                      className="rounded-[12px] border border-[#E7E3D8] bg-white p-3 sm:p-5"
                     >
-                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                      <div className="flex items-start gap-2.5 sm:gap-4">
                         <Link
                           href={item.href ?? ROUTES.shop}
-                          className="relative size-[96px] shrink-0 overflow-hidden rounded-[8px] bg-[#FBF8F1]"
+                          className="relative size-16 sm:size-[96px] shrink-0 overflow-hidden rounded-[8px] bg-[#FBF8F1]"
                         >
                           <Image
                             src={item.image ?? "/images/products/fine-jewelry/delorenth/yellow.jpg"}
@@ -286,25 +252,31 @@ export default function CartPage() {
                         <div className="min-w-0 flex-1">
                           <Link
                             href={item.href ?? ROUTES.shop}
-                            className="font-sans text-[15px] font-semibold leading-snug text-[#0A173E] hover:text-[#8A6A35]"
+                            className="font-sans text-[15px] font-medium leading-snug text-[#0A173E] hover:text-[#8A6A35]"
                           >
                             {displayTitle}
                           </Link>
 
+                          <div className="font-serif text-base leading-tight sm:hidden">
+                            {origPrice > 0 && <del className="mr-2 text-sm text-[#8D93A0]">{formatMoney(origPrice * item.quantity)}</del>}
+                            {formatMoney(item.price * item.quantity)}
+                            {itemSavings > 0 && <p className="mt-1 text-xs text-[#2E7D4F]">You save {formatMoney(itemSavings)}</p>}
+                          </div>
+
                           {/* Option Pills */}
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {item.carat && (
-                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-1.5 sm:px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
                                 Carat Weight <strong className="font-semibold text-[#0A173E]">{item.carat}</strong>
                               </span>
                             )}
                             {item.metal && (
-                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-1.5 sm:px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
                                 Metal Type <strong className="font-semibold text-[#0A173E]">{item.metal}</strong>
                               </span>
                             )}
                             {item.size && (
-                              <span className="rounded-[5px] bg-[#F3EFE6] px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
+                              <span className="rounded-[5px] bg-[#F3EFE6] px-1.5 sm:px-2.5 py-0.5 font-[family-name:var(--font-afacad)] text-[12.5px] text-[#4A5168]">
                                 Ring Size <strong className="font-semibold text-[#0A173E]">{item.size}</strong>
                               </span>
                             )}
@@ -317,7 +289,7 @@ export default function CartPage() {
                           )}
 
                           {/* Quantity Stepper + Actions */}
-                          <div className="mt-3.5 flex flex-wrap items-center gap-4">
+                          <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:gap-4">
                             <div className="inline-flex h-[32px] items-center rounded-[5px] border border-[#E7E3D8] bg-white">
                               <button
                                 type="button"
@@ -331,7 +303,7 @@ export default function CartPage() {
                                         )
                                       )
                                 }
-                                className="grid h-full w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
+                                className="grid h-full w-6 sm:w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
                               >
                                 −
                               </button>
@@ -348,7 +320,7 @@ export default function CartPage() {
                                     )
                                   )
                                 }
-                                className="grid h-full w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
+                                className="grid h-full w-6 sm:w-8 cursor-pointer place-items-center text-[15px] text-[#0A173E] hover:bg-[#FBF8F1]"
                               >
                                 +
                               </button>
@@ -373,7 +345,7 @@ export default function CartPage() {
                         </div>
 
                         {/* Right Price Column */}
-                        <div className="shrink-0 sm:text-right">
+                        <div className="hidden shrink-0 sm:block sm:text-right">
                           {origPrice > 0 && (
                             <p className="font-[family-name:var(--font-cormorant)] text-[14px] font-medium text-[#8D93A0] line-through lining-nums">
                               {formatMoney(origPrice * item.quantity)}
@@ -415,7 +387,7 @@ export default function CartPage() {
                               <button
                                 type="button"
                                 aria-label="Remove Gift Packaging"
-                                onClick={() => setGiftPackaging(false)}
+                                onClick={() => updateOptions({ giftPackaging: false })}
                                 className="grid size-6 cursor-pointer place-items-center rounded-full border border-[#E7E3D8] text-[14px] leading-none text-[#4A5168] hover:border-[#0A173E] hover:text-[#0A173E]"
                               >
                                 ×
@@ -446,7 +418,7 @@ export default function CartPage() {
                   <textarea
                     rows={3}
                     value={giftNote}
-                    onChange={(e) => setGiftNote(e.target.value)}
+                    onChange={(e) => updateOptions({ giftNote: e.target.value })}
                     placeholder="Your message, engraving request or delivery note"
                     className="mt-2.5 w-full resize-y rounded-[8px] border border-[#E7E3D8] bg-white px-4 py-3 font-[family-name:var(--font-afacad)] text-[14.5px] text-[#0A173E] outline-none placeholder:text-[#8D93A0] focus:border-[#0A173E]"
                   />
@@ -454,7 +426,7 @@ export default function CartPage() {
               </div>
 
               {/* Trust Badges + Need Help Choosing Row */}
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1.9fr]">
+              <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-[1fr_1fr_1fr_1.9fr]">
                 {[
                   { label: "Free insured shipping", icon: "M2 7h11v9H2zM13 10h4l3 3v3h-7z" },
                   { label: "30-day returns", icon: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" },
@@ -462,7 +434,7 @@ export default function CartPage() {
                 ].map((badge) => (
                   <div
                     key={badge.label}
-                    className="flex flex-col items-center justify-center gap-1.5 rounded-[10px] border border-[#E7E3D8] bg-white px-3 py-4 text-center"
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-[10px] border border-[#E7E3D8] bg-white px-1 py-3 sm:px-3 sm:py-4 text-center"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="size-4.5 text-[#8A6A35]" aria-hidden="true">
                       <path d={badge.icon} strokeLinecap="round" strokeLinejoin="round" />
@@ -475,7 +447,7 @@ export default function CartPage() {
 
                 <Link
                   href={ROUTES.contact}
-                  className="flex items-center justify-between gap-3 rounded-[10px] border border-[#0A173E] bg-white px-4 py-4 transition hover:bg-[#FBF8F1] sm:col-span-3 lg:col-span-1"
+                  className="flex items-center justify-between gap-3 rounded-[10px] border border-[#0A173E] bg-white px-4 py-2 sm:py-4 transition hover:bg-[#FBF8F1] col-span-3 lg:col-span-1"
                 >
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 text-[#8A6A35]">
@@ -510,9 +482,9 @@ export default function CartPage() {
             </div>
 
             {/* Right Column: Sticky Dark Navy ORDER SUMMARY Card */}
-            <aside className="lg:sticky lg:top-[110px]">
-              <div className="rounded-[14px] bg-[#0A173E] p-6 text-white shadow-[0_18px_40px_-14px_rgba(10,23,62,0.35)]">
-                <h2 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-white">
+            <aside ref={summary} className="lg:sticky lg:top-[110px]">
+              <div className="rounded-[14px] bg-[#0A173E] p-4 sm:p-6 text-white shadow-[0_18px_40px_-14px_rgba(10,23,62,0.35)]">
+                <h2 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#E6D3A8]">
                   ORDER SUMMARY
                 </h2>
 
@@ -540,7 +512,7 @@ export default function CartPage() {
                     role="switch"
                     aria-checked={giftPackaging}
                     aria-label="Gift packaging"
-                    onClick={() => setGiftPackaging((prev) => !prev)}
+                    onClick={() => updateOptions({ giftPackaging: !giftPackaging })}
                     className={`relative h-[24px] w-[42px] shrink-0 cursor-pointer rounded-full border transition-colors ${
                       giftPackaging
                         ? "border-[#E6D3A8] bg-[#E6D3A8]/30"
@@ -587,7 +559,7 @@ export default function CartPage() {
                           type="text"
                           value={discountCode}
                           onChange={(e) => {
-                            setDiscountCode(e.target.value);
+                            updateOptions({ discountCode: e.target.value });
                             setDiscountMessage("");
                           }}
                           placeholder="Enter code"
@@ -647,13 +619,8 @@ export default function CartPage() {
                   </span>
                 </div>
 
-                {/* Checkout Button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCheckoutToast(true);
-                    setTimeout(() => setCheckoutToast(false), 3000);
-                  }}
+                <Link
+                  href={ROUTES.checkout}
                   className="flex h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-[5px] bg-[#E6D3A8] px-5 font-sans text-[15px] font-semibold uppercase tracking-[0.12em] text-[#0A173E] transition hover:bg-[#d8c18b]"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} className="size-4" aria-hidden="true">
@@ -661,13 +628,7 @@ export default function CartPage() {
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                   </svg>
                   <span>SECURE CHECKOUT</span>
-                </button>
-
-                {checkoutToast && (
-                  <p role="status" className="mt-2.5 text-center text-[12px] text-[#E6D3A8]">
-                    Checkout will connect to your payment gateway when configured.
-                  </p>
-                )}
+                </Link>
 
                 {/* Payment Badges */}
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
@@ -685,6 +646,17 @@ export default function CartPage() {
           </div>
         )}
       </section>
+
+      {filled && showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 items-center gap-2 bg-[#0a173e] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] text-white shadow-[0_-4px_20px_#0002] lg:hidden">
+          <div>
+            <p className="text-xs font-bold tracking-widest">TOTAL</p>
+            <p className="font-serif text-lg">{formatMoney(subtotal)}</p>
+            {totalSavings > 0 && <p className="text-xs text-[#bfe6cc]">You save {formatMoney(totalSavings)}</p>}
+          </div>
+          <Link href={ROUTES.checkout} className="grid h-11 place-items-center rounded-md bg-[#e6d3a8] text-sm font-bold tracking-widest text-[#0a173e]">CHECKOUT</Link>
+        </div>
+      )}
 
       {/* Below-cart Best Sellers */}
       <BestSellerSection />

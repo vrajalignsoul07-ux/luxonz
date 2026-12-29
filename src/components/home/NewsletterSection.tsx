@@ -118,12 +118,12 @@ export default function NewsletterSection() {
 
         {/* White 6-Icon Trust Bar */}
         <div className="mx-auto mt-[51px] rounded-2xl bg-white px-2.5 py-[30px] lg:[&_div>div]:min-h-[85px]">
-          <div className="grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-y-0">
+          <div className="grid grid-cols-3 gap-y-6 md:grid-cols-6 md:gap-y-0">
             {TRUST_FEATURES.map((feature, index) => (
               <div
                 key={feature.id}
-                className={`flex flex-col items-center justify-center px-3 text-center ${
-                  index > 0 ? "lg:border-l lg:border-ivory-border" : ""
+                className={`flex flex-col items-center justify-center px-2 text-center md:px-3 ${
+                  index > 0 ? "md:border-l md:border-ivory-border" : ""
                 }`}
               >
                 <Image src={`/icons/benefit-${feature.id}.png`} alt="" width={44} height={44} unoptimized className="size-11 object-contain" />

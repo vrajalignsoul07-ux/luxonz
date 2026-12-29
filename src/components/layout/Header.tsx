@@ -1,5 +1,6 @@
 "use client";
 
+import { slug } from "@/lib/collections";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -39,11 +40,13 @@ import {
 } from "./HeaderIcons";
 import { useWishlist } from "@/lib/wishlist";
 import AuthModal from "@/components/auth/AuthModal";
+import { useAuth } from "@/hooks/useAuth";
 import MegaMenuPanel from "./MegaMenuPanel";
 import { useRouter } from "next/navigation";
-import SearchOverlay from "./SearchOverlay";
+import SearchOverlay, { SearchPredictions } from "./SearchOverlay";
 
 export default function Header() {
+  const { user } = useAuth();
   const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuKey | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -51,9 +54,9 @@ export default function Header() {
   const [regionModalOpen, setRegionModalOpen] = useState(false);
   const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [predicting, setPredicting] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<MegaMenuKey | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const [selectedCountry, setSelectedCountry] = useState("india");
@@ -156,6 +159,11 @@ export default function Header() {
     return undefined;
   }, [mobileMenuOpen, regionModalOpen, searchOpen, authModalOpen]);
 
+  function openMobileRegion() {
+    setMobileMenuOpen(false);
+    setRegionModalOpen(true);
+  }
+
   function handleApplyRegion() {
     setAppliedCurrency(
       regionModalContent.currencyByCountry[selectedCountry] ?? headerContent.defaultCurrency
@@ -167,6 +175,7 @@ export default function Header() {
   }
 
   function closeAllMenus() {
+    setPredicting(false);
     setActiveMegaMenu(null);
     setContactOpen(false);
     setMobileMenuOpen(false);
@@ -182,20 +191,20 @@ export default function Header() {
         onMouseLeave={() => setActiveMegaMenu(null)}
         className="sticky top-[var(--announcement-height)] z-50 w-full bg-surface"
       >
-        {/* Mobile Single-Row Header (58px) */}
-        <div className="grid h-[58px] w-full grid-cols-[1fr_auto_1fr] items-center px-5 lg:hidden">
+        {/* Mobile & Tablet Single-Row Header (58px mobile, 72px tablet matching Luxumoon) */}
+        <div className="grid h-[58px] w-full grid-cols-[1fr_auto_1fr] items-center px-4 md:h-[72px] md:px-6 lg:hidden">
           <div className="flex items-center">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? headerContent.closeMenu : headerContent.openMenu}
               aria-expanded={mobileMenuOpen}
-              className="-ml-2 inline-flex h-10 w-10 items-center justify-center text-dark transition-transform duration-200 active:scale-95"
+              className="-ml-1.5 inline-flex h-10 w-10 items-center justify-center text-dark transition-transform duration-200 active:scale-95"
             >
               {mobileMenuOpen ? (
-                <CloseIcon className="h-5 w-5" />
+                <CloseIcon className="h-5 w-5 md:h-6 md:w-6" />
               ) : (
-                <MenuIcon className="h-5 w-5" />
+                <MenuIcon className="h-5 w-5 md:h-6 md:w-6" />
               )}
             </button>
           </div>
@@ -203,7 +212,7 @@ export default function Header() {
           <Link
             href={ROUTES.home}
             onClick={closeAllMenus}
-            className="relative inline-flex shrink-0 items-center justify-center p-[7.5px]"
+            className="relative inline-flex shrink-0 items-center justify-center p-1 sm:p-[7.5px]"
           >
             <Image
               src={ASSETS.BRAND.LOGO_DARK}
@@ -211,11 +220,22 @@ export default function Header() {
               width={600}
               height={104}
               priority
-              className="h-auto w-[118px] max-w-[118px]"
+              className="h-auto w-[112px] max-w-[112px] md:w-[220px] md:max-w-[220px]"
             />
           </Link>
 
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-end gap-0.5 md:gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                closeAllMenus();
+                setSearchOpen(true);
+              }}
+              aria-label={headerContent.search}
+              className="hidden h-9 w-9 cursor-pointer items-center justify-center text-dark md:inline-flex md:h-10 md:w-10"
+            >
+              <SearchIcon className="h-[22px] w-[22px]" />
+            </button>
             <Link
               href="/cart"
               onClick={closeAllMenus}
@@ -236,7 +256,8 @@ export default function Header() {
               type="button"
               onClick={() => {
                 closeAllMenus();
-                setAuthModalOpen(true);
+                if (user) window.location.assign("/profile");
+                else setAuthModalOpen(true);
               }}
               aria-label={headerContent.profile}
               className="-mr-1.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center text-dark"
@@ -408,7 +429,8 @@ export default function Header() {
                 type="button"
                 onClick={() => {
                   closeAllMenus();
-                  setAuthModalOpen(true);
+                  if (user) window.location.assign("/profile");
+                else setAuthModalOpen(true);
                 }}
                 aria-label={headerContent.profile}
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-dark transition-all duration-200 hover:scale-110 hover:text-dark-70"
@@ -676,7 +698,7 @@ export default function Header() {
 
               const key = item.id as MegaMenuKey;
               const isOpen = activeMegaMenu === key;
-              if (item.href && key !== "diamonds") {
+              if (item.href) {
                 return (
                   <Link
                     key={item.id}
@@ -843,25 +865,50 @@ export default function Header() {
           aria-label={headerContent.navigation}
           className="fixed inset-x-0 bottom-0 top-[calc(var(--announcement-height)+58px)] z-[60] flex flex-col overflow-y-auto bg-surface text-dark lg:hidden"
         >
-          <form className="px-5 pb-4 pt-5" onSubmit={(event) => {
-            event.preventDefault();
-            if (!searchQuery.trim()) return;
-            closeAllMenus();
-            router.push(ROUTES.search(searchQuery));
-          }}>
-            <label className="flex h-[46px] items-center gap-3 rounded-full border border-dark-20 bg-cream px-5 focus-within:border-dark">
-              <button type="submit" aria-label="Submit search"><SearchIcon className="size-[18px] text-dark-70" /></button>
+          <form
+            role="search"
+            className="relative mx-[13px] mb-4 mt-5 shrink-0"
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setPredicting(false);
+            }}
+            onSubmit={event => {
+              event.preventDefault();
+              if (!searchQuery.trim()) return;
+              closeAllMenus();
+              router.push(ROUTES.search(searchQuery));
+            }}
+          >
+            <div className="flex h-[45px] items-center gap-3 rounded-full border border-[#ebe2d3] bg-[#fbf8f2] px-[18px]">
+              <button type="submit" aria-label="Submit search"><SearchIcon className="size-[18px]" /></button>
               <input
                 type="search"
+                aria-label="Search jewelry"
                 value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
+                onFocus={() => setPredicting(true)}
+                onChange={event => {
+                  setSearchQuery(event.target.value);
+                  setPredicting(true);
+                }}
                 placeholder={headerContent.searchPlaceholder}
-                className="w-full bg-transparent text-[15px] font-medium text-dark placeholder:text-dark-60 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none [&::-webkit-search-cancel-button]:hidden"
               />
-            </label>
+              {searchQuery && (
+                <button type="button" aria-label="Clear search" className="grid size-10 place-items-center" onClick={event => {
+                  setSearchQuery("");
+                  event.currentTarget.form?.querySelector("input")?.focus();
+                }}>
+                  <CloseIcon className="size-[17px] rounded-full border border-black/20 p-0.5" />
+                </button>
+              )}
+            </div>
+            {predicting && searchQuery.trim() && (
+              <div className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-2xl border border-[#ebe2d3] bg-white shadow-lg">
+                <SearchPredictions query={searchQuery} mobile onClose={closeAllMenus} />
+              </div>
+            )}
           </form>
 
-          <nav className="border-t border-dark-20">
+          <nav className="border-t border-[#f3f3f3] text-[13px] font-medium tracking-[0.04em] text-[#0a173e]">
             {PRIMARY_NAV_ITEMS.map((item) => {
               if (!item.hasDropdown && item.href) {
                 return (
@@ -869,7 +916,7 @@ export default function Header() {
                     key={item.id}
                     href={item.href}
                     onClick={closeAllMenus}
-                    className="flex min-h-[56px] items-center justify-between border-b border-dark-20 px-6 text-[15px] font-medium uppercase tracking-[0.04em] text-dark transition-colors hover:bg-cream"
+                    className="flex min-h-[54px] items-center border-b border-[#f3f3f3] px-4 uppercase transition-colors hover:bg-cream"
                   >
                     <span>{item.label}</span>
                   </Link>
@@ -877,187 +924,128 @@ export default function Header() {
               }
 
               const key = item.id as MegaMenuKey;
-              const isOpen = mobileExpanded === key;
               const section = MEGA_MENUS[key];
+              const ringIcons = key === "engagement-rings" || key === "wedding-rings";
 
               return (
-                <div key={item.id} className="border-b border-dark-20">
-                  <div className="flex items-center text-[15px] font-medium uppercase tracking-[0.04em]">
-                    {(item.id === "fine-jewelry" || item.id === "wedding-rings" || item.id === "diamonds" || item.id === "education") && (
-                      <Link href={item.href ?? ROUTES.shop} onClick={closeAllMenus} className="flex min-h-14 flex-1 items-center pl-6">
-                        {item.label}
+                <details key={key} className="group/menu border-b border-[#f3f3f3]">
+                  <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between px-4 uppercase [&::-webkit-details-marker]:hidden">
+                    {item.label}
+                    <ChevronDownIcon className="size-4 text-black/65 transition-transform duration-200 group-open/menu:rotate-180 motion-reduce:transition-none" />
+                  </summary>
+                  <div className="bg-[#fbf8f2]">
+                    {item.href && (
+                      <Link
+                        href={item.href}
+                        onClick={closeAllMenus}
+                        className="flex min-h-11 items-center border-b border-[#eee] px-4 pt-2 capitalize"
+                      >
+                        {key === "diamonds" ? "Shop All Diamonds" : item.label.toLowerCase()}
                       </Link>
                     )}
-                    <button
-                      type="button"
-                      aria-label={item.label + " submenu"}
-                      aria-expanded={isOpen}
-                      onClick={() => setMobileExpanded((prev) => (prev === key ? null : key))}
-                      className="flex min-h-14 items-center justify-between px-6 text-left uppercase text-dark transition-colors hover:bg-cream only:flex-1"
-                    >
-                      {item.id !== "fine-jewelry" && item.id !== "wedding-rings" && item.id !== "diamonds" && item.id !== "education" && <span>{item.label}</span>}
-                      <ChevronDownIcon
-                        className={`h-4 w-4 shrink-0 text-dark-70 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
+                    {section.columns.map((column) => (
+                      <div key={column.heading} className="px-4 pt-3.5">
+                        <h3 className="mb-3 text-[11.5px] font-medium uppercase leading-[18px] tracking-[0.15em] text-[#906831]">
+                          {column.heading}
+                        </h3>
+                        <ul className="grid grid-cols-2 gap-x-5 min-[380px]:gap-x-12">
+                          {column.links.map((link) => (
+                            <li key={link.label}>
+                              <Link
+                                href={link.href}
+                                onClick={closeAllMenus}
+                                className="flex min-h-[46px] items-center gap-3 text-[13px] font-normal leading-[23px] hover:text-[#906831] has-[svg]:min-h-[51px] has-[img]:min-h-[51px]"
+                              >
+                                {ringIcons ? (
+                                  <Image
+                                    src={`/icons/${link.diamondShape ? "diamond-shapes" : "ring-styles"}/${slug(link.label)}.svg`}
+                                    width={28}
+                                    height={28}
+                                    alt=""
+                                    className="size-7 shrink-0 object-contain"
+                                  />
+                                ) : link.diamondShape ? (
+                                  <DiamondShapeIcon shape={link.diamondShape} className="size-7 shrink-0" />
+                                ) : link.gemColor ? (
+                                  <ColoredDiamondIcon color={link.gemColor} className="size-7 shrink-0" />
+                                ) : null}
+                                <span>{link.label}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
-
-                  {isOpen && (
-                    <div className="space-y-5 bg-cream/60 px-6 pb-6 pt-3">
-                      {section.columns.map((column) => (
-                        <div key={column.heading}>
-                          <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-dark-70">
-                            {column.heading}
-                          </h3>
-                          <ul
-                            className={
-                              column.twoColumns
-                                ? "grid grid-cols-2 gap-x-4 gap-y-2.5"
-                                : "flex flex-col gap-2.5"
-                            }
-                          >
-                            {column.links.map((link) => (
-                              <li key={`${column.heading}-${link.label}`}>
-                                <Link
-                                  href={link.href}
-                                  onClick={closeAllMenus}
-                                  className="flex items-center gap-2 text-sm font-medium text-dark hover:text-dark-70"
-                                >
-                                  {(link.swatchGradient || link.swatchColor) && (
-                                    <span
-                                      aria-hidden="true"
-                                      style={{
-                                        background: link.swatchGradient ?? link.swatchColor,
-                                      }}
-                                      className="h-4 w-4 shrink-0 rounded-full border border-dark-20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
-                                    />
-                                  )}
-                                  {link.diamondShape && (
-                                    <DiamondShapeIcon
-                                      shape={link.diamondShape}
-                                      className="h-5 w-5 shrink-0 text-dark"
-                                    />
-                                  )}
-                                  {link.gemColor && (
-                                    <ColoredDiamondIcon
-                                      color={link.gemColor}
-                                      className="h-4 w-4 shrink-0"
-                                    />
-                                  )}
-                                  <span>
-                                    {link.label}
-                                    {link.subtitle ? ` (${link.subtitle})` : ""}
-                                  </span>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                </details>
               );
             })}
           </nav>
 
-          <div className="px-5 py-6">
-            <div className="rounded-2xl border border-dark-20 bg-cream p-5">
-              <div className="mb-2.5 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-dark-70">
-                <CalendarIcon className="h-3.5 w-3.5" />
-                <span>{mobileDrawerContent.consultationModes.join("  |  ")}</span>
-              </div>
-              <h3 className="font-serif text-lg text-dark">
-                {mobileDrawerContent.consultationTitle}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-dark-70">
-                {mobileDrawerContent.consultationDescription}
-              </p>
-              <Link
-                href={ROUTES.virtualAppointment}
-                onClick={closeAllMenus}
-                className="mt-4 block w-full rounded-full bg-dark px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-surface transition-opacity hover:opacity-90"
-              >
-                {mobileDrawerContent.consultationCta}
-              </Link>
+          <div className="mx-[14px] mt-5 rounded-2xl border border-[#ebe2d3] bg-[#fbf8f2] p-[17px] text-[#0a173e]">
+            <div className="flex items-center gap-1.5 text-[13px] leading-5">
+              <svg className="size-4 text-[#906831]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="2" y="6" width="13" height="12" rx="2" />
+                <path d="m15 10 6-3v10l-6-3" />
+              </svg>
+              {mobileDrawerContent.consultationModes[0]}
+              <span aria-hidden="true" className="mx-1 h-4 w-px bg-[#d5c9b5]" />
+              <ProfileIcon className="size-4 text-[#906831]" />
+              {mobileDrawerContent.consultationModes[1]}
+            </div>
+            <h3 className="mt-2 text-lg font-bold leading-6">{mobileDrawerContent.consultationTitle}</h3>
+            <p className="mt-2 text-xs leading-[22px]">{mobileDrawerContent.consultationDescription}</p>
+            <a
+              href={ROUTES.virtualAppointment}
+              onClick={closeAllMenus}
+              className="mt-3 flex min-h-[45px] items-center justify-center rounded-full bg-[#0a173e] text-xs font-medium uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-90"
+            >
+              {mobileDrawerContent.consultationCta}
+            </a>
+          </div>
+
+          <div className="px-2.5 pb-[30px] pt-5 text-center text-[#0a173e]">
+            <h3 className="mb-4 text-base font-bold">{mobileDrawerContent.supportHeading}</h3>
+            <div className="grid grid-cols-3 text-[13px] [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:gap-2 [&_span]:grid [&_span]:size-[46px] [&_span]:place-items-center [&_span]:rounded-full [&_span]:border [&_span]:border-[#ebe2d3] [&_span]:bg-[#fbf8f2]">
+              <a href="https://wa.me/971509569431" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">
+                  <svg className="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+                    <path d="M3 4h18v13H8l-5 4zM7 9h10M7 12h7" />
+                  </svg>
+                </span>
+                Chat
+              </a>
+              <a href={ROUTES.virtualAppointment} onClick={closeAllMenus}>
+                <span aria-hidden="true"><CalendarIcon className="size-[18px]" /></span>
+                Meet
+              </a>
+              <a href="mailto:contact@lumivaradiamonds.com">
+                <span aria-hidden="true"><MailIcon className="size-[18px]" /></span>
+                Email
+              </a>
             </div>
           </div>
 
-          <div className="mt-auto border-t border-dark-20 px-5 pb-8 pt-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-dark-70">
-              {mobileDrawerContent.supportHeading}
-            </p>
-            <div className="grid grid-cols-4 gap-2">
-              <a
-                href="https://wa.me/971509569431"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-1.5 rounded-xl border border-dark-20 py-3 text-[11px] font-medium text-dark"
-              >
-                <span className="whatsapp-gradient flex h-7 w-7 items-center justify-center rounded-full text-surface">
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                </span>
-                <span>Chat</span>
-              </a>
-              <Link
-                href={ROUTES.virtualAppointment}
-                onClick={closeAllMenus}
-                className="flex flex-col items-center gap-1.5 rounded-xl border border-dark-20 py-3 text-[11px] font-medium text-dark"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cream text-dark">
-                  <CalendarIcon className="h-3.5 w-3.5" />
-                </span>
-                <span>Meet</span>
-              </Link>
-              <a
-                href="tel:+971509569431"
-                className="flex flex-col items-center gap-1.5 rounded-xl border border-dark-20 py-3 text-[11px] font-medium text-dark"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cream text-dark">
-                  <PhoneIcon className="h-3.5 w-3.5" />
-                </span>
-                <span>Call</span>
-              </a>
-              <a
-                href="mailto:contact@lumivaradiamonds.com"
-                className="flex flex-col items-center gap-1.5 rounded-xl border border-dark-20 py-3 text-[11px] font-medium text-dark"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cream text-dark">
-                  <MailIcon className="h-3.5 w-3.5" />
-                </span>
-                <span>Email</span>
-              </a>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setRegionModalOpen(true);
-                }}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-dark-20 text-xs font-medium text-dark"
-              >
-                <GlobeIcon className="h-3.5 w-3.5 text-dark-70" />
-                <span>{appliedLanguageLabel}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setRegionModalOpen(true);
-                }}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-dark-20 text-xs font-medium uppercase text-dark"
-              >
-                <CurrencyFlagIcon
-                  currency={appliedCurrency}
-                  iso2={selectedCurrencyMeta?.iso2}
-                  className="h-3 w-[17px]"
-                />
-                <span>{appliedCurrency}</span>
-                <ChevronDownIcon className="h-3 w-3 text-dark-70" />
-              </button>
-            </div>
+          <div className="grid gap-3.5 border-t border-[#eee] px-[18px] pb-8 pt-[22px] text-[11px] tracking-[0.04em] text-[#0a173e]">
+            <button
+              type="button"
+              onClick={openMobileRegion}
+              className="flex min-h-[46px] items-center gap-2.5 rounded-xl border border-[#ebe2d3] px-3.5 text-left"
+            >
+              <CurrencyFlagIcon currency={appliedCurrency} iso2={selectedCurrencyMeta?.iso2} className="h-3.5 w-[18px]" />
+              {selectedCurrencyMeta?.country}
+              <span className="ml-auto shrink-0 text-navy-60">{appliedCurrency} {selectedCurrencyMeta?.symbol}</span>
+              <ChevronDownIcon className="size-3 shrink-0" />
+            </button>
+            <button
+              type="button"
+              onClick={openMobileRegion}
+              className="flex min-h-[46px] items-center gap-2 rounded-xl border border-[#ebe2d3] px-3.5"
+            >
+              <GlobeIcon className="size-4 text-dark-70" />
+              {appliedLanguageLabel}
+              <ChevronDownIcon className="ml-auto size-3" />
+            </button>
           </div>
         </div>
       )}

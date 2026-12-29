@@ -5,9 +5,12 @@ import { slug } from "@/lib/collections";
 import engagement from "./engagement-rings.json";
 import rings from "./anniversary-rings.json";
 import earrings from "./diamonds-earrings.json";
+import bandMedia from "./band-media.json";
 import rotations from "./rotations.json";
 import { description, filters, metalOptions, products, shapes, sorting } from "./index";
 
+const bandDetails = new Map(Object.entries(bandMedia));
+const featuredRings = ["anniversary-piria", "anniversary-qeora", "anniversary-keova", "anniversary-onela"];
 const productsRoot = "/images/products/";
 const sequences: Record<string, (string | null)[]> = rotations;
 const colors = [
@@ -38,6 +41,8 @@ function product(item: Source, category: string, prefix = ""): CollectionProduct
     image: base + "yellow.jpg",
     sideImage: "alternate" in item && item.alternate ? base + "side.jpg" : undefined,
     finishes,
+    gallery: true,
+    ...((category === "anniversary-rings" || category === "wedding-bands") && bandDetails.get(productSlug(item.id, prefix))),
     attributes: {
       shape: cuts.filter(Boolean).map((cut) =>
         shapes.find((name) => slug(name) === slug(cut)) ?? cut
@@ -80,6 +85,7 @@ function configure({ labels = {}, ...config }: Definition): JewelryCollection {
     breadcrumb: config.title,
     layout: "compact",
     showCount: true,
+    pageSize: 25,
     sorting,
     empty: { title: "Coming Soon", action: "Explore our products", href: ROUTES.shop, noMatches: "No matching jewelry" },
     shapeQuery: "diamond_shapes",
@@ -122,7 +128,7 @@ const definitions: [string, Definition][] = [
   }],
   ["fine-jewelry", {
     title: "Fine Jewelry", description, items: products.map((item) => product(item, "fine-jewelry")), labels: filters,
-    layout: "standard", pageSize: 12, showAllShapes: true,
+    layout: "standard", pageSize: 25, showAllShapes: true,
     filterOptions: {
       style: ["Band", "Eternity", "Hidden Halo", "Nature", "Pave", "Side Stone", "Solitaire", "Three Stone", "Vintage"],
       wedding: bandStyles,
@@ -131,6 +137,7 @@ const definitions: [string, Definition][] = [
   ["wedding-band", {
     title: "Wedding Band", description: bandDescription, items: bands.map((item) => ({
       ...product(item, "wedding-bands"), gallery: true,
+      ...(item.galleryImages && { galleryImages: item.galleryImages, video: item.video, subtitle: item.subtitle, description: item.description }),
     })),
     layout: "tabbed", showCount: true,
     banner: { prefix: "/images/banners/wedding-band-", href: ROUTES.category("wedding-band"), label: "Shop wedding bands" },
@@ -145,7 +152,10 @@ const definitions: [string, Definition][] = [
   ["anniversary-rings", {
     title: "Anniversary Rings",
     description: "Mark an anniversary with a Luxonz lab-grown diamond ring. Choose a delicate band to stack beside your wedding ring, a five-stone design to celebrate a milestone, or an eternity ring with diamonds all the way around. Explore round, oval, emerald and marquise cuts in gold and platinum.",
-    items: rings.map((item) => product(item, "anniversary-rings", "anniversary-")),
+    items: [
+      ...featuredRings.flatMap(id => rings.filter(item => item.id === id)),
+      ...rings.filter(item => !featuredRings.includes(item.id)),
+    ].map((item) => product(item, "anniversary-rings", "anniversary-")),
     labels: { carat, metal, style: filters.style },
   }],
   ["diamonds-earrings", {

@@ -10,11 +10,11 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const MARQUEE_ITEMS = [
   { text: "FLAT 55% OFF", bold: false },
-  { text: "CHRISTMAS SALE IS LIVE", bold: true },
+  { text: "BOXING DAY SALE IS LIVE", bold: true },
   { text: "FLAT 55% OFF", bold: false },
-  { text: "CHRISTMAS SALE IS LIVE", bold: true },
+  { text: "BOXING DAY SALE IS LIVE", bold: true },
   { text: "FLAT 55% OFF", bold: false },
-  { text: "CHRISTMAS SALE IS LIVE", bold: true },
+  { text: "BOXING DAY SALE IS LIVE", bold: true },
 ];
 
 export default function CollectionsCarousel() {
@@ -30,7 +30,7 @@ export default function CollectionsCarousel() {
       <section
         ref={sectionRef}
         aria-labelledby="collections-heading"
-        className="relative isolate w-full overflow-x-clip bg-surface pt-14 lg:pt-20"
+        className="relative isolate w-full overflow-x-clip bg-surface pt-9 lg:pt-20"
       >
         {/* Centered Uppercase Serif Heading */}
         <div className="mx-auto max-w-[1440px] px-4 text-center sm:px-8 lg:px-12">
@@ -39,18 +39,19 @@ export default function CollectionsCarousel() {
             initial={{ opacity: 0, y: 14 }}
             animate={hasEnteredView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="font-serif text-[26px] font-normal uppercase leading-[1.1] tracking-[0.6px] text-ink-deep sm:text-[32px] lg:text-[35px]"
+            className="font-serif text-[27px] font-normal uppercase leading-[1.1] tracking-[0.6px] text-ink-deep sm:text-[32px] lg:text-[35px]"
           >
             {title}
           </motion.h2>
         </div>
 
-        {/* Clean Responsive Editorial Grid (2-col mobile/tablet, 4-col desktop) */}
-        <div className="mx-auto mt-7 max-w-[1600px] px-4 pb-4 sm:mt-10 sm:px-8 lg:mt-14 xl:px-[50px]">
-          <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-y-9 lg:grid-cols-4">
+        {/* Swipe between collections on small screens. */}
+        <div className="mx-auto mt-9 max-w-[1600px] pb-7 sm:mt-10 lg:mt-14 lg:px-8 xl:px-[50px]">
+          <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:grid lg:grid-cols-4 lg:gap-3">
             {featuredCollections.map((item, index) => (
               <motion.div
                 key={item.id}
+                className="w-[75vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={hasEnteredView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{
@@ -69,7 +70,7 @@ export default function CollectionsCarousel() {
                       src={item.image}
                       alt={item.imageAlt}
                       fill
-                      sizes="(min-width: 1600px) 366px, (min-width: 1024px) 25vw, 50vw"
+                      sizes="(min-width: 1600px) 366px, (min-width: 1024px) 25vw, (min-width: 640px) 42vw, 75vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -89,13 +90,13 @@ export default function CollectionsCarousel() {
           </div>
         </div>
 
-        {/* Full-Width Crimson Festive Marquee Strip */}
+        {/* Sale marquee */}
         <div
           aria-hidden="true"
           className="relative w-full overflow-hidden py-1.5"
           style={{
             background:
-              "linear-gradient(90deg, #4E0B14 0%, #6E1420 22%, #8C1C24 50%, #6E1420 78%, #4E0B14 100%)",
+              "linear-gradient(90deg, #080f27, #23366a 50%, #080f27)",
           }}
         >
           <div className="border-y border-dashed border-gold-light/45 py-2">

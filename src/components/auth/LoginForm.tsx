@@ -56,7 +56,10 @@ export default function LoginForm({
     setSubmitting(true);
     try {
       const res = await loginWithPassword({ email: email.trim(), password });
-      if (res.user) setSession(res.user, res.token);
+      if (res.user) {
+        setSession(res.user, res.token);
+        window.location.assign("/profile");
+      }
       onNotice(res.message);
     } catch (err) {
       onError(err instanceof Error ? err.message : "Unable to sign in.");
@@ -85,7 +88,10 @@ export default function LoginForm({
           return;
         }
         const res = await verifyLoginOtp({ email: email.trim(), code: otpCode.trim() });
-        if (res.user) setSession(res.user, res.token);
+        if (res.user) {
+        setSession(res.user, res.token);
+        window.location.assign("/profile");
+      }
         onNotice(res.message);
       }
     } catch (err) {

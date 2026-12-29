@@ -60,7 +60,7 @@ function AuthModalDialog({
         </div>
 
         {/* Right Form Column */}
-        <div className="relative flex max-h-[90dvh] flex-col overflow-y-auto bg-white px-7 py-10 sm:px-12 sm:py-12">
+        <div className="relative flex max-h-[90dvh] flex-col overflow-y-auto bg-white px-5 py-9 sm:px-12 sm:py-12">
           {/* Close button */}
           <button
             type="button"

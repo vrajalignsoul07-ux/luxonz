@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { CardRotation } from "./ProductSpin";
+import { productCatalog } from "@/content/fine-jewelry/collections";
 import { BEST_SELLER_ITEMS } from "@/content/home/bestSellers";
 import { ROUTES } from "@/constants/routes";
 import { useWishlist } from "@/lib/wishlist";
@@ -34,6 +36,7 @@ const METAL_SWATCHES: ReadonlyArray<{
 export default function BestSellerSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const wishlist = useWishlist();
+  const [spin, setSpin] = useState<string | null>(null);
   const [activeMetal, setActiveMetal] = useState<Record<string, MetalKey>>({});
   const [activePhotoIndex, setActivePhotoIndex] = useState<Record<string, number>>({});
 
@@ -62,7 +65,7 @@ export default function BestSellerSection() {
           BEST SELLER
         </h2>
         <Link
-          href={ROUTES.shopRings}
+          href={ROUTES.category("engagement-rings")}
           className="border-b border-dark/60 pb-0.5 font-[family-name:var(--font-afacad)] text-[14px] font-normal leading-[25.2px] tracking-[0.6px] text-dark transition-colors hover:border-burgundy hover:text-burgundy"
         >
           See Full Collection
@@ -78,6 +81,8 @@ export default function BestSellerSection() {
           {BEST_SELLER_ITEMS.map((item) => {
             const isLiked = wishlist.has(item.id);
             const selectedMetal = activeMetal[item.id] ?? "yellow";
+            const finish = METAL_SWATCHES.findIndex(swatch => swatch.key === selectedMetal);
+            const sequence = productCatalog.get(item.id.replace(/^the-/, ""))?.item.finishes[finish]?.sequence;
             const gallery = item.metalImages[selectedMetal] ?? item.images;
             const photoIdx = activePhotoIndex[item.id] ?? 0;
             const currentImage = gallery[photoIdx] ?? gallery[0];
@@ -95,7 +100,7 @@ export default function BestSellerSection() {
             return (
               <article
                 key={item.id}
-                className="group flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] border border-[#EAE6DE] bg-surface shadow-[0_2px_12px_-6px_rgba(11,25,62,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-12px_rgba(11,25,62,0.18)] active:scale-[0.99] sm:w-[44vw] md:w-[30vw] lg:w-[22.2vw] lg:max-w-[330px]"
+                className="group flex w-[76vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] border border-[#EAE6DE] bg-surface shadow-[0_2px_12px_-6px_rgba(11,25,62,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-12px_rgba(11,25,62,0.18)] active:scale-[0.99] sm:w-[44vw] md:w-[43vw] lg:w-[22.2vw] lg:max-w-[330px]"
               >
                 {/* Product Photo Stage */}
                 <div className="relative aspect-square w-full overflow-hidden bg-ivory-surface">
@@ -147,18 +152,13 @@ export default function BestSellerSection() {
                     </svg>
                   </button>
 
-                  {/* Optional 360° Pill Badge */}
-                  {item.has360 && (
-                    <span
-                      aria-label="360 degree view available"
-                      className="pointer-events-none absolute bottom-3 left-3 z-10 inline-flex items-center rounded-full border border-dark-20/25 bg-surface/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.03em] text-ink-deep shadow-xs"
-                    >
-                      360°
-                    </span>
+                  {sequence && (
+                    <CardRotation name={shortName} sequence={sequence} active={spin === item.id}
+                      onToggle={active => setSpin(active ? item.id : null)} />
                   )}
 
                   {/* Per-Card Left/Right Photo Arrows */}
-                  {gallery.length > 1 && (
+                  {spin !== item.id && gallery.length > 1 && (
                     <>
                       <button
                         type="button"
@@ -192,7 +192,7 @@ export default function BestSellerSection() {
                   )}
 
                   {/* Bottom-Center Interactive Image Angle Dots */}
-                  {gallery.length > 1 && (
+                  {spin !== item.id && gallery.length > 1 && (
                     <div className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5">
                       {gallery.map((_, idx) => {
                         const isDotActive = idx === photoIdx;
@@ -243,6 +243,7 @@ export default function BestSellerSection() {
                             key={swatch.key}
                             type="button"
                             onClick={() => {
+                              if (spin === item.id) setSpin(null);
                               setActiveMetal((prev) => ({
                                 ...prev,
                                 [item.id]: swatch.key,
@@ -275,7 +276,7 @@ export default function BestSellerSection() {
           type="button"
           onClick={scrollNext}
           aria-label="Next best sellers"
-          className="absolute right-4 top-[42%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:right-6 lg:flex"
+          className="absolute right-3 top-[42%] z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:right-6"
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />

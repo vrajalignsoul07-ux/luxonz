@@ -12,6 +12,11 @@ export interface CollectionProduct {
   image: string;
   sideImage?: string;
   gallery?: boolean;
+  galleryImages?: string[];
+  video?: string;
+  eternity?: { label: string; metal: string; price: number; sku: string }[];
+  subtitle?: string;
+  description?: string;
   finishes: { label: string; image: string; sequence: string | null }[];
   attributes: Selection;
 }

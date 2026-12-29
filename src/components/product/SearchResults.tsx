@@ -9,6 +9,7 @@ import { filters, metalOptions } from "@/content/fine-jewelry";
 import { searchProducts } from "@/lib/search";
 import type { CollectionProduct, FilterKey } from "@/types/collection.types";
 import { SearchIcon, CloseIcon } from "@/components/layout/HeaderIcons";
+import { CardRotation } from "./ProductSpin";
 import { rememberProductSource } from "./ProductBreadcrumb";
 
 const labels = { carat: filters.carat, metal: filters.metal, style: filters.style, shape: "Shape", wedding: filters.wedding };
@@ -48,7 +49,9 @@ export default function SearchResults() {
   const params = useSearchParams();
   const query = params.get("q")?.trim() ?? "";
   const matches = useMemo(() => searchProducts(query).map(entry => entry.item), [query]);
+  const [spin, setSpin] = useState<string | null>(null);
   const [open, setOpen] = useState<FilterKey | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
   const sort = params.get("sort_by") ?? "relevance";
   const selected = keys.filter(key => params.has(key));
   const items = matches.filter(item => selected.every(key =>
@@ -71,13 +74,25 @@ export default function SearchResults() {
 
   return (
     <section className="min-h-[55vh] bg-white font-[family-name:var(--font-albert)] text-[#0a173e] [&_button]:cursor-pointer">
-      <div className="mx-auto max-w-[1600px] px-4 pt-9 pb-16 sm:px-[50px] sm:pt-[54px]">
-        <h1 className="text-center font-serif text-2xl font-medium">Search Results</h1>
+      <div className="mx-auto max-w-[1600px] px-3.5 pt-9 pb-16 sm:px-[50px] sm:pt-[54px]">
+        <h1 className="text-center font-serif text-xl sm:text-2xl font-medium">Search Results</h1>
         <SearchBox key={query} query={query} />
         {matches.length > 0 ? <>
-          <div className="mt-10 mb-7 flex flex-wrap items-center justify-between gap-5 text-sm sm:mt-14 sm:mb-9">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:gap-x-8">
-              <span className="font-serif lg:-mr-3">Filter:</span>
+          <div className="mt-8 mb-2 flex sm:mb-9 flex-wrap items-center justify-between gap-5 text-sm sm:mt-14">
+            <button
+              type="button"
+              className="flex min-h-11 items-center gap-2 tracking-widest sm:hidden"
+              aria-expanded={showFilters}
+              onClick={() => { setOpen(null); setShowFilters(!showFilters); }}
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M2 6h4m4 0h8M2 14h9m4 0h3" />
+                <circle cx="8" cy="6" r="2" /><circle cx="13" cy="14" r="2" />
+              </svg>
+              Filter and sort
+            </button>
+            <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 max-sm:order-3 max-sm:w-full lg:gap-x-8 ${showFilters ? "" : "max-sm:hidden"}`}>
+              <span className="hidden font-serif sm:inline lg:-mr-3">Filter:</span>
               {keys.map(key => {
                 const options = [...new Set(matches.flatMap(item => values(item, key)))].sort((a,b) => a.localeCompare(b, "en", {numeric:true}));
                 if (!options.length) return null;
@@ -106,33 +121,41 @@ export default function SearchResults() {
               })}
               {!!selected.length && <button className="underline" onClick={() => change("reset")}>Clear all</button>}
             </div>
-            <div className="flex flex-wrap items-center gap-5">
-              <label className="flex items-center gap-4"><span className="font-serif">Sort by:</span>
+            <div className="max-sm:contents sm:flex sm:flex-wrap sm:items-center sm:gap-5">
+              <label className={`flex items-center gap-4 max-sm:order-4 max-sm:w-full ${showFilters ? "" : "max-sm:hidden"}`}><span className="font-serif">Sort by:</span>
                 <select className="w-[125px] cursor-pointer bg-transparent text-[13px]" value={sort} onChange={event => change("sort_by", event.target.value)}>
                   <option value="relevance">Relevance</option>
                   <option value="price-ascending">Price, low to high</option>
                   <option value="price-descending">Price, high to low</option>
                 </select>
               </label>
-              <span aria-live="polite" className="font-serif text-[#666]">{items.length} {items.length === 1 ? "result" : "results"}</span>
+              <span aria-live="polite" className="font-serif text-xs text-[#666] sm:text-sm">{items.length} {items.length === 1 ? "result" : "results"}</span>
             </div>
           </div>
           {!items.length && <p className="text-center">No products match these filters. <button className="underline" onClick={() => change("reset")}>Clear filters</button></p>}
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-1.5 gap-y-4 sm:gap-x-3 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4">
             {items.slice((page - 1) * pageSize, page * pageSize).map(item => {
               const href = productPath(item.id);
               const sale = item.original && item.original > item.price;
               const description = [item.attributes.shape?.join(" / "), item.attributes.style?.join(" / "), item.id.startsWith("diamonds-") ? "Earrings" : item.id.startsWith("wedding-") ? "Wedding Band" : "Ring"];
               return (
-                <Link href={href} key={item.id} onNavigate={() => rememberProductSource(href)} className="group">
+                <article key={item.id} className="relative">
+                <Link href={href} onNavigate={() => rememberProductSource(href)} className="group">
                   <div className="relative aspect-square overflow-hidden rounded-[10px] bg-[#fafafa]">
                     <Image src={item.image} alt={item.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
                     {item.sideImage && <Image src={item.sideImage} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" />}
-                    {sale && <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[#111] px-3 py-1 text-xs text-white">Sale</span>}
+                    {sale && <span className="absolute top-2.5 left-2.5 rounded-full bg-[#111] px-3 py-1 text-xs text-white">Sale</span>}
                   </div>
-                  <h2 className="mt-3 text-sm group-hover:underline">{item.name}{item.id !== "tcw" && " — " + [...new Set(description.filter(Boolean))].join(" ")}</h2>
-                  <p className="mt-2 flex flex-wrap gap-2 font-serif text-sm">{sale && item.original && <del className="text-gray-500">{money(item.original)}</del>}{money(item.price)}</p>
+                  <h2 className="mt-3 text-[12px] leading-6 tracking-wide sm:text-sm group-hover:underline">{item.name}{item.id !== "tcw" && " — " + [...new Set(description.filter(Boolean))].join(" ")}</h2>
+                  <p className="mt-1 flex flex-wrap gap-x-3 font-serif text-xs sm:mt-2 sm:gap-2 sm:text-sm">{sale && item.original && <del className="text-gray-500">{money(item.original)}</del>}{money(item.price)}</p>
                 </Link>
+                {item.finishes[0]?.sequence && (
+                  <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square overflow-hidden rounded-[10px] [&_button]:pointer-events-auto [&_canvas]:pointer-events-auto">
+                    <CardRotation name={item.name} sequence={item.finishes[0].sequence} active={spin === item.id}
+                      onToggle={active => setSpin(active ? item.id : null)} />
+                  </div>
+                )}
+                </article>
               );
             })}
           </div>

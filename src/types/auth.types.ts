@@ -8,6 +8,9 @@ export interface AuthUser {
   phone?: string;
   ringSize?: string;
   metalPref?: string;
+  dateOfBirth?: string;
+  gender?: string;
+  relationshipStatus?: string;
 }
 
 export interface LoginPayload {
@@ -37,6 +40,10 @@ export interface RegisterPayload {
   ringSize?: string;
   metalPref?: string;
   newsletter?: boolean;
+  dateOfBirth?: string;
+  gender?: string;
+  relationshipStatus?: string;
+  acceptedTerms?: boolean;
   verificationCode?: string;
 }
 

@@ -156,15 +156,15 @@ export default function ClientReviewsSection() {
           type="button"
           onClick={slidePrev}
           aria-label="Previous client reviews"
-          className="absolute left-[6px] top-[calc(50%-15px)] z-[1] grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#0a173e] text-white shadow-[0_8px_20px_rgb(10_23_62/22%)] transition-transform duration-200 hover:scale-[1.06] active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:h-11 sm:w-11"
+          className="absolute bottom-12 right-[51px] sm:bottom-auto sm:left-[6px] sm:right-auto sm:top-[calc(50%-15px)] z-[1] grid size-[34px] sm:-translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#0a173e] text-white shadow-[0_8px_20px_rgb(10_23_62/22%)] transition-transform duration-200 hover:scale-[1.06] active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:h-11 sm:w-11"
         >
-          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+          <svg className="size-[18px] sm:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
           </svg>
         </button>
 
         <div
-          className="mx-[26px] touch-pan-y touch-pinch-zoom overflow-hidden pb-[26px] pt-[6px] sm:mx-[52px]"
+          className="touch-pan-y touch-pinch-zoom overflow-hidden pb-[26px] pt-[6px] sm:mx-[52px]"
           onTouchStart={event => { swipeStart.current = event.touches[0].clientX; }}
           onTouchEnd={event => {
             if (swipeStart.current === null) return;
@@ -182,9 +182,9 @@ export default function ClientReviewsSection() {
                   key={position}
                   inert={idx < STEP_CARDS || idx >= cardsPerView + STEP_CARDS}
                   style={{ width: `${cardWidthPct}%` }}
-                  className="shrink-0 px-2.5"
+                  className="shrink-0 px-[5px] sm:px-2.5"
                 >
-                  <article className="flex h-full flex-col rounded-[14px] border border-[#e7e3d8] bg-white p-5 text-[#0a173e] shadow-[0_10px_18px_-8px_rgb(10_23_62/12%)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_24px_-9px_rgb(10_23_62/22%)] focus-within:-translate-y-1 focus-within:shadow-[0_14px_24px_-9px_rgb(10_23_62/22%)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0 sm:px-[26px] sm:pb-[18px] sm:pt-[26px]">
+                  <article className="flex h-full flex-col rounded-[14px] border border-[#e7e3d8] bg-white px-6 pb-[18px] pt-6 text-[#0a173e] shadow-[0_10px_18px_-8px_rgb(10_23_62/12%)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_24px_-9px_rgb(10_23_62/22%)] focus-within:-translate-y-1 focus-within:shadow-[0_14px_24px_-9px_rgb(10_23_62/22%)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0 sm:px-[26px] sm:pt-[26px]">
                     <FiveStars className="h-[18px] w-[18px]" />
 
                     <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-ivory-surface">
@@ -202,7 +202,7 @@ export default function ClientReviewsSection() {
                       quote={review.quote}
                     />
 
-                    <div className="-mx-2 flex items-center gap-3 border-t border-[#e7e3d8] pt-[14px]">
+                    <div className="-mx-2 flex items-center gap-3 border-t border-[#e7e3d8] pt-[14px] pr-20 sm:pr-0">
                       {review.avatarInitial ? (
                         <span
                           aria-hidden="true"
@@ -246,9 +246,9 @@ export default function ClientReviewsSection() {
           type="button"
           onClick={slideNext}
           aria-label="Next client reviews"
-          className="absolute right-[6px] top-[calc(50%-15px)] z-[1] grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#0a173e] text-white shadow-[0_8px_20px_rgb(10_23_62/22%)] transition-transform duration-200 hover:scale-[1.06] active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:h-11 sm:w-11"
+          className="absolute bottom-12 right-[9px] sm:bottom-auto sm:right-[6px] sm:top-[calc(50%-15px)] z-[1] grid size-[34px] sm:-translate-y-1/2 cursor-pointer place-items-center rounded-full bg-[#0a173e] text-white shadow-[0_8px_20px_rgb(10_23_62/22%)] transition-transform duration-200 hover:scale-[1.06] active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:h-11 sm:w-11"
         >
-          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+          <svg className="size-[18px] sm:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
           </svg>
         </button>

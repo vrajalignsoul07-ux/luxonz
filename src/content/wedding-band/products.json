@@ -230,6 +230,10 @@
   {
     "id": "florisse",
     "name": "The Florisse",
+    "subtitle": "Marquise & Round Diamond Leaf-Inspired Band",
+    "description": "Marquise and round lab-grown diamonds form a trail of delicate leaves across The Florisse. The open spaces between the stones give this gold band a light, botanical silhouette. Wear it alone or pair it with an engagement ring.",
+    "galleryImages": ["yellow.jpg", "view-2.jpg", "view-3.jpg", "view-4.jpg", "view-5.jpg", "view-6.jpg"],
+    "video": "/videos/florisse.mp4",
     "price": 72700,
     "original": 161500,
     "alternate": true,

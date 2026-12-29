@@ -78,7 +78,7 @@ export const mobileDrawerContent = {
   consultationModes: ["Virtual", "In-Person"],
   consultationTitle: "Meet With Our Consultant",
   consultationDescription:
-    "Monday–Friday 10:00 – 18:00 · Saturday 11:00 – 15:00 with our diamond specialists.",
+    "Book a personalized consultation with one of our jewelry experts, in person or in a one-on-one video call.",
   consultationCta: "BOOK APPOINTMENT",
   supportHeading: "Have a Question?",
 } as const;

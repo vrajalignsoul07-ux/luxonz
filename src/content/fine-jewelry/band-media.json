@@ -1,0 +1,2633 @@
+{
+  "diela": {
+    "description": "Each emerald-cut lab-grown diamond sits in its own gold bezel. The slim gold edges trace the rectangular facets of each stone, creating a continuous line of light across The Diela.",
+    "subtitle": "Emerald Cut Lab Grown Diamond Bezel Set Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/diela/angle-2.jpg",
+      "/images/products/anniversary-rings/diela/angle-3.jpg",
+      "/images/products/anniversary-rings/diela/angle-4.jpg",
+      "/images/products/anniversary-rings/diela/angle-5.jpg",
+      "/images/products/anniversary-rings/diela/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/e4610b2a34124b40b690e61a52056b58/e4610b2a34124b40b690e61a52056b58.HD-720p-4.5Mbps-88158822.mp4?v=0",
+    "price": 141500,
+    "original": 314300,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 141500,
+        "sku": "L315-ET-1.57E-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "10K White Gold",
+        "price": 141500,
+        "sku": "L315-ET-1.57E-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 141500,
+        "sku": "L315-ET-1.57E-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 151500,
+        "sku": "L315-ET-1.57E-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "14K White Gold",
+        "price": 151500,
+        "sku": "L315-ET-1.57E-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 151500,
+        "sku": "L315-ET-1.57E-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 161500,
+        "sku": "L315-ET-1.57E-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "18K White Gold",
+        "price": 161500,
+        "sku": "L315-ET-1.57E-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 161500,
+        "sku": "L315-ET-1.57E-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.57 TCW)",
+        "metal": "Platinum",
+        "price": 168100,
+        "sku": "L315-ET-1.57E-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 198100,
+        "sku": "L315-ET-2.35E-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "10K White Gold",
+        "price": 198100,
+        "sku": "L315-ET-2.35E-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 198100,
+        "sku": "L315-ET-2.35E-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 208000,
+        "sku": "L315-ET-2.35E-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "14K White Gold",
+        "price": 208000,
+        "sku": "L315-ET-2.35E-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 208000,
+        "sku": "L315-ET-2.35E-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 218000,
+        "sku": "L315-ET-2.35E-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "18K White Gold",
+        "price": 218000,
+        "sku": "L315-ET-2.35E-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 218000,
+        "sku": "L315-ET-2.35E-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.35 TCW)",
+        "metal": "Platinum",
+        "price": 224700,
+        "sku": "L315-ET-2.35E-PL"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 248000,
+        "sku": "L315-ET-3.13E-YG-10"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "10K White Gold",
+        "price": 248000,
+        "sku": "L315-ET-3.13E-WG-10"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 248000,
+        "sku": "L315-ET-3.13E-RG-10"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 258000,
+        "sku": "L315-ET-3.13E-YG-14"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "14K White Gold",
+        "price": 258000,
+        "sku": "L315-ET-3.13E-WG-14"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 258000,
+        "sku": "L315-ET-3.13E-RG-14"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 268000,
+        "sku": "L315-ET-3.13E-YG-18"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "18K White Gold",
+        "price": 268000,
+        "sku": "L315-ET-3.13E-WG-18"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 268000,
+        "sku": "L315-ET-3.13E-RG-18"
+      },
+      {
+        "label": "Full Eternity (~3.13 TCW)",
+        "metal": "Platinum",
+        "price": 274600,
+        "sku": "L315-ET-3.13E-PL"
+      }
+    ]
+  },
+  "imela": {
+    "subtitle": "Princess Cut Lab Grown Diamond Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/imela/angle-2.jpg",
+      "/images/products/anniversary-rings/imela/angle-3.jpg",
+      "/images/products/anniversary-rings/imela/angle-4.jpg",
+      "/images/products/anniversary-rings/imela/angle-5.jpg",
+      "/images/products/anniversary-rings/imela/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/cad366b315a649188332adbae8b13329/cad366b315a649188332adbae8b13329.HD-720p-4.5Mbps-88225463.mp4?v=0",
+    "price": 149800,
+    "original": 332800,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 149800,
+        "sku": "L319-ET-1.69PR-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "10K White Gold",
+        "price": 149800,
+        "sku": "L319-ET-1.69PR-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 149800,
+        "sku": "L319-ET-1.69PR-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 159800,
+        "sku": "L319-ET-1.69PR-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "14K White Gold",
+        "price": 159800,
+        "sku": "L319-ET-1.69PR-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 159800,
+        "sku": "L319-ET-1.69PR-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 169800,
+        "sku": "L319-ET-1.69PR-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "18K White Gold",
+        "price": 169800,
+        "sku": "L319-ET-1.69PR-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 169800,
+        "sku": "L319-ET-1.69PR-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.69 TCW)",
+        "metal": "Platinum",
+        "price": 176400,
+        "sku": "L319-ET-1.69PR-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 206400,
+        "sku": "L319-ET-2.54PR-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "10K White Gold",
+        "price": 206400,
+        "sku": "L319-ET-2.54PR-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 206400,
+        "sku": "L319-ET-2.54PR-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 216400,
+        "sku": "L319-ET-2.54PR-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "14K White Gold",
+        "price": 216400,
+        "sku": "L319-ET-2.54PR-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 216400,
+        "sku": "L319-ET-2.54PR-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 226400,
+        "sku": "L319-ET-2.54PR-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "18K White Gold",
+        "price": 226400,
+        "sku": "L319-ET-2.54PR-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 226400,
+        "sku": "L319-ET-2.54PR-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.54 TCW)",
+        "metal": "Platinum",
+        "price": 233000,
+        "sku": "L319-ET-2.54PR-PL"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 266300,
+        "sku": "L319-ET-3.39PR-YG-10"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "10K White Gold",
+        "price": 266300,
+        "sku": "L319-ET-3.39PR-WG-10"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 266300,
+        "sku": "L319-ET-3.39PR-RG-10"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 276300,
+        "sku": "L319-ET-3.39PR-YG-14"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "14K White Gold",
+        "price": 276300,
+        "sku": "L319-ET-3.39PR-WG-14"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 276300,
+        "sku": "L319-ET-3.39PR-RG-14"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 286300,
+        "sku": "L319-ET-3.39PR-YG-18"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "18K White Gold",
+        "price": 286300,
+        "sku": "L319-ET-3.39PR-WG-18"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 286300,
+        "sku": "L319-ET-3.39PR-RG-18"
+      },
+      {
+        "label": "Full Eternity (~3.39 TCW)",
+        "metal": "Platinum",
+        "price": 292900,
+        "sku": "L319-ET-3.39PR-PL"
+      }
+    ]
+  },
+  "keova": {
+    "subtitle": "Round & Marquise Lab Grown Diamond Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/keova/angle-2.jpg",
+      "/images/products/anniversary-rings/keova/angle-3.jpg",
+      "/images/products/anniversary-rings/keova/angle-4.jpg",
+      "/images/products/anniversary-rings/keova/angle-5.jpg",
+      "/images/products/anniversary-rings/keova/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/7e5798e98dab4a95b447761896548856/7e5798e98dab4a95b447761896548856.HD-720p-4.5Mbps-88227690.mp4?v=0",
+    "price": 249600,
+    "original": 554700
+  },
+  "caira": {
+    "subtitle": "Floating Round Lab Grown Diamond Eternity Wedding Ring",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/caira/angle-2.jpg",
+      "/images/products/anniversary-rings/caira/angle-3.jpg",
+      "/images/products/anniversary-rings/caira/angle-4.jpg",
+      "/images/products/anniversary-rings/caira/angle-5.jpg",
+      "/images/products/anniversary-rings/caira/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/0eaf64d17f56497db7e9ad7a7a0205dd/0eaf64d17f56497db7e9ad7a7a0205dd.HD-720p-4.5Mbps-86522865.mp4?v=0",
+    "price": 58300,
+    "original": 129400,
+    "eternity": [
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 58300,
+        "sku": "L310-ET-0.4RO-YG-10"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "10K White Gold",
+        "price": 58300,
+        "sku": "L310-ET-0.4RO-WG-10"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 58300,
+        "sku": "L310-ET-0.4RO-RG-10"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 68300,
+        "sku": "L310-ET-0.4RO-YG-14"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "14K White Gold",
+        "price": 68300,
+        "sku": "L310-ET-0.4RO-WG-14"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 68300,
+        "sku": "L310-ET-0.4RO-RG-14"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 78300,
+        "sku": "L310-ET-0.4RO-YG-18"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "18K White Gold",
+        "price": 78300,
+        "sku": "L310-ET-0.4RO-WG-18"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 78300,
+        "sku": "L310-ET-0.4RO-RG-18"
+      },
+      {
+        "label": "Half Eternity (~0.40 TCW)",
+        "metal": "Platinum",
+        "price": 84900,
+        "sku": "L310-ET-0.4RO-PL"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 71600,
+        "sku": "L310-ET-0.57RO-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "10K White Gold",
+        "price": 71600,
+        "sku": "L310-ET-0.57RO-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 71600,
+        "sku": "L310-ET-0.57RO-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 81600,
+        "sku": "L310-ET-0.57RO-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "14K White Gold",
+        "price": 81600,
+        "sku": "L310-ET-0.57RO-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 81600,
+        "sku": "L310-ET-0.57RO-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 91600,
+        "sku": "L310-ET-0.57RO-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "18K White Gold",
+        "price": 91600,
+        "sku": "L310-ET-0.57RO-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 91600,
+        "sku": "L310-ET-0.57RO-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~0.57 TCW)",
+        "metal": "Platinum",
+        "price": 98200,
+        "sku": "L310-ET-0.57RO-PL"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 84900,
+        "sku": "L310-ET-0.74RO-YG-10"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "10K White Gold",
+        "price": 84900,
+        "sku": "L310-ET-0.74RO-WG-10"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 84900,
+        "sku": "L310-ET-0.74RO-RG-10"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 94900,
+        "sku": "L310-ET-0.74RO-YG-14"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "14K White Gold",
+        "price": 94900,
+        "sku": "L310-ET-0.74RO-WG-14"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 94900,
+        "sku": "L310-ET-0.74RO-RG-14"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 104900,
+        "sku": "L310-ET-0.74RO-YG-18"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "18K White Gold",
+        "price": 104900,
+        "sku": "L310-ET-0.74RO-WG-18"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 104900,
+        "sku": "L310-ET-0.74RO-RG-18"
+      },
+      {
+        "label": "Full Eternity (~0.74 TCW)",
+        "metal": "Platinum",
+        "price": 111500,
+        "sku": "L310-ET-0.74RO-PL"
+      }
+    ]
+  },
+  "voira": {
+    "subtitle": "East-West Radiant Cut Lab Grown Diamond Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/voira/angle-2.jpg",
+      "/images/products/anniversary-rings/voira/angle-3.jpg",
+      "/images/products/anniversary-rings/voira/angle-4.jpg",
+      "/images/products/anniversary-rings/voira/angle-5.jpg",
+      "/images/products/anniversary-rings/voira/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/e99a083ec226497f8ea53a0960a869b7/e99a083ec226497f8ea53a0960a869b7.HD-720p-4.5Mbps-86523883.mp4?v=0",
+    "price": 161500,
+    "original": 358700,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 161500,
+        "sku": "L313-ET-1.86E-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "10K White Gold",
+        "price": 161500,
+        "sku": "L313-ET-1.86E-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 161500,
+        "sku": "L313-ET-1.86E-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 171400,
+        "sku": "L313-ET-1.86E-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "14K White Gold",
+        "price": 171400,
+        "sku": "L313-ET-1.86E-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 171400,
+        "sku": "L313-ET-1.86E-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 181400,
+        "sku": "L313-ET-1.86E-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "18K White Gold",
+        "price": 181400,
+        "sku": "L313-ET-1.86E-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 181400,
+        "sku": "L313-ET-1.86E-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.86 TCW)",
+        "metal": "Platinum",
+        "price": 188100,
+        "sku": "L313-ET-1.86E-PL"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 246300,
+        "sku": "L313-ET-3.1E-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "10K White Gold",
+        "price": 246300,
+        "sku": "L313-ET-3.1E-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 246300,
+        "sku": "L313-ET-3.1E-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 256300,
+        "sku": "L313-ET-3.1E-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "14K White Gold",
+        "price": 256300,
+        "sku": "L313-ET-3.1E-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 256300,
+        "sku": "L313-ET-3.1E-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 266300,
+        "sku": "L313-ET-3.1E-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "18K White Gold",
+        "price": 266300,
+        "sku": "L313-ET-3.1E-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 266300,
+        "sku": "L313-ET-3.1E-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.10 TCW)",
+        "metal": "Platinum",
+        "price": 272900,
+        "sku": "L313-ET-3.1E-PL"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 329500,
+        "sku": "L313-ET-4.34E-YG-10"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "10K White Gold",
+        "price": 329500,
+        "sku": "L313-ET-4.34E-WG-10"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 329500,
+        "sku": "L313-ET-4.34E-RG-10"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 339500,
+        "sku": "L313-ET-4.34E-YG-14"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "14K White Gold",
+        "price": 339500,
+        "sku": "L313-ET-4.34E-WG-14"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 339500,
+        "sku": "L313-ET-4.34E-RG-14"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 349500,
+        "sku": "L313-ET-4.34E-YG-18"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "18K White Gold",
+        "price": 349500,
+        "sku": "L313-ET-4.34E-WG-18"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 349500,
+        "sku": "L313-ET-4.34E-RG-18"
+      },
+      {
+        "label": "Full Eternity (~4.34 TCW)",
+        "metal": "Platinum",
+        "price": 356100,
+        "sku": "L313-ET-4.34E-PL"
+      }
+    ]
+  },
+  "paora": {
+    "subtitle": "Heart Cut Lab Grown Diamond Bezel Set Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/paora/angle-2.jpg",
+      "/images/products/anniversary-rings/paora/angle-3.jpg",
+      "/images/products/anniversary-rings/paora/angle-4.jpg",
+      "/images/products/anniversary-rings/paora/angle-5.jpg",
+      "/images/products/anniversary-rings/paora/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/144cea6b263c4c7e935445ade71b8f72/144cea6b263c4c7e935445ade71b8f72.HD-720p-4.5Mbps-86500909.mp4?v=0",
+    "price": 109900,
+    "original": 244100,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 109900,
+        "sku": "L301-ET-1.06HE-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "10K White Gold",
+        "price": 109900,
+        "sku": "L301-ET-1.06HE-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 109900,
+        "sku": "L301-ET-1.06HE-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 119900,
+        "sku": "L301-ET-1.06HE-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "14K White Gold",
+        "price": 119900,
+        "sku": "L301-ET-1.06HE-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 119900,
+        "sku": "L301-ET-1.06HE-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 129800,
+        "sku": "L301-ET-1.06HE-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "18K White Gold",
+        "price": 129800,
+        "sku": "L301-ET-1.06HE-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 129800,
+        "sku": "L301-ET-1.06HE-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.06 TCW)",
+        "metal": "Platinum",
+        "price": 136500,
+        "sku": "L301-ET-1.06HE-PL"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 133200,
+        "sku": "L301-ET-1.36HE-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "10K White Gold",
+        "price": 133200,
+        "sku": "L301-ET-1.36HE-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 133200,
+        "sku": "L301-ET-1.36HE-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 143200,
+        "sku": "L301-ET-1.36HE-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "14K White Gold",
+        "price": 143200,
+        "sku": "L301-ET-1.36HE-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 143200,
+        "sku": "L301-ET-1.36HE-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 153100,
+        "sku": "L301-ET-1.36HE-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "18K White Gold",
+        "price": 153100,
+        "sku": "L301-ET-1.36HE-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 153100,
+        "sku": "L301-ET-1.36HE-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.36 TCW)",
+        "metal": "Platinum",
+        "price": 159800,
+        "sku": "L301-ET-1.36HE-PL"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 148100,
+        "sku": "L301-ET-1.67HE-YG-10"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "10K White Gold",
+        "price": 148100,
+        "sku": "L301-ET-1.67HE-WG-10"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 148100,
+        "sku": "L301-ET-1.67HE-RG-10"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 158100,
+        "sku": "L301-ET-1.67HE-YG-14"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "14K White Gold",
+        "price": 158100,
+        "sku": "L301-ET-1.67HE-WG-14"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 158100,
+        "sku": "L301-ET-1.67HE-RG-14"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 168100,
+        "sku": "L301-ET-1.67HE-YG-18"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "18K White Gold",
+        "price": 168100,
+        "sku": "L301-ET-1.67HE-WG-18"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 168100,
+        "sku": "L301-ET-1.67HE-RG-18"
+      },
+      {
+        "label": "Full Eternity (~1.67 TCW)",
+        "metal": "Platinum",
+        "price": 174800,
+        "sku": "L301-ET-1.67HE-PL"
+      }
+    ]
+  },
+  "glira": {
+    "subtitle": "Emerald Cut Lab Grown Diamond East-West Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/glira/angle-2.jpg",
+      "/images/products/anniversary-rings/glira/angle-3.jpg",
+      "/images/products/anniversary-rings/glira/angle-4.jpg",
+      "/images/products/anniversary-rings/glira/angle-5.jpg",
+      "/images/products/anniversary-rings/glira/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/99fb549ffba44b05952c96558eb8db62/99fb549ffba44b05952c96558eb8db62.HD-720p-4.5Mbps-86523109.mp4?v=0",
+    "price": 304600,
+    "original": 676800
+  },
+  "urova": {
+    "subtitle": "Round Brilliant Lab Grown Diamond Shared Prong Full Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/urova/angle-2.jpg",
+      "/images/products/anniversary-rings/urova/angle-3.jpg",
+      "/images/products/anniversary-rings/urova/angle-4.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/cd12836d267b4d75a0ac982617c5fb99/cd12836d267b4d75a0ac982617c5fb99.HD-720p-4.5Mbps-86515434.mp4?v=0",
+    "price": 171400,
+    "original": 380900
+  },
+  "felora": {
+    "subtitle": "Radiant Cut Lab Grown Diamond Bezel Set Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/felora/angle-2.jpg",
+      "/images/products/anniversary-rings/felora/angle-3.jpg",
+      "/images/products/anniversary-rings/felora/angle-4.jpg",
+      "/images/products/anniversary-rings/felora/angle-5.jpg",
+      "/images/products/anniversary-rings/felora/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/d7762a199af2428db9cebf3f9c833e2b/d7762a199af2428db9cebf3f9c833e2b.HD-720p-4.5Mbps-86501873.mp4?v=0",
+    "price": 133200,
+    "original": 295800,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 133200,
+        "sku": "L303-ET-1.35RA-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "10K White Gold",
+        "price": 133200,
+        "sku": "L303-ET-1.35RA-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 133200,
+        "sku": "L303-ET-1.35RA-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 143200,
+        "sku": "L303-ET-1.35RA-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "14K White Gold",
+        "price": 143200,
+        "sku": "L303-ET-1.35RA-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 143200,
+        "sku": "L303-ET-1.35RA-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 153100,
+        "sku": "L303-ET-1.35RA-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "18K White Gold",
+        "price": 153100,
+        "sku": "L303-ET-1.35RA-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 153100,
+        "sku": "L303-ET-1.35RA-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.35 TCW)",
+        "metal": "Platinum",
+        "price": 159800,
+        "sku": "L303-ET-1.35RA-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 174800,
+        "sku": "L303-ET-2.03RA-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "10K White Gold",
+        "price": 174800,
+        "sku": "L303-ET-2.03RA-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 174800,
+        "sku": "L303-ET-2.03RA-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 184800,
+        "sku": "L303-ET-2.03RA-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "14K White Gold",
+        "price": 184800,
+        "sku": "L303-ET-2.03RA-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 184800,
+        "sku": "L303-ET-2.03RA-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 194700,
+        "sku": "L303-ET-2.03RA-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "18K White Gold",
+        "price": 194700,
+        "sku": "L303-ET-2.03RA-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 194700,
+        "sku": "L303-ET-2.03RA-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.03 TCW)",
+        "metal": "Platinum",
+        "price": 201400,
+        "sku": "L303-ET-2.03RA-PL"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 218000,
+        "sku": "L303-ET-2.7RA-YG-10"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "10K White Gold",
+        "price": 218000,
+        "sku": "L303-ET-2.7RA-WG-10"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 218000,
+        "sku": "L303-ET-2.7RA-RG-10"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 228000,
+        "sku": "L303-ET-2.7RA-YG-14"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "14K White Gold",
+        "price": 228000,
+        "sku": "L303-ET-2.7RA-WG-14"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 228000,
+        "sku": "L303-ET-2.7RA-RG-14"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 238000,
+        "sku": "L303-ET-2.7RA-YG-18"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "18K White Gold",
+        "price": 238000,
+        "sku": "L303-ET-2.7RA-WG-18"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 238000,
+        "sku": "L303-ET-2.7RA-RG-18"
+      },
+      {
+        "label": "Full Eternity (~2.7 TCW)",
+        "metal": "Platinum",
+        "price": 244700,
+        "sku": "L303-ET-2.7RA-PL"
+      }
+    ]
+  },
+  "onela": {
+    "subtitle": "Cushion Cut Lab Grown Diamond Seven Stone Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/onela/angle-2.jpg",
+      "/images/products/anniversary-rings/onela/angle-3.jpg",
+      "/images/products/anniversary-rings/onela/angle-4.jpg",
+      "/images/products/anniversary-rings/onela/angle-5.jpg",
+      "/images/products/anniversary-rings/onela/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/4121e02498934aabbbb5f177d15d76bd/4121e02498934aabbbb5f177d15d76bd.HD-720p-4.5Mbps-88200736.mp4?v=0",
+    "price": 304600,
+    "original": 676800
+  },
+  "piria": {
+    "subtitle": "Oval & Emerald Cut Lab Grown Diamond Five Stone Bezel Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/piria/angle-2.jpg",
+      "/images/products/anniversary-rings/piria/angle-3.jpg",
+      "/images/products/anniversary-rings/piria/angle-4.jpg",
+      "/images/products/anniversary-rings/piria/angle-5.jpg",
+      "/images/products/anniversary-rings/piria/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/2ba07158484e4e4793f780b204be77d2/2ba07158484e4e4793f780b204be77d2.HD-720p-4.5Mbps-88228524.mp4?v=0",
+    "price": 141500,
+    "original": 314300
+  },
+  "koira": {
+    "subtitle": "Pear Cut Lab Grown Diamond Bezel Set Alternating Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/koira/angle-2.jpg",
+      "/images/products/anniversary-rings/koira/angle-3.jpg",
+      "/images/products/anniversary-rings/koira/angle-4.jpg",
+      "/images/products/anniversary-rings/koira/angle-5.jpg",
+      "/images/products/anniversary-rings/koira/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/7dd393e037c54aeb8280eeacb9d71266/7dd393e037c54aeb8280eeacb9d71266.HD-720p-4.5Mbps-86501567.mp4?v=0",
+    "price": 84900,
+    "original": 188600,
+    "eternity": [
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 84900,
+        "sku": "L302-ET-0.75PE-YG-10"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "10K White Gold",
+        "price": 84900,
+        "sku": "L302-ET-0.75PE-WG-10"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 84900,
+        "sku": "L302-ET-0.75PE-RG-10"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 94900,
+        "sku": "L302-ET-0.75PE-YG-14"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "14K White Gold",
+        "price": 94900,
+        "sku": "L302-ET-0.75PE-WG-14"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 94900,
+        "sku": "L302-ET-0.75PE-RG-14"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 104900,
+        "sku": "L302-ET-0.75PE-YG-18"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "18K White Gold",
+        "price": 104900,
+        "sku": "L302-ET-0.75PE-WG-18"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 104900,
+        "sku": "L302-ET-0.75PE-RG-18"
+      },
+      {
+        "label": "Half Eternity (~0.75 TCW)",
+        "metal": "Platinum",
+        "price": 111500,
+        "sku": "L302-ET-0.75PE-PL"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 133200,
+        "sku": "L302-ET-1.35PE-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "10K White Gold",
+        "price": 133200,
+        "sku": "L302-ET-1.35PE-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 133200,
+        "sku": "L302-ET-1.35PE-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 143200,
+        "sku": "L302-ET-1.35PE-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "14K White Gold",
+        "price": 143200,
+        "sku": "L302-ET-1.35PE-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 143200,
+        "sku": "L302-ET-1.35PE-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 153100,
+        "sku": "L302-ET-1.35PE-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "18K White Gold",
+        "price": 153100,
+        "sku": "L302-ET-1.35PE-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 153100,
+        "sku": "L302-ET-1.35PE-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.35 TCW)",
+        "metal": "Platinum",
+        "price": 159800,
+        "sku": "L302-ET-1.35PE-PL"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 168100,
+        "sku": "L302-ET-1.95PE-YG-10"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "10K White Gold",
+        "price": 168100,
+        "sku": "L302-ET-1.95PE-WG-10"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 168100,
+        "sku": "L302-ET-1.95PE-RG-10"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 178100,
+        "sku": "L302-ET-1.95PE-YG-14"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "14K White Gold",
+        "price": 178100,
+        "sku": "L302-ET-1.95PE-WG-14"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 178100,
+        "sku": "L302-ET-1.95PE-RG-14"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 188100,
+        "sku": "L302-ET-1.95PE-YG-18"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "18K White Gold",
+        "price": 188100,
+        "sku": "L302-ET-1.95PE-WG-18"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 188100,
+        "sku": "L302-ET-1.95PE-RG-18"
+      },
+      {
+        "label": "Full Eternity (~1.95 TCW)",
+        "metal": "Platinum",
+        "price": 194700,
+        "sku": "L302-ET-1.95PE-PL"
+      }
+    ]
+  },
+  "liria": {
+    "subtitle": "Round Brilliant Lab Grown Diamond Full Bezel Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/liria/angle-2.jpg",
+      "/images/products/anniversary-rings/liria/angle-3.jpg",
+      "/images/products/anniversary-rings/liria/angle-4.jpg",
+      "/images/products/anniversary-rings/liria/angle-5.jpg",
+      "/images/products/anniversary-rings/liria/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/923be55746324855b7aca1e56b910e57/923be55746324855b7aca1e56b910e57.HD-720p-4.5Mbps-86515131.mp4?v=0",
+    "price": 103200,
+    "original": 229300,
+    "eternity": [
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 103200,
+        "sku": "L308-ET-0.81RO-YG-10"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "10K White Gold",
+        "price": 103200,
+        "sku": "L308-ET-0.81RO-WG-10"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 103200,
+        "sku": "L308-ET-0.81RO-RG-10"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 113200,
+        "sku": "L308-ET-0.81RO-YG-14"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "14K White Gold",
+        "price": 113200,
+        "sku": "L308-ET-0.81RO-WG-14"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 113200,
+        "sku": "L308-ET-0.81RO-RG-14"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 123200,
+        "sku": "L308-ET-0.81RO-YG-18"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "18K White Gold",
+        "price": 123200,
+        "sku": "L308-ET-0.81RO-WG-18"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 123200,
+        "sku": "L308-ET-0.81RO-RG-18"
+      },
+      {
+        "label": "Half Eternity (~0.81 TCW)",
+        "metal": "Platinum",
+        "price": 129800,
+        "sku": "L308-ET-0.81RO-PL"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 114900,
+        "sku": "L308-ET-1.13RO-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "10K White Gold",
+        "price": 114900,
+        "sku": "L308-ET-1.13RO-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 114900,
+        "sku": "L308-ET-1.13RO-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 124800,
+        "sku": "L308-ET-1.13RO-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "14K White Gold",
+        "price": 124800,
+        "sku": "L308-ET-1.13RO-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 124800,
+        "sku": "L308-ET-1.13RO-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 136500,
+        "sku": "L308-ET-1.13RO-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "18K White Gold",
+        "price": 136500,
+        "sku": "L308-ET-1.13RO-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 136500,
+        "sku": "L308-ET-1.13RO-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~1.13 TCW)",
+        "metal": "Platinum",
+        "price": 143200,
+        "sku": "L308-ET-1.13RO-PL"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 143200,
+        "sku": "L308-ET-1.61RO-YG-10"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "10K White Gold",
+        "price": 143200,
+        "sku": "L308-ET-1.61RO-WG-10"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 143200,
+        "sku": "L308-ET-1.61RO-RG-10"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 154800,
+        "sku": "L308-ET-1.61RO-YG-14"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "14K White Gold",
+        "price": 154800,
+        "sku": "L308-ET-1.61RO-WG-14"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 154800,
+        "sku": "L308-ET-1.61RO-RG-14"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 164800,
+        "sku": "L308-ET-1.61RO-YG-18"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "18K White Gold",
+        "price": 164800,
+        "sku": "L308-ET-1.61RO-WG-18"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 164800,
+        "sku": "L308-ET-1.61RO-RG-18"
+      },
+      {
+        "label": "Full Eternity (~1.61 TCW)",
+        "metal": "Platinum",
+        "price": 171400,
+        "sku": "L308-ET-1.61RO-PL"
+      }
+    ]
+  },
+  "qeora": {
+    "subtitle": "Multi-Shape Lab Grown Diamond Marquise Pear Oval Emerald Bezel Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/qeora/angle-2.jpg",
+      "/images/products/anniversary-rings/qeora/angle-3.jpg",
+      "/images/products/anniversary-rings/qeora/angle-4.jpg",
+      "/images/products/anniversary-rings/qeora/angle-5.jpg",
+      "/images/products/anniversary-rings/qeora/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/c2784c276f024891b8f5fc10412b1885/c2784c276f024891b8f5fc10412b1885.HD-720p-4.5Mbps-86514922.mp4?v=0",
+    "price": 201400,
+    "original": 447500,
+    "eternity": [
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 201400,
+        "sku": "L307-ET-2.03O-YG-10"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "10K White Gold",
+        "price": 201400,
+        "sku": "L307-ET-2.03O-WG-10"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 201400,
+        "sku": "L307-ET-2.03O-RG-10"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 211400,
+        "sku": "L307-ET-2.03O-YG-14"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "14K White Gold",
+        "price": 211400,
+        "sku": "L307-ET-2.03O-WG-14"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 211400,
+        "sku": "L307-ET-2.03O-RG-14"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 221400,
+        "sku": "L307-ET-2.03O-YG-18"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "18K White Gold",
+        "price": 221400,
+        "sku": "L307-ET-2.03O-WG-18"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 221400,
+        "sku": "L307-ET-2.03O-RG-18"
+      },
+      {
+        "label": "Half Eternity (~2.03 TCW)",
+        "metal": "Platinum",
+        "price": 228000,
+        "sku": "L307-ET-2.03O-PL"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 279600,
+        "sku": "L307-ET-3.19O-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "10K White Gold",
+        "price": 279600,
+        "sku": "L307-ET-3.19O-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 279600,
+        "sku": "L307-ET-3.19O-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 289600,
+        "sku": "L307-ET-3.19O-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "14K White Gold",
+        "price": 289600,
+        "sku": "L307-ET-3.19O-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 289600,
+        "sku": "L307-ET-3.19O-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 299600,
+        "sku": "L307-ET-3.19O-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "18K White Gold",
+        "price": 299600,
+        "sku": "L307-ET-3.19O-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 299600,
+        "sku": "L307-ET-3.19O-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~3.19 TCW)",
+        "metal": "Platinum",
+        "price": 306200,
+        "sku": "L307-ET-3.19O-PL"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 336200,
+        "sku": "L307-ET-4.06O-YG-10"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "10K White Gold",
+        "price": 336200,
+        "sku": "L307-ET-4.06O-WG-10"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 336200,
+        "sku": "L307-ET-4.06O-RG-10"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 346200,
+        "sku": "L307-ET-4.06O-YG-14"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "14K White Gold",
+        "price": 346200,
+        "sku": "L307-ET-4.06O-WG-14"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 346200,
+        "sku": "L307-ET-4.06O-RG-14"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 356100,
+        "sku": "L307-ET-4.06O-YG-18"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "18K White Gold",
+        "price": 356100,
+        "sku": "L307-ET-4.06O-WG-18"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 356100,
+        "sku": "L307-ET-4.06O-RG-18"
+      },
+      {
+        "label": "Full Eternity (~4.06 TCW)",
+        "metal": "Platinum",
+        "price": 362800,
+        "sku": "L307-ET-4.06O-PL"
+      }
+    ]
+  },
+  "qaya": {
+    "subtitle": "Emerald Cut & Round Lab Grown Diamond Alternating Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/qaya/angle-2.jpg",
+      "/images/products/anniversary-rings/qaya/angle-3.jpg",
+      "/images/products/anniversary-rings/qaya/angle-4.jpg",
+      "/images/products/anniversary-rings/qaya/angle-5.jpg",
+      "/images/products/anniversary-rings/qaya/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/f65b1d04d15f4bb29f0eacb57e79efdb/f65b1d04d15f4bb29f0eacb57e79efdb.HD-720p-4.5Mbps-86523706.mp4?v=0",
+    "price": 114900,
+    "original": 255200,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 114900,
+        "sku": "L312-ET-1.13E-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "10K White Gold",
+        "price": 114900,
+        "sku": "L312-ET-1.13E-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 114900,
+        "sku": "L312-ET-1.13E-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 124800,
+        "sku": "L312-ET-1.13E-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "14K White Gold",
+        "price": 124800,
+        "sku": "L312-ET-1.13E-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 124800,
+        "sku": "L312-ET-1.13E-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 136500,
+        "sku": "L312-ET-1.13E-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "18K White Gold",
+        "price": 136500,
+        "sku": "L312-ET-1.13E-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 136500,
+        "sku": "L312-ET-1.13E-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.13 TCW)",
+        "metal": "Platinum",
+        "price": 143200,
+        "sku": "L312-ET-1.13E-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 178100,
+        "sku": "L312-ET-2.07E-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "10K White Gold",
+        "price": 178100,
+        "sku": "L312-ET-2.07E-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 178100,
+        "sku": "L312-ET-2.07E-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 188100,
+        "sku": "L312-ET-2.07E-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "14K White Gold",
+        "price": 188100,
+        "sku": "L312-ET-2.07E-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 188100,
+        "sku": "L312-ET-2.07E-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 198100,
+        "sku": "L312-ET-2.07E-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "18K White Gold",
+        "price": 198100,
+        "sku": "L312-ET-2.07E-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 198100,
+        "sku": "L312-ET-2.07E-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.07 TCW)",
+        "metal": "Platinum",
+        "price": 204700,
+        "sku": "L312-ET-2.07E-PL"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 226400,
+        "sku": "L312-ET-2.82E-YG-10"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "10K White Gold",
+        "price": 226400,
+        "sku": "L312-ET-2.82E-WG-10"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 226400,
+        "sku": "L312-ET-2.82E-RG-10"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 236300,
+        "sku": "L312-ET-2.82E-YG-14"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "14K White Gold",
+        "price": 236300,
+        "sku": "L312-ET-2.82E-WG-14"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 236300,
+        "sku": "L312-ET-2.82E-RG-14"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 246300,
+        "sku": "L312-ET-2.82E-YG-18"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "18K White Gold",
+        "price": 246300,
+        "sku": "L312-ET-2.82E-WG-18"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 246300,
+        "sku": "L312-ET-2.82E-RG-18"
+      },
+      {
+        "label": "Full Eternity (~2.82 TCW)",
+        "metal": "Platinum",
+        "price": 253000,
+        "sku": "L312-ET-2.82E-PL"
+      }
+    ]
+  },
+  "elova": {
+    "subtitle": "Tilted Pear Shaped Lab Grown Diamond Eternity Wedding Ring",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/elova/angle-2.jpg",
+      "/images/products/anniversary-rings/elova/angle-3.jpg",
+      "/images/products/anniversary-rings/elova/angle-4.jpg",
+      "/images/products/anniversary-rings/elova/angle-5.jpg",
+      "/images/products/anniversary-rings/elova/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/7413a572dc4f40da8d31d55661d554a0/7413a572dc4f40da8d31d55661d554a0.HD-720p-4.5Mbps-88159826.mp4?v=0",
+    "price": 118200,
+    "original": 262600,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 118200,
+        "sku": "L317-ET-1.17PE-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "10K White Gold",
+        "price": 118200,
+        "sku": "L317-ET-1.17PE-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 118200,
+        "sku": "L317-ET-1.17PE-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 128200,
+        "sku": "L317-ET-1.17PE-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "14K White Gold",
+        "price": 128200,
+        "sku": "L317-ET-1.17PE-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 128200,
+        "sku": "L317-ET-1.17PE-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 138200,
+        "sku": "L317-ET-1.17PE-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "18K White Gold",
+        "price": 138200,
+        "sku": "L317-ET-1.17PE-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 138200,
+        "sku": "L317-ET-1.17PE-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.17 TCW)",
+        "metal": "Platinum",
+        "price": 144800,
+        "sku": "L317-ET-1.17PE-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 183100,
+        "sku": "L317-ET-2.14PE-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "10K White Gold",
+        "price": 183100,
+        "sku": "L317-ET-2.14PE-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 183100,
+        "sku": "L317-ET-2.14PE-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 193100,
+        "sku": "L317-ET-2.14PE-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "14K White Gold",
+        "price": 193100,
+        "sku": "L317-ET-2.14PE-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 193100,
+        "sku": "L317-ET-2.14PE-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 203100,
+        "sku": "L317-ET-2.14PE-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "18K White Gold",
+        "price": 203100,
+        "sku": "L317-ET-2.14PE-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 203100,
+        "sku": "L317-ET-2.14PE-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.14 TCW)",
+        "metal": "Platinum",
+        "price": 209700,
+        "sku": "L317-ET-2.14PE-PL"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 233000,
+        "sku": "L317-ET-2.92PE-YG-10"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "10K White Gold",
+        "price": 233000,
+        "sku": "L317-ET-2.92PE-WG-10"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 233000,
+        "sku": "L317-ET-2.92PE-RG-10"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 243000,
+        "sku": "L317-ET-2.92PE-YG-14"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "14K White Gold",
+        "price": 243000,
+        "sku": "L317-ET-2.92PE-WG-14"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 243000,
+        "sku": "L317-ET-2.92PE-RG-14"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 253000,
+        "sku": "L317-ET-2.92PE-YG-18"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "18K White Gold",
+        "price": 253000,
+        "sku": "L317-ET-2.92PE-WG-18"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 253000,
+        "sku": "L317-ET-2.92PE-RG-18"
+      },
+      {
+        "label": "Full Eternity (~2.92 TCW)",
+        "metal": "Platinum",
+        "price": 259600,
+        "sku": "L317-ET-2.92PE-PL"
+      }
+    ]
+  },
+  "jiova": {
+    "subtitle": "Mixed Cut Lab Grown Diamond Open Toi et Moi Cocktail Ring",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/jiova/angle-2.jpg",
+      "/images/products/anniversary-rings/jiova/angle-3.jpg",
+      "/images/products/anniversary-rings/jiova/angle-4.jpg",
+      "/images/products/anniversary-rings/jiova/angle-5.jpg",
+      "/images/products/anniversary-rings/jiova/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/39d44c27ab3a418ebbbe8b2899d72fd6/39d44c27ab3a418ebbbe8b2899d72fd6.HD-720p-4.5Mbps-88226490.mp4?v=0",
+    "price": 131500,
+    "original": 292200
+  },
+  "tova": {
+    "subtitle": "Emerald Cut Lab Grown Diamond Eternity Wedding Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/tova/angle-2.jpg",
+      "/images/products/anniversary-rings/tova/angle-3.jpg",
+      "/images/products/anniversary-rings/tova/angle-4.jpg",
+      "/images/products/anniversary-rings/tova/angle-5.jpg",
+      "/images/products/anniversary-rings/tova/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/b990a242c4774e0183c6c9f305b4d61a/b990a242c4774e0183c6c9f305b4d61a.HD-720p-4.5Mbps-88159578.mp4?v=0",
+    "price": 166400,
+    "original": 369900,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 166400,
+        "sku": "L316-ET-1.93E-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "10K White Gold",
+        "price": 166400,
+        "sku": "L316-ET-1.93E-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 166400,
+        "sku": "L316-ET-1.93E-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 176400,
+        "sku": "L316-ET-1.93E-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "14K White Gold",
+        "price": 176400,
+        "sku": "L316-ET-1.93E-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 176400,
+        "sku": "L316-ET-1.93E-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 186400,
+        "sku": "L316-ET-1.93E-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "18K White Gold",
+        "price": 186400,
+        "sku": "L316-ET-1.93E-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 186400,
+        "sku": "L316-ET-1.93E-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.93 TCW)",
+        "metal": "Platinum",
+        "price": 193100,
+        "sku": "L316-ET-1.93E-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 231300,
+        "sku": "L316-ET-2.9E-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "10K White Gold",
+        "price": 231300,
+        "sku": "L316-ET-2.9E-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 231300,
+        "sku": "L316-ET-2.9E-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 241300,
+        "sku": "L316-ET-2.9E-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "14K White Gold",
+        "price": 241300,
+        "sku": "L316-ET-2.9E-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 241300,
+        "sku": "L316-ET-2.9E-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 251300,
+        "sku": "L316-ET-2.9E-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "18K White Gold",
+        "price": 251300,
+        "sku": "L316-ET-2.9E-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 251300,
+        "sku": "L316-ET-2.9E-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.90 TCW)",
+        "metal": "Platinum",
+        "price": 258000,
+        "sku": "L316-ET-2.9E-PL"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 296200,
+        "sku": "L316-ET-3.87E-YG-10"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "10K White Gold",
+        "price": 296200,
+        "sku": "L316-ET-3.87E-WG-10"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 296200,
+        "sku": "L316-ET-3.87E-RG-10"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 306200,
+        "sku": "L316-ET-3.87E-YG-14"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "14K White Gold",
+        "price": 306200,
+        "sku": "L316-ET-3.87E-WG-14"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 306200,
+        "sku": "L316-ET-3.87E-RG-14"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 316200,
+        "sku": "L316-ET-3.87E-YG-18"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "18K White Gold",
+        "price": 316200,
+        "sku": "L316-ET-3.87E-WG-18"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 316200,
+        "sku": "L316-ET-3.87E-RG-18"
+      },
+      {
+        "label": "Full Eternity (~3.87 TCW)",
+        "metal": "Platinum",
+        "price": 322900,
+        "sku": "L316-ET-3.87E-PL"
+      }
+    ]
+  },
+  "avela": {
+    "subtitle": "Shared Prong Oval Cut Lab Grown Diamond Eternity Band",
+    "galleryImages": [
+      "yellow.jpg",
+      "/images/products/anniversary-rings/avela/angle-2.jpg",
+      "/images/products/anniversary-rings/avela/angle-3.jpg",
+      "/images/products/anniversary-rings/avela/angle-4.jpg",
+      "/images/products/anniversary-rings/avela/angle-5.jpg",
+      "/images/products/anniversary-rings/avela/angle-6.jpg"
+    ],
+    "video": "https://www.luxumoon.com/cdn/shop/videos/c/vp/b35f2d57262a4f36ae0cd84ba2e733a7/b35f2d57262a4f36ae0cd84ba2e733a7.HD-720p-4.5Mbps-88158320.mp4?v=0",
+    "price": 151500,
+    "original": 336600,
+    "eternity": [
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 151500,
+        "sku": "L314-ET-1.71O-YG-10"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "10K White Gold",
+        "price": 151500,
+        "sku": "L314-ET-1.71O-WG-10"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 151500,
+        "sku": "L314-ET-1.71O-RG-10"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 161500,
+        "sku": "L314-ET-1.71O-YG-14"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "14K White Gold",
+        "price": 161500,
+        "sku": "L314-ET-1.71O-WG-14"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 161500,
+        "sku": "L314-ET-1.71O-RG-14"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 171400,
+        "sku": "L314-ET-1.71O-YG-18"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "18K White Gold",
+        "price": 171400,
+        "sku": "L314-ET-1.71O-WG-18"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 171400,
+        "sku": "L314-ET-1.71O-RG-18"
+      },
+      {
+        "label": "Half Eternity (~1.71 TCW)",
+        "metal": "Platinum",
+        "price": 178100,
+        "sku": "L314-ET-1.71O-PL"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 208000,
+        "sku": "L314-ET-2.56O-YG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "10K White Gold",
+        "price": 208000,
+        "sku": "L314-ET-2.56O-WG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 208000,
+        "sku": "L314-ET-2.56O-RG-10"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 218000,
+        "sku": "L314-ET-2.56O-YG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "14K White Gold",
+        "price": 218000,
+        "sku": "L314-ET-2.56O-WG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 218000,
+        "sku": "L314-ET-2.56O-RG-14"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 228000,
+        "sku": "L314-ET-2.56O-YG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "18K White Gold",
+        "price": 228000,
+        "sku": "L314-ET-2.56O-WG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 228000,
+        "sku": "L314-ET-2.56O-RG-18"
+      },
+      {
+        "label": "3/4 Eternity (~2.56 TCW)",
+        "metal": "Platinum",
+        "price": 234700,
+        "sku": "L314-ET-2.56O-PL"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "10K Yellow Gold",
+        "price": 268000,
+        "sku": "L314-ET-3.41O-YG-10"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "10K White Gold",
+        "price": 268000,
+        "sku": "L314-ET-3.41O-WG-10"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "10K Rose Gold",
+        "price": 268000,
+        "sku": "L314-ET-3.41O-RG-10"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "14K Yellow Gold",
+        "price": 277900,
+        "sku": "L314-ET-3.41O-YG-14"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "14K White Gold",
+        "price": 277900,
+        "sku": "L314-ET-3.41O-WG-14"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "14K Rose Gold",
+        "price": 277900,
+        "sku": "L314-ET-3.41O-RG-14"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "18K Yellow Gold",
+        "price": 287900,
+        "sku": "L314-ET-3.41O-YG-18"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "18K White Gold",
+        "price": 287900,
+        "sku": "L314-ET-3.41O-WG-18"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "18K Rose Gold",
+        "price": 287900,
+        "sku": "L314-ET-3.41O-RG-18"
+      },
+      {
+        "label": "Full Eternity (~3.41 TCW)",
+        "metal": "Platinum",
+        "price": 294600,
+        "sku": "L314-ET-3.41O-PL"
+      }
+    ]
+  }
+}

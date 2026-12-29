@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { registerAccount } from "@/lib/api/auth";
+import { hasAuthApi, registerAccount } from "@/lib/api/auth";
 import { useAuth } from "@/hooks/useAuth";
 import type { AuthMode } from "@/types/auth.types";
 
@@ -14,14 +14,6 @@ const COUNTRY_CODES = [
 ];
 
 const SIGNUP_STEPS = ["Identity", "Security", "Profile", "Verify"] as const;
-
-const METAL_PREFS = [
-  "18K Yellow Gold",
-  "18K White Gold",
-  "18K Rose Gold",
-  "14K Yellow Gold",
-  "Platinum",
-];
 
 const inputCls =
   "h-[44px] w-full rounded-none border border-[#E2DDD2] bg-white px-3.5 text-[14px] text-[#0A173E] placeholder:text-[#A4A8B3] outline-none transition-colors focus:border-[#0A173E]";
@@ -64,10 +56,12 @@ export default function RegisterForm({
   const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [ringSize, setRingSize] = useState("");
-  const [metalPref, setMetalPref] = useState("");
-  const [newsletter, setNewsletter] = useState(true);
-  const [otpCode, setOtpCode] = useState("");
+  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [gender, setGender] = useState("");
+  const [relationshipStatus, setRelationshipStatus] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [otpDigits, setOtpDigits] = useState<string[]>(Array(6).fill(""));
+  const otpCode = otpDigits.join("");
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSignupNext(e: React.FormEvent) {
@@ -96,11 +90,23 @@ export default function RegisterForm({
       return;
     }
     if (step === 2) {
+      if (!dateOfBirth || !gender || !relationshipStatus) {
+        onError("Please complete your birth date, gender, and status.");
+        return;
+      }
+      if (!acceptedTerms) {
+        onError("Please agree to the Terms of Service and Privacy Policy.");
+        return;
+      }
       setStep(3);
       return;
     }
-    if (!otpCode.trim()) {
-      onError("Please enter the verification code sent to your email.");
+    if (otpCode.length !== 6) {
+      onError("Please enter the 6-digit verification code.");
+      return;
+    }
+    if (!hasAuthApi && otpCode !== "123456") {
+      onError("Use the browser preview code shown above: 123456.");
       return;
     }
 
@@ -112,12 +118,16 @@ export default function RegisterForm({
         email: email.trim(),
         phone: phone.trim() ? `${countryCode} ${phone.trim()}` : undefined,
         password,
-        ringSize: ringSize.trim() || undefined,
-        metalPref: metalPref || undefined,
-        newsletter,
+        dateOfBirth,
+        gender,
+        relationshipStatus,
+        acceptedTerms,
         verificationCode: otpCode.trim(),
       });
-      if (res.user) setSession(res.user, res.token);
+      if (res.user) {
+        setSession(res.user, res.token);
+        window.location.assign("/profile");
+      }
       onNotice(res.message);
     } catch (err) {
       onError(err instanceof Error ? err.message : "Unable to create account.");
@@ -129,7 +139,7 @@ export default function RegisterForm({
   return (
     <form onSubmit={handleSignupNext} className="flex flex-1 flex-col">
       {/* 4-Step Progress Bar */}
-      <div className="mb-7 flex items-center justify-between gap-2">
+      <div className="mb-7 flex items-center justify-between gap-1 sm:gap-2">
         {SIGNUP_STEPS.map((label, idx) => {
           const isActive = idx === step;
           const isDone = idx < step;
@@ -148,7 +158,7 @@ export default function RegisterForm({
                   {isDone ? "✓" : idx + 1}
                 </span>
                 <span
-                  className={`text-[11px] font-medium ${
+                  className={`text-[10px] font-medium sm:text-[11px] ${
                     isActive ? "text-[#0A173E]" : "text-[#8D93A0]"
                   }`}
                 >
@@ -170,7 +180,7 @@ export default function RegisterForm({
       {/* Step 1: Identity */}
       {step === 0 && (
         <>
-          <div className="mb-4 grid grid-cols-2 gap-3">
+          <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="auth-first-name" className={labelCls}>
                 First Name <span className="text-[#C8323A]">*</span>
@@ -300,46 +310,68 @@ export default function RegisterForm({
       {step === 2 && (
         <>
           <div className="mb-4">
-            <label htmlFor="auth-ring-size" className={labelCls}>
-              Preferred Ring Size <span className="font-normal text-[#8D93A0]">(optional)</span>
+            <label htmlFor="auth-birth-date" className={labelCls}>
+              Birth Date <span className="text-[#C8323A]">*</span>
             </label>
             <input
-              id="auth-ring-size"
-              type="text"
-              value={ringSize}
-              onChange={(e) => setRingSize(e.target.value)}
-              placeholder="e.g. 6 or 6.5"
+              id="auth-birth-date"
+              type="date"
+              required
+              value={dateOfBirth}
+              onChange={(e) => setDateOfBirth(e.target.value)}
               className={inputCls}
             />
           </div>
 
-          <div className="mb-5">
-            <label htmlFor="auth-metal-pref" className={labelCls}>
-              Preferred Metal <span className="font-normal text-[#8D93A0]">(optional)</span>
+          <div className="mb-4">
+            <label htmlFor="auth-gender" className={labelCls}>
+              Gender <span className="text-[#C8323A]">*</span>
             </label>
             <select
-              id="auth-metal-pref"
-              value={metalPref}
-              onChange={(e) => setMetalPref(e.target.value)}
+              id="auth-gender"
+              required
+              value={gender}
+              onChange={(e) => setGender(e.target.value)}
               className={inputCls}
             >
-              <option value="">Select preferred metal</option>
-              {METAL_PREFS.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
+              <option value="">Select Gender</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Prefer not to say">Prefer not to say</option>
             </select>
           </div>
 
-          <label className="mb-6 flex cursor-pointer items-start gap-2.5 text-[13px] text-[#4A5168]">
+          <div className="mb-5">
+            <label htmlFor="auth-relationship-status" className={labelCls}>
+              Status <span className="text-[#C8323A]">*</span>
+            </label>
+            <select
+              id="auth-relationship-status"
+              required
+              value={relationshipStatus}
+              onChange={(e) => setRelationshipStatus(e.target.value)}
+              className={inputCls}
+            >
+              <option value="">Select Status</option>
+              <option value="Single">Single</option>
+              <option value="In a relationship">In a relationship</option>
+              <option value="Married">Married</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <label className="mb-6 flex cursor-pointer items-start gap-2.5 text-[13px] leading-5 text-[#8D93A0]">
             <input
               type="checkbox"
-              checked={newsletter}
-              onChange={(e) => setNewsletter(e.target.checked)}
-              className="mt-0.5 size-4 accent-[#0A173E]"
+              required
+              checked={acceptedTerms}
+              onChange={(e) => setAcceptedTerms(e.target.checked)}
+              className="mt-0.5 size-4 shrink-0 accent-[#392e2b]"
             />
-            <span>Receive exclusive previews, private sales, and styling notes from Luxonz.</span>
+            <span>
+              I agree to the Terms of Service and{" "}
+              <a href="/pages/privacy-policy" target="_blank" rel="noreferrer" className="underline underline-offset-2">Privacy Policy</a>.
+            </span>
           </label>
         </>
       )}
@@ -347,22 +379,39 @@ export default function RegisterForm({
       {/* Step 4: Verify */}
       {step === 3 && (
         <div className="mb-6">
-          <p className="mb-4 text-[13.5px] leading-relaxed text-[#4A5168]">
-            We&apos;ve sent a 6-digit verification code to{" "}
+          <h2 className="mb-2 text-center font-serif text-[22px] font-medium text-[#392e2b]">Verify Your Email</h2>
+          <p className="mb-8 text-center text-[13.5px] leading-relaxed text-[#8D93A0]">
+            Enter the 6-digit verification code for{" "}
             <strong className="font-semibold text-[#0A173E]">{email}</strong>.
           </p>
-          <label htmlFor="auth-verify-code" className={labelCls}>
-            Verification Code <span className="text-[#C8323A]">*</span>
-          </label>
-          <input
-            id="auth-verify-code"
-            type="text"
-            inputMode="numeric"
-            value={otpCode}
-            onChange={(e) => setOtpCode(e.target.value)}
-            placeholder="Enter 6-digit code"
-            className={inputCls}
-          />
+          {!hasAuthApi && <p className="mb-5 text-center text-[12px] text-[#8A6A35]">Browser preview code: <strong>123456</strong></p>}
+          <label className={labelCls}>Verification Code <span className="text-[#C8323A]">*</span></label>
+          <div className="relative mx-auto flex w-fit justify-center gap-2" role="group" aria-label="Six digit verification code">
+            {otpDigits.map((digit, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                className={`grid size-11 place-items-center border bg-white text-[18px] text-[#0A173E] sm:size-[46px] ${index === otpCode.length && otpCode.length < 6 ? "border-[#392e2b]" : "border-[#E2DDD2]"}`}
+              >
+                {digit}
+              </span>
+            ))}
+            <input
+              aria-label="Six digit verification code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
+              maxLength={6}
+              value={otpCode}
+              onChange={(event) => {
+                const digits = event.target.value.replace(/\D/g, "").slice(0, 6).split("");
+                setOtpDigits(Array.from({ length: 6 }, (_, index) => digits[index] ?? ""));
+              }}
+              className="absolute inset-0 h-full w-full cursor-text opacity-0"
+            />
+          </div>
+          <p className="mt-7 text-center text-[13px] text-[#8D93A0]">Didn&apos;t receive a code? <button type="button" onClick={() => setOtpDigits(Array(6).fill(""))} className="font-semibold text-[#392e2b] underline underline-offset-2">Resend</button></p>
         </div>
       )}
 
@@ -385,7 +434,7 @@ export default function RegisterForm({
           disabled={submitting}
           className="h-[46px] flex-1 cursor-pointer rounded-none bg-[#0A173E] font-sans text-[13.5px] font-medium tracking-[0.06em] text-white transition-colors hover:bg-[#13224F] disabled:opacity-60"
         >
-          {step < 3 ? "Next" : "Verify & Create Account"}
+          {step < SIGNUP_STEPS.length - 1 ? "Next" : "Verify & Continue"}
         </button>
       </div>
 
