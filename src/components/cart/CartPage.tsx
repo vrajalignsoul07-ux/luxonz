@@ -1,5 +1,7 @@
 "use client";
 
+import { shoppingKey } from "@/lib/shoppingStorage";
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
@@ -82,8 +84,8 @@ export default function CartPage() {
   const [editEngraving, setEditEngraving] = useState("");
 
   function save(next: CartItem[]) {
-    if (!next.length) sessionStorage.removeItem("luxonz-cart-options");
-    localStorage.setItem("luxonz-cart", JSON.stringify(next));
+    if (!next.length) sessionStorage.removeItem(shoppingKey("luxonz-cart-options"));
+    localStorage.setItem(shoppingKey("luxonz-cart"), JSON.stringify(next));
     window.dispatchEvent(new Event("luxonz:cart-updated"));
   }
 
@@ -135,20 +137,7 @@ export default function CartPage() {
             YOUR{" "}
             <span className="relative inline-block font-serif italic font-normal normal-case tracking-normal">
               Selection
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 14"
-                fill="none"
-                className="absolute -bottom-1 left-0 h-3 w-full"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 10.5C50 3 125 2.5 177 8.5"
-                  stroke="#C8323A"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <HeadingUnderline className="absolute -bottom-1 left-0 h-3 w-full" />
             </span>
           </h1>
           <p className="mt-1 sm:mt-3 font-[family-name:var(--font-afacad)] text-[15px] text-[#4A5168]">

@@ -5,7 +5,7 @@ export const comparisons = {
     VVS1: "Minute inclusions are extremely difficult to locate at 10x.",
     VVS2: "Minute inclusions are very difficult to see at 10x.",
     VS1: "Minor inclusions are difficult to spot at 10x.",
-    VS2: "Minor inclusions are easier to locate at 10x. Check their position under the table.",
+    VS2: "Small marks that are a little easier to find at 10x.",
     SI1: "Inclusions are noticeable at 10x. Look at the stone without magnification as well.",
     SI2: "Inclusions are easy to find at 10x. Check whether they affect transparency or are visible face up.",
     I1: "Obvious inclusions at 10x may affect transparency or brilliance. Ask about durability before choosing a setting.",
@@ -24,9 +24,9 @@ export const comparisons = {
     D: "The highest colorless grade on the D to Z scale.",
   },
   cut: {
-    Good: "Some areas may look darker as the stone tilts. Look for even brightness across the face.",
-    "Very Good": "Strong light return with small differences in the balance of bright and dark facets.",
-    Excellent: "The highest GIA round brilliant cut grade. Compare individual stones to find the contrast pattern you prefer.",
+    Good: "Some light escapes through the base, softening the sparkle.",
+    "Very Good": "Most of the light reflects back toward your eye.",
+    Excellent: "Balanced angles return both rays through the top of the diamond.",
   },
   symmetry: {
     Good: "Facet alignment differences can be easier to locate under magnification. Start at the center and follow the facet edges outward.",
@@ -34,6 +34,14 @@ export const comparisons = {
     Excellent: "Facet placement is highly precise. This finish grade alone does not predict the overall cut grade.",
   },
 };
+
+export const cutGrades = [
+  ["Excellent", "Strong white reflections and lively flashes of color."],
+  ["Very good", "Nearly as bright as Excellent, with only subtle differences to the eye."],
+  ["Good", "A little light escapes, but the diamond still sparkles."],
+  ["Fair", "More light escapes, leaving some areas noticeably dimmer."],
+  ["Poor", "Large dark or transparent areas can make the stone look dull."],
+];
 
 export type Comparison = keyof typeof comparisons;
 
@@ -64,18 +72,16 @@ export const lessons: Record<string, Lesson[]> = {
       ],
     },
     {
-      title: "Diamond Color", comparison: "color", text: "The D to Z scale describes the amount of color in white diamonds. Compare loose stones against a neutral background, then look at them in the metal you plan to wear.",
+      title: "What the letters mean", comparison: "color", text: "The D to Z scale describes the amount of color in white diamonds. Compare loose stones against a neutral background, then look at them in the metal you plan to wear.",
       sections: [
-        { heading: "Reading the colour scale", body: "D, E and F form the colourless range. G through J are near colourless. K through M show faint colour, N through R very light colour and S through Z light colour. Fancy coloured diamonds use a separate system that considers hue and intensity." },
+        { heading: "Where most buyers find the best value", body: "Compare G and H with D in your chosen setting. If they look alike to you, you may prefer to spend more on cut or size. D, E and F form the colourless range. G through J are near colourless. K through M show faint colour, N through R very light colour and S through Z light colour. Fancy coloured diamonds use a separate system that considers hue and intensity." },
         { heading: "Compare in the intended setting", body: "Place two loose stones on a neutral surface under the same light. Compare them face up, then from the side. A warm band can reflect colour into the stone. Ask to see white prongs on a yellow band if you prefer a cooler centre." },
       ],
     },
     {
-      title: "Diamond Cut", comparison: "cut", text: "Proportions, polish and symmetry influence how a diamond handles light. The GIA overall cut scale applies to standard round brilliants in the D to Z range. For fancy shapes, compare videos in similar lighting.",
+      title: "Diamond Cut", comparison: "cut", text: "A diamond sparkles when light enters through the top, reflects inside the stone and returns to your eye. Choose a grade to see how the angles change the path of light.",
       sections: [
-        { heading: "How light travels", body: "Light entering the crown can reflect off the pavilion facets and return through the top. When angles allow too much light to escape through the bottom, parts of the stone look transparent or dull. The table size alone cannot predict this effect." },
-        { heading: "What the grade covers", body: "The GIA scale for standard round brilliants runs from Excellent to Poor. It considers brightness, fire and scintillation alongside design and finish. Fancy shapes need a visual comparison of outline, contrast and movement." },
-        { heading: "A simple viewing test", body: "Rock two stones slowly under diffuse light. Look for bright facets right up to the rim and watch whether dark areas break into smaller flashes as the angle changes." },
+        { heading: "What cut describes", body: "Cut describes the angles, proportions, symmetry and polish of a diamond. Shape is its outline. An oval and a pear have different outlines, but either can have a beautiful cut." },
       ],
     },
   ],

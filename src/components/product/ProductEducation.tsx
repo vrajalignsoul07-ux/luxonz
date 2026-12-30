@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -74,7 +75,7 @@ export default function ProductEducation({ name, discount, similar }: { name: st
     <div className="mt-8 overflow-hidden bg-[#0a173e] py-3 text-white lg:mt-10"><div className="animate-marquee-scroll flex w-max">{Array.from({length: 12}, (_, i) => <span key={i} aria-hidden={i > 0} className="px-8 font-semibold tracking-wider"><span className="text-[#e9d3a6]">{discount ? discount + "% OFF" : "LUXONZ"}　 ✦　</span> {name.toUpperCase()}　 ✦</span>)}</div></div>
     <section className="bg-gradient-to-b from-[#fafafa] to-white px-4 py-16 text-center">
       <p className="text-xs font-bold tracking-widest">◆ BUYING GUIDE ◆</p>
-      <h2 className="my-9 font-sans text-3xl font-bold md:text-[38px]">UNDERSTAND YOUR <i className="font-serif font-normal underline decoration-red-500 decoration-2 underline-offset-8">Diamond</i></h2>
+      <h2 className="my-9 font-sans text-3xl font-bold md:text-[38px]">UNDERSTAND YOUR <i className="relative inline-block font-serif font-normal">Diamond<HeadingUnderline className="absolute -bottom-1 left-0 h-2 w-full" /></i></h2>
       <div className="mx-auto grid max-w-[1050px] gap-6 md:grid-cols-2"><Grades base={base} kind="color" /><Grades base={base} kind="clarity" /></div>
     </section>
     <ClientReviewsSection />
@@ -89,7 +90,7 @@ export default function ProductEducation({ name, discount, similar }: { name: st
     </section>
     <section className="mx-auto max-w-[1360px] px-5 py-20">
       <p className="text-center text-xs font-semibold tracking-widest">◆ BEFORE YOU CHOOSE ◆</p>
-      <h2 className="mt-3 mb-8 text-center font-sans text-4xl font-bold">THE LUXONZ <i className="font-serif font-normal underline decoration-red-500 decoration-2 underline-offset-8">DIFFERENCE</i></h2>
+      <h2 className="mt-3 mb-8 text-center font-sans text-4xl font-bold">THE LUXONZ <i className="relative inline-block font-serif font-normal">DIFFERENCE<HeadingUnderline className="absolute -bottom-1 left-0 h-2 w-full" /></i></h2>
       <div className="grid gap-7 md:grid-cols-3">{stories.map(([file,title,copy,label,href], i) => <article key={file}>
         <Image src={base + "luxumoon-edu-" + file + ".jpg"} width={600} height={750} alt={title} className="aspect-[4/5] w-full object-cover" />
         <p className="mt-6 text-xs tracking-widest">0{i+1} · {["THE DIAMOND","THE GRADING","THE CRAFT"][i]}</p>

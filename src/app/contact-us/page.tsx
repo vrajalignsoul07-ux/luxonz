@@ -1,3 +1,4 @@
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
@@ -15,11 +16,11 @@ const QUICK_HELP_CARDS = [
     subtitle: "Sizing, stones, care and more",
     href: ROUTES.faq,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9.5 9.2a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2" strokeLinecap="round" />
-        <circle cx="12" cy="16.8" r="0.7" fill="currentColor" stroke="none" />
-      </svg>
+      <>
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14" />
+        <circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none" />
+      </>
     ),
   },
   {
@@ -27,11 +28,11 @@ const QUICK_HELP_CARDS = [
     subtitle: "Insured delivery and timelines",
     href: ROUTES.policy("shipping-policy"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
-        <path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z" strokeLinejoin="round" />
-        <circle cx="6.5" cy="17.5" r="2" />
-        <circle cx="16.5" cy="17.5" r="2" />
-      </svg>
+      <>
+        <path d="M2 6.5h12v10H2zM14 10h4.5l3.5 3.5v3h-8" />
+        <circle cx="6" cy="18.25" r="1.75" />
+        <circle cx="18" cy="18.25" r="1.75" />
+      </>
     ),
   },
   {
@@ -39,10 +40,9 @@ const QUICK_HELP_CARDS = [
     subtitle: "How returns and resizing work",
     href: ROUTES.policy("return-and-refund-policy"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
-        <path d="M9 14 4 9l5-5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <>
+        <path d="M3 3v5h5M3 8a9 9 0 1 1 0 4" />
+      </>
     ),
   },
   {
@@ -50,9 +50,11 @@ const QUICK_HELP_CARDS = [
     subtitle: "How we protect your details",
     href: ROUTES.policy("privacy-policy"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
-        <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z" strokeLinejoin="round" />
-      </svg>
+      <>
+        <path d="M12 2 4.5 5.5v6c0 5 3.5 8.5 7.5 10.5 4-2 7.5-5.5 7.5-10.5v-6Z" />
+        <rect x="8.5" y="10" width="7" height="5.5" rx="1" />
+        <path d="M10 10V9a2 2 0 0 1 4 0v1" />
+      </>
     ),
   },
   {
@@ -60,10 +62,9 @@ const QUICK_HELP_CARDS = [
     subtitle: "Our store terms",
     href: ROUTES.policy("terms-of-service"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5" aria-hidden="true">
-        <path d="M6 3h9l4 4v14H6V3Z" strokeLinejoin="round" />
-        <path d="M9 12h6M9 16h6M9 8h3" strokeLinecap="round" />
-      </svg>
+      <>
+        <path d="M6 2h8l4 4v16H6zM14 2v4h4M8.5 12h7m-7 3h7m-7 3h4" />
+      </>
     ),
   },
 ];
@@ -81,20 +82,7 @@ export default function ContactUsPage() {
             WE&apos;RE HERE TO{" "}
             <span className="relative inline-block font-serif italic font-normal normal-case tracking-normal">
               Help
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 120 12"
-                fill="none"
-                className="absolute -bottom-1 left-0 h-2.5 w-full"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M2 9C35 2.5 85 2.5 118 8"
-                  stroke="#C8323A"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <HeadingUnderline className="absolute -bottom-1 left-0 h-2.5 w-full" />
             </span>
           </h1>
           <p className="mx-auto mt-3.5 max-w-xl font-[family-name:var(--font-afacad)] text-[16px] text-[#4A5168] sm:text-[18px]">
@@ -314,8 +302,19 @@ export default function ContactUsPage() {
                 href={card.href}
                 className="flex min-h-[145px] flex-col items-start justify-center gap-1 rounded-[12px] border border-[#E7E3D8] bg-white px-[18px] pb-[18px] pt-[20px] font-[family-name:var(--font-afacad)] text-[#0A173E] transition hover:-translate-y-0.5 hover:border-[#0A173E] hover:shadow-md"
               >
-                <span className="mb-2 grid size-10 place-items-center rounded-full bg-[#FBF8F1] text-[#0A173E]">
-                  {card.icon}
+                <span className="mb-2 grid size-11 place-items-center rounded-full bg-[#FBF8F1] text-[#996B25]">
+                  <svg
+                    className="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.35}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    {card.icon}
+                  </svg>
                 </span>
                 <h3 className="text-[17px] font-semibold leading-snug text-[#0A173E]">
                   {card.title}

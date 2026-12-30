@@ -1,5 +1,6 @@
 "use client";
 
+import { shoppingKey } from "@/lib/shoppingStorage";
 import { useSyncExternalStore } from "react";
 
 export type WishlistItem = {
@@ -18,16 +19,18 @@ const EVENT_NAME = "luxonz:wishlist-updated";
 
 function subscribe(callback: () => void) {
   window.addEventListener(EVENT_NAME, callback);
+  window.addEventListener("luxonz:auth-updated", callback);
   window.addEventListener("storage", callback);
   return () => {
     window.removeEventListener(EVENT_NAME, callback);
+    window.removeEventListener("luxonz:auth-updated", callback);
     window.removeEventListener("storage", callback);
   };
 }
 
 function readRaw(): string {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? "[]";
+    return window.localStorage.getItem(shoppingKey(STORAGE_KEY)) ?? "[]";
   } catch {
     return "[]";
   }
@@ -45,7 +48,7 @@ function parseItems(raw: string | null): WishlistItem[] {
 
 function writeItems(next: WishlistItem[]) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(shoppingKey(STORAGE_KEY), JSON.stringify(next));
     window.dispatchEvent(new Event(EVENT_NAME));
   } catch {
     // Ignore storage quota/access errors

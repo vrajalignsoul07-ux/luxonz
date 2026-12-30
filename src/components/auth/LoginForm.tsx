@@ -30,6 +30,7 @@ export default function LoginForm({
   onSwitchMode,
   onError,
   onNotice,
+  onSuccess,
 }: {
   mode: "login" | "otp";
   email: string;
@@ -37,6 +38,7 @@ export default function LoginForm({
   onSwitchMode: (mode: AuthMode) => void;
   onError: (msg: string) => void;
   onNotice: (msg: string) => void;
+  onSuccess: () => void;
 }) {
   const { setSession } = useAuth();
   const [password, setPassword] = useState("");
@@ -58,7 +60,7 @@ export default function LoginForm({
       const res = await loginWithPassword({ email: email.trim(), password });
       if (res.user) {
         setSession(res.user, res.token);
-        window.location.assign("/profile");
+        onSuccess();
       }
       onNotice(res.message);
     } catch (err) {
@@ -90,7 +92,7 @@ export default function LoginForm({
         const res = await verifyLoginOtp({ email: email.trim(), code: otpCode.trim() });
         if (res.user) {
         setSession(res.user, res.token);
-        window.location.assign("/profile");
+        onSuccess();
       }
         onNotice(res.message);
       }

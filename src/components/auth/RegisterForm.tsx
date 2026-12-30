@@ -1,5 +1,6 @@
 "use client";
 
+import { validEmail, validPhone, passwordError } from "@/lib/accountValidation";
 import { useState } from "react";
 import { hasAuthApi, registerAccount } from "@/lib/api/auth";
 import { useAuth } from "@/hooks/useAuth";
@@ -39,12 +40,14 @@ export default function RegisterForm({
   onSwitchMode,
   onError,
   onNotice,
+  onSuccess,
 }: {
   email: string;
   setEmail: (value: string) => void;
   onSwitchMode: (mode: AuthMode) => void;
   onError: (msg: string) => void;
   onNotice: (msg: string) => void;
+  onSuccess: () => void;
 }) {
   const { setSession } = useAuth();
   const [step, setStep] = useState(0);
@@ -74,14 +77,16 @@ export default function RegisterForm({
         onError("Please fill in your first name, last name, and email address.");
         return;
       }
+      if (!validEmail(email)) return onError("Enter a valid email address.");
+      if (phone.trim() && (!validPhone(countryCode + " " + phone.trim()) || phone.replace(/\D/g, "").length < 7)) {
+        return onError("Enter a valid phone number for the selected country.");
+      }
       setStep(1);
       return;
     }
     if (step === 1) {
-      if (password.length < 8) {
-        onError("Password must be at least 8 characters long.");
-        return;
-      }
+      const error = passwordError(password);
+      if (error) return onError(error);
       if (password !== confirmPassword) {
         onError("Passwords do not match.");
         return;
@@ -101,7 +106,7 @@ export default function RegisterForm({
       setStep(3);
       return;
     }
-    if (otpCode.length !== 6) {
+    if (!/^\d{6}$/.test(otpCode)) {
       onError("Please enter the 6-digit verification code.");
       return;
     }
@@ -126,7 +131,7 @@ export default function RegisterForm({
       });
       if (res.user) {
         setSession(res.user, res.token);
-        window.location.assign("/profile");
+        onSuccess();
       }
       onNotice(res.message);
     } catch (err) {

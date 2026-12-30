@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MEGA_MENUS } from "@/config/navigation.config";
-import { ROUTES } from "@/constants/routes";
+import { ROUTES, productPath } from "@/constants/routes";
 
-import { comparisons, lessons } from "@/content/education";
-import GradeComparison from "@/components/blogs/GradeComparison";
+import { comparisons, cutGrades, lessons } from "@/content/education";
+import GradeComparison, { CaratChart } from "@/components/blogs/GradeComparison";
 
 const sections = MEGA_MENUS.education.columns;
 const cards = [
@@ -51,6 +51,7 @@ async function EducationContent({ params }: EducationProps) {
     const section = sections.find((group) => group.headingHref?.startsWith(path + "/"));
     const article = section?.links.find((link) => link.href === path + "/" + topic.join("/"));
     const parts = lessons[topic[0]];
+    const fourCs = topic[0] === "4cs";
     if (!section || !article || !parts) notFound();
 
     return (
@@ -85,22 +86,50 @@ async function EducationContent({ params }: EducationProps) {
         </nav>
         <div className="mx-auto max-w-[800px] space-y-14 px-5 pt-12 pb-20">
           {parts.map(({ title, text, comparison, image, sections: chapters }, index) => (
-            <section key={title}>
-              <h2 className="mb-5 border-b-2 border-black pb-2.5 font-serif text-[22px] leading-none font-medium uppercase sm:text-[26px]">
-                {index === 0 ? "Everything you need to know about " : ""}{title}
+            <section key={title} className={fourCs ? "font-sans" : undefined}>
+              <h2 className="mb-3 font-serif text-[18px] leading-[1.25] font-bold uppercase sm:text-[20px]">
+                {comparison === "clarity"
+                  ? "What does clarity measure?"
+                  : comparison === "carat"
+                    ? "How heavy is one carat?"
+                    : <>{index === 0 ? "Everything you need to know about " : ""}{title}</>}
               </h2>
-              {image !== null && (
+              {image !== null && comparison !== "clarity" && comparison !== "carat" && comparison !== "color" && (
                 <Image src={`/images/journal/guide-${image ?? topic[0] + "-" + index}.webp`} alt={title}
                   width={760} height={760} unoptimized className="mb-6 h-auto w-full rounded-lg" />
               )}
-              <p className="mb-[15px] text-sm leading-[27px]">{text}</p>
+              <p className={fourCs ? "mb-[15px] text-xs leading-[27px] text-[#222]" : "mb-[15px] text-[13px] leading-[27px]"}>
+                {comparison === "clarity"
+                  ? "Almost every diamond carries small marks from the way it formed. Marks inside the stone are called inclusions, and marks on the surface are called blemishes. The clarity grade describes how many there are and how easy they are to see."
+                  : comparison === "carat"
+                    ? "One carat equals 0.2 grams. Jewellers use the same unit for diamonds and other gemstones."
+                    : text}
+              </p>
+              {comparison && (["clarity", "carat", "color"].includes(comparison) || (comparison === "cut" && fourCs)) && <GradeComparison kind={comparison} label={title} options={comparisons[comparison]} />}
+              {comparison === "clarity" && (
+                <p className="mt-7 text-xs leading-[27px] text-[#222]">
+                  A lower grade means the marks are larger, darker or easier to spot. Where they sit matters too: a small mark near the edge can hide under a claw, while the same mark in the center is easier to notice and can have more effect on the price.
+                </p>
+              )}
               {chapters.map(({ heading, body }) => (
                 <div key={heading}>
-                  <h3 className="mt-[30px] mb-2.5 font-serif text-lg leading-[1.3] font-semibold uppercase">{heading}</h3>
-                  <p className="mb-[15px] text-sm leading-[27px]">{body}</p>
+                  <h3 className="mt-[30px] mb-2.5 font-serif text-lg leading-[1.3] font-semibold uppercase">
+                    {comparison === "carat" && heading === "Weight and visible size" ? "Why one carat of ruby looks smaller" : heading}
+                  </h3>
+                  <p className={fourCs ? "mb-[15px] text-xs leading-[27px] text-[#222]" : "mb-[15px] text-sm leading-[27px]"}>
+                    {comparison === "carat" && heading === "Weight and visible size"
+                      ? "A carat measures weight, not face-up size. Ruby is denser than diamond, so a one-carat ruby is physically smaller than a one-carat diamond. The same weight can look different across gemstones and cuts."
+                      : body}
+                  </p>
                 </div>
               ))}
-              {comparison && <GradeComparison kind={comparison} label={title} options={comparisons[comparison]} />}
+              {comparison === "carat" && <CaratChart />}
+              {image !== null && comparison === "color" && (
+                <Image src={`/images/journal/guide-${image ?? topic[0] + "-" + index}.webp`} alt={title}
+                  width={760} height={760} unoptimized className="mb-6 h-auto w-full rounded-lg" />
+              )}
+              {comparison === "cut" && fourCs && <CutDetails />}
+              {((comparison === "cut" && !fourCs) || comparison === "symmetry") && <GradeComparison kind={comparison} label={title} options={comparisons[comparison]} />}
             </section>
           ))}
         </div>
@@ -150,6 +179,42 @@ async function EducationContent({ params }: EducationProps) {
           ))}
         </div>
       </section>
+    </>
+  );
+}
+
+function CutDetails() {
+  return (
+    <>
+      <figure className="my-[25px] overflow-hidden rounded-lg border border-[#eee]">
+        <Image src="/images/products/fine-jewelry/galissea/yellow.jpg" alt="Oval solitaire diamond on a yellow gold band"
+          width={700} height={700} className="h-auto w-full" unoptimized />
+        <figcaption className="px-2 py-1.5 text-center text-sm leading-[27px] tracking-wide text-[#0a173e]">
+          <Link href={productPath("galissea")} className="underline underline-offset-4">The Galissea</Link>, oval cut diamond cathedral solitaire engagement ring
+        </figcaption>
+      </figure>
+      <h3 className="mt-[30px] mb-2.5 font-serif text-lg leading-[1.3] font-semibold uppercase">What each cut grade looks like</h3>
+      <div className="my-5 overflow-hidden rounded-lg border border-[#e0e0e0]">
+        <table className="w-full text-left [font-family:Helvetica_Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[1.6] tracking-[0.5px] text-[#222] [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-3">
+          <thead className="bg-[#f5f5f5] text-xs leading-[1.6] uppercase">
+            <tr><th scope="col" className="w-1/4">Grade</th><th scope="col">Description</th></tr>
+          </thead>
+          <tbody>
+            {cutGrades.map(([grade, description]) => (
+              <tr key={grade} className="border-t border-[#e0e0e0] align-top">
+                <th scope="row">{grade}</th>
+                <td>{description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <aside className="mt-10 rounded-lg border-l-4 border-black bg-[#f2f2f2] p-6">
+        <h3 className="mb-2.5 font-serif text-lg leading-[1.3] font-semibold uppercase">Our advice</h3>
+        <p className="text-[12px] leading-[27px] text-[#222]">
+          Compare cut before increasing carat weight. Tilt the diamonds side by side in daylight and softer indoor light to see which one stays bright across its face.
+        </p>
+      </aside>
     </>
   );
 }

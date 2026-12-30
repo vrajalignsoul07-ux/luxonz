@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
@@ -37,20 +38,7 @@ export default function WishlistPage() {
             Your{" "}
             <span className="relative inline-block">
               Wishlist
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 180 14"
-                fill="none"
-                className="absolute -bottom-1.5 left-0 h-3 w-full"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M3 10.5C50 3 125 2.5 177 8.5"
-                  stroke="#C8323A"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <HeadingUnderline className="absolute -bottom-1.5 left-0 h-3 w-full" />
             </span>
           </h1>
           <p className="mt-4 font-[family-name:var(--font-afacad)] text-[15px] text-[#5B6274]">

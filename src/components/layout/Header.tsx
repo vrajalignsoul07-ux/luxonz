@@ -1,5 +1,6 @@
 "use client";
 
+import { shoppingKey } from "@/lib/shoppingStorage";
 import { slug } from "@/lib/collections";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,7 +95,7 @@ export default function Header() {
   useEffect(() => {
     function syncCart() {
       try {
-        const items = JSON.parse(window.localStorage.getItem("luxonz-cart") ?? "[]") as { quantity?: number }[];
+        const items = JSON.parse(window.localStorage.getItem(shoppingKey("luxonz-cart")) ?? "[]") as { quantity?: number }[];
         setCartCount(items.reduce((total, item) => total + (item.quantity ?? 1), 0));
       } catch {
         setCartCount(0);
@@ -102,9 +103,11 @@ export default function Header() {
     }
     syncCart();
     window.addEventListener("luxonz:cart-updated", syncCart);
+    window.addEventListener("luxonz:auth-updated", syncCart);
     window.addEventListener("storage", syncCart);
     return () => {
       window.removeEventListener("luxonz:cart-updated", syncCart);
+      window.removeEventListener("luxonz:auth-updated", syncCart);
       window.removeEventListener("storage", syncCart);
     };
   }, []);
@@ -256,7 +259,7 @@ export default function Header() {
               type="button"
               onClick={() => {
                 closeAllMenus();
-                if (user) window.location.assign("/profile");
+                if (user) router.push("/profile");
                 else setAuthModalOpen(true);
               }}
               aria-label={headerContent.profile}
@@ -429,7 +432,7 @@ export default function Header() {
                 type="button"
                 onClick={() => {
                   closeAllMenus();
-                  if (user) window.location.assign("/profile");
+                  if (user) router.push("/profile");
                 else setAuthModalOpen(true);
                 }}
                 aria-label={headerContent.profile}

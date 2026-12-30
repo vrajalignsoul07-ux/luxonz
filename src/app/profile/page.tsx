@@ -1,15 +1,18 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { deleteLocalAccount, updateAccountPassword } from "@/lib/api/auth";
+import { deleteAccount, updateAccountPassword } from "@/lib/api/auth";
 import { useWishlist } from "@/lib/wishlist";
-import { readOrders, subscribeToOrders, type LocalOrder } from "@/lib/orderHistory";
+import { orderStages } from "@/lib/orderHistory";
+import { updateAccount, type Session, type AccountData } from "@/lib/accountData";
+import { validPhone } from "@/lib/accountValidation";
+import { useAccountData } from "@/hooks/useAccountData";
 
 type AccountTab = "account" | "addresses" | "inquiries" | "orders" | "wishlist" | "settings";
-type Address = { id: string; name: string; phone: string; line1: string; line2: string; city: string; region: string; postalCode: string; country: string };
 
 const tabs: { id: AccountTab; label: string }[] = [
   { id: "account", label: "My Account" },
@@ -19,75 +22,81 @@ const tabs: { id: AccountTab; label: string }[] = [
   { id: "wishlist", label: "My Wishlist" },
   { id: "settings", label: "Settings" },
 ];
-const addressesKey = (id: string) => `luxonz-account-addresses:${id}`;
-const profileKey = (id: string) => `luxonz-account-profile:${id}`;
 
 export default function ProfilePage() {
-  const { user, isAuthenticated, openModal, setSession, logout } = useAuth();
+  const { user, token, openModal, logout } = useAuth();
+  const { data, error } = useAccountData();
+  if (!token || !user) {
+    return (
+      <div className="w-full bg-white">
+        <section className="mx-auto flex min-h-[55vh] max-w-[760px] flex-col items-center justify-center px-5 text-center">
+          <p className="font-serif text-3xl text-[#0A173E]">Your Luxonz account</p>
+          <p className="mt-3 text-sm text-[#777d8a]">Sign in or create an account to view your profile.</p>
+          <button onClick={() => openModal("login")} className="mt-6 bg-[#0A173E] px-8 py-3 text-sm font-semibold text-white">SIGN IN</button>
+        </section>
+      </div>
+    );
+  }
+
+  if (!data) return <div className="p-12 text-center" role="status">
+    {error || "Loading your account..."}
+    {error && <button className="ml-3 underline" onClick={logout}>Sign out</button>}
+  </div>;
+  return <Profile key={user.id} session={{ user: data.user, token }} data={data} />;
+}
+
+function Profile({ session, data }: { session: Session; data: AccountData }) {
+  const router = useRouter();
+  const { user } = session;
+  const { addresses, orders } = data;
+  const { setSession, logout } = useAuth();
   const wishlist = useWishlist();
-  const [tab, setTab] = useState<AccountTab>("account");
-  const [profile, setProfile] = useState({ firstName: "", lastName: "", dateOfBirth: "", gender: "", relationshipStatus: "", phone: "" });
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  const [orders, setOrders] = useState<LocalOrder[]>([]);
+  const [tab, setTab] = useState<AccountTab>(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    return tabs.find(item => item.id === requested)?.id ?? "account";
+  });
+  const [profile, setProfile] = useState({ firstName: user.firstName, lastName: user.lastName, dateOfBirth: user.dateOfBirth ?? "", gender: user.gender ?? "", relationshipStatus: user.relationshipStatus ?? "", phone: user.phone ?? "" });
   const [addressOpen, setAddressOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [passwordForm, setPasswordForm] = useState({ current: "", next: "", confirm: "" });
   const [address, setAddress] = useState({ name: "", phone: "", line1: "", line2: "", city: "", region: "", postalCode: "", country: "" });
 
-  useEffect(() => {
-    if (!user) return;
-    const savedProfile = window.localStorage.getItem(profileKey(user.id));
-    if (savedProfile) {
-      try { setProfile(JSON.parse(savedProfile) as typeof profile); } catch { /* Ignore malformed local profile data. */ }
-    } else {
-      setProfile({ firstName: user.firstName, lastName: user.lastName, dateOfBirth: user.dateOfBirth ?? "", gender: user.gender ?? "", relationshipStatus: user.relationshipStatus ?? "", phone: user.phone ?? "" });
-    }
-    const savedAddresses = window.localStorage.getItem(addressesKey(user.id));
-    if (savedAddresses) {
-      try { setAddresses(JSON.parse(savedAddresses) as Address[]); } catch { setAddresses([]); }
-    } else {
-      setAddresses([]);
-    }
-    const syncOrders = () => setOrders(readOrders(user.id));
-    syncOrders();
-    const unsubscribeOrders = subscribeToOrders(syncOrders);
-    return unsubscribeOrders;
-  }, [user]);
-
-  if (!isAuthenticated || !user) {
-    return (
-      <section className="mx-auto flex min-h-[55vh] max-w-[760px] flex-col items-center justify-center px-5 text-center">
-        <p className="font-serif text-3xl text-[#0A173E]">Your Luxonz account</p>
-        <p className="mt-3 text-sm text-[#777d8a]">Sign in or create an account to view your profile.</p>
-        <button onClick={() => openModal("login")} className="mt-6 bg-[#0A173E] px-8 py-3 text-sm font-semibold text-white">SIGN IN</button>
-      </section>
-    );
-  }
-
-  const accountUser = user;
-
-  function saveProfile(event: FormEvent<HTMLFormElement>) {
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const updatedUser = { ...accountUser, firstName: profile.firstName.trim(), lastName: profile.lastName.trim(), phone: profile.phone.trim() || undefined, dateOfBirth: profile.dateOfBirth, gender: profile.gender, relationshipStatus: profile.relationshipStatus };
-    window.localStorage.setItem(profileKey(accountUser.id), JSON.stringify(profile));
-    setSession(updatedUser);
-    setMessage("Your account details have been saved.");
+    if (!profile.firstName.trim() || !profile.lastName.trim()) return setMessage("Enter your first and last name.");
+    if (profile.phone.trim() && !validPhone(profile.phone)) return setMessage("Enter a valid mobile number.");
+    const updatedUser = { ...user, ...profile, firstName: profile.firstName.trim(), lastName: profile.lastName.trim(), phone: profile.phone.trim() };
+    try {
+      await updateAccount(session, () => ({ user: updatedUser }));
+      setSession(updatedUser, session.token);
+      setMessage("Your account details have been saved.");
+    } catch {
+      setMessage("Could not save your profile. Please try again.");
+    }
   }
 
-  function saveAddress(event: FormEvent<HTMLFormElement>) {
+  async function saveAddress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = [...addresses, { ...address, id: window.crypto.randomUUID() }];
-    setAddresses(next);
-    window.localStorage.setItem(addressesKey(accountUser.id), JSON.stringify(next));
-    setAddress({ name: "", phone: "", line1: "", line2: "", city: "", region: "", postalCode: "", country: "" });
-    setAddressOpen(false);
-    setMessage("Address saved.");
+    if (Object.entries(address).some(([key, value]) => key !== "line2" && !value.trim())) return setMessage("Complete the required address fields.");
+    if (!validPhone(address.phone)) return setMessage("Enter a valid phone number.");
+    try {
+      const entry = { ...address, id: crypto.randomUUID() };
+      await updateAccount(session, current => ({ addresses: [...current.addresses, entry] }));
+      setAddress({ name: "", phone: "", line1: "", line2: "", city: "", region: "", postalCode: "", country: "" });
+      setAddressOpen(false);
+      setMessage("Address saved.");
+    } catch {
+      setMessage("Could not save the address. Please try again.");
+    }
   }
 
-  function removeAddress(id: string) {
-    const next = addresses.filter((item) => item.id !== id);
-    setAddresses(next);
-    window.localStorage.setItem(addressesKey(accountUser.id), JSON.stringify(next));
+  async function removeAddress(id: string) {
+    try {
+      await updateAccount(session, current => ({ addresses: current.addresses.filter(item => item.id !== id) }));
+      setMessage("Address removed.");
+    } catch {
+      setMessage("Could not remove the address. Please try again.");
+    }
   }
 
   const inputClass = "mt-2 h-12 w-full border border-[#dedbd7] bg-white px-4 text-sm text-[#0A173E] outline-none focus:border-[#0A173E]";
@@ -99,7 +108,8 @@ export default function ProfilePage() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-[1320px] px-4 pb-16 pt-7 text-[#0A173E] sm:px-5 sm:pt-10 md:px-10 md:pb-20 md:pt-12 lg:px-14">
+    <div className="w-full bg-white">
+      <main className="mx-auto w-full max-w-[1320px] px-4 pb-16 pt-7 text-[#0A173E] sm:px-5 sm:pt-10 md:px-10 md:pb-20 md:pt-12 lg:px-14">
             <div className="border-b border-[#eeeae5] pb-5 md:pb-8">
         <p className="text-xs font-medium tracking-[0.08em] text-[#a39a91] md:text-sm">WELCOME BACK</p>
         <h1 className="mt-1 font-serif text-[27px] leading-tight md:text-4xl">Good afternoon, {user.firstName}</h1>
@@ -108,14 +118,14 @@ export default function ProfilePage() {
         <div className="min-w-0">
           <nav aria-label="Account sections" className="flex w-full snap-x gap-1 overflow-x-auto border border-[#e8e5e1] bg-[#f6f4f1] p-1 [scrollbar-width:none] md:flex-col md:gap-0 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:pr-0 md:border-r md:border-[#e8e5e1]">
             {tabs.map((item) => (
-              <button key={item.id} onClick={() => { setTab(item.id); setMessage(""); }} className={`shrink-0 snap-start whitespace-nowrap border border-[#e8e5e1] px-3 py-3 text-left font-sans text-[13px] transition-colors md:w-full md:border-0 md:border-l-[3px] md:px-5 md:py-4 md:font-serif md:text-[16px] ${tab === item.id ? "border-[#0A173E] bg-[#0A173E] font-semibold text-white md:border-[#aa9a8f] md:bg-[#f5f4f3] md:font-normal md:text-[#74675e]" : "bg-white text-[#0A173E] hover:bg-[#faf9f8] md:border-transparent md:text-[#0A173E]"}`}>
+              <button key={item.id} onClick={() => { window.history.replaceState(null, "", "?tab=" + item.id); setTab(item.id); setMessage(""); }} className={`shrink-0 snap-start whitespace-nowrap border border-[#e8e5e1] px-3 py-3 text-left font-sans text-[13px] transition-colors md:w-full md:border-0 md:border-l-[3px] md:px-5 md:py-4 md:font-serif md:text-[16px] ${tab === item.id ? "border-[#0A173E] bg-[#0A173E] font-semibold text-white md:border-[#aa9a8f] md:bg-[#f5f4f3] md:font-normal md:text-[#74675e]" : "bg-white text-[#0A173E] hover:bg-[#faf9f8] md:border-transparent md:text-[#0A173E]"}`}>
                 {item.label}
               </button>
             ))}
           </nav>
           <div className="mt-3 flex items-center justify-between border-b border-[#e8e5e1] px-1 pb-3 md:mt-5 md:flex-col md:items-start md:gap-1 md:border-t md:px-0 md:pt-5">
             <button onClick={async () => { await logout(); setTab("account"); }} className="border border-[#dedbd7] bg-[#f5f5f5] px-3 py-2 text-[11px] font-medium tracking-[0.08em] text-[#726d69] md:border-0 md:bg-transparent md:px-5 md:py-4 md:font-serif md:text-[16px] md:tracking-normal md:text-[#0A173E]">↪ LOG OUT</button>
-            <button onClick={async () => { if (!window.confirm("Delete your Luxonz account and saved browser data?")) return; deleteLocalAccount(user.email); window.localStorage.removeItem(profileKey(user.id)); window.localStorage.removeItem(addressesKey(user.id)); await logout(); window.location.assign("/"); }} className="px-2 py-2 text-[11px] font-semibold tracking-[0.06em] text-[#d14d56] md:px-5 md:py-4 md:text-left md:text-[16px] md:font-serif md:font-normal md:tracking-normal md:text-[#0A173E]">DELETE ACCOUNT</button>
+            <button onClick={async () => { if (!window.confirm("Delete your Luxonz account and saved browser data?")) return; try { await deleteAccount(session); } catch { setMessage("Unable to delete account."); return; } await logout(); router.replace("/"); }} className="px-2 py-2 text-[11px] font-semibold tracking-[0.06em] text-[#d14d56] md:px-5 md:py-4 md:text-left md:text-[16px] md:font-serif md:font-normal md:tracking-normal md:text-[#0A173E]">DELETE ACCOUNT</button>
           </div>
         </div>
         <section className="min-w-0">
@@ -137,33 +147,46 @@ export default function ProfilePage() {
           {tab === "addresses" && <>
             <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-serif text-4xl">My Addresses</h2><p className="mt-2 text-[#92939a]">Manage your shipping and billing addresses.</p></div><button onClick={() => setAddressOpen(true)} className="border border-[#dedbd7] px-5 py-3">＋ Add New Address</button></div>
             {addressOpen && <form onSubmit={saveAddress} className="mt-8 grid gap-4 border border-[#e7e2dc] p-6 sm:grid-cols-2">{(["name","phone","line1","line2","city","region","postalCode","country"] as const).map((key) => <label className="text-sm capitalize" key={key}>{key === "line1" ? "Address line" : key === "postalCode" ? "Postal code" : key}<input required={key !== "line2"} className={inputClass} value={address[key]} onChange={(event) => setAddress({ ...address, [key]: event.target.value })} /></label>)}<div className="flex gap-3 sm:col-span-2"><button className="bg-[#0A173E] px-6 py-3 text-sm text-white">Save Address</button><button type="button" onClick={() => setAddressOpen(false)} className="border px-6 py-3 text-sm">Cancel</button></div></form>}
-            {addresses.length ? <div className="mt-8 grid gap-4 sm:grid-cols-2">{addresses.map((item) => <article className="border border-[#e7e2dc] p-5" key={item.id}><strong>{item.name}</strong><p className="mt-2 text-sm leading-6 text-[#555]">{item.line1}{item.line2 && <><br />{item.line2}</>}<br />{item.city}, {item.region} {item.postalCode}<br />{item.country}<br />{item.phone}</p><button onClick={() => removeAddress(item.id)} className="mt-4 text-sm underline">Remove</button></article>)}</div> : !addressOpen && <div className="mt-16 grid min-h-52 place-items-center border border-dashed border-[#dedbd7] text-center"><p className="font-serif text-xl text-[#aaa19c]">No addresses found<br /><span className="mt-2 block font-sans text-xs tracking-[0.15em]">ADD A NEW ADDRESS TO GET STARTED</span></p></div>}
+            {addresses.length ? <div className="mt-8 grid gap-4 sm:grid-cols-2">{addresses.map((item) => <article className="border border-[#e7e2dc] p-5" key={item.id}><strong>{item.name}</strong><p className="mt-2 text-sm leading-6 text-[#555]">{item.line1}{item.line2 && <><br />{item.line2}</>}<br />{item.city}, {item.region} {item.postalCode}<br />{item.country}<br />{item.phone}</p><button onClick={() => removeAddress(item.id)} className="mt-4 text-sm underline">Remove</button></article>)}</div> : !addressOpen && <div className="mt-16 grid min-h-52 place-items-center border border-dashed border-[#0A173E]/40 text-center"><p className="font-serif text-xl text-[#aaa19c]">No addresses found<br /><span className="mt-2 block font-sans text-xs tracking-[0.15em]">ADD A NEW ADDRESS TO GET STARTED</span></p></div>}
           </>}
 
           {tab === "orders" && <>
             <h2 className="font-serif text-4xl">My Orders</h2>
             <p className="mt-2 text-[#92939a]">Track your recent and past orders.</p>
-            {orders.length === 0 ? <div className="mt-20 grid min-h-56 place-items-center border border-dashed border-[#eeeae5] px-5 text-center"><div><p className="font-serif text-xl text-[#aaa19c]">You haven’t placed any orders yet.</p><Link href="/collections/engagement-rings" className="mt-5 inline-block border-b border-[#342c28] pb-1 text-sm font-semibold tracking-[0.12em]">EXPLORE COLLECTION</Link></div></div> : (
+            {orders.length === 0 ? <div className="mt-20 grid min-h-56 place-items-center border border-dashed border-[#0A173E]/40 px-5 text-center"><div><p className="font-serif text-xl text-[#aaa19c]">You haven’t placed any orders yet.</p><Link href="/collections/engagement-rings" className="mt-5 inline-block border-b border-[#342c28] pb-1 text-sm font-semibold tracking-[0.12em]">EXPLORE COLLECTION</Link></div></div> : (
               <div className="mt-7 space-y-4">
                 {orders.map((order) => <article key={order.id} className="border border-[#e7e2dc] bg-white p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#eeeae5] pb-3">
                     <div><p className="font-semibold text-[#0A173E]">Order {order.id}</p><p className="mt-1 text-xs text-[#92939a]">{new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p></div>
                     <span className="rounded-full bg-[#fbf4e4] px-3 py-1 text-xs font-medium text-[#8a6a35]">{order.status}</span>
                   </div>
+                  {order.status === "Pending payment" ? (
+                    <p className="mt-3 text-xs text-[#64594e]">Preview only. No payment has been taken.</p>
+                  ) : (
+                    <ol aria-label="Order progress" className="mt-4 flex gap-2 text-xs">
+                      {orderStages.map((stage, index) => (
+                        <li key={stage} aria-current={stage === order.status ? "step" : undefined}
+                          className={"flex-1 border-t-2 pt-2 " + (index <= orderStages.findIndex(value => value === order.status) ? "border-[#0A173E] text-[#0A173E]" : "border-stone-200 text-stone-500")}>
+                          {stage}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                   <div className="divide-y divide-[#eeeae5]">
                     {order.items.map((item, index) => <div key={`${order.id}-${item.id}-${index}`} className="flex items-center gap-3 py-3">
                       {item.image && <div className="relative size-14 shrink-0 overflow-hidden rounded bg-[#f4f1eb]"><Image src={item.image} alt="" fill sizes="56px" className="object-cover" /></div>}
-                      <div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#0A173E]">{item.name}</p><p className="mt-1 text-xs text-[#777d8a]">{[item.metal, item.size && `Size ${item.size}`, `Qty ${item.quantity}`].filter(Boolean).join(" · ")}</p></div>
+                      <div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#0A173E]">{item.name}</p><p className="mt-1 text-xs text-[#777d8a]">{[item.carat, item.metal, item.eternity, item.engraving, item.size && `Size ${item.size}`, `Qty ${item.quantity}`].filter(Boolean).join(" · ")}</p></div>
                       <p className="font-serif text-sm text-[#0A173E]">₹{(item.price * item.quantity).toLocaleString("en-IN")}</p>
                     </div>)}
                   </div>
-                  <div className="flex justify-between border-t border-[#eeeae5] pt-3 text-sm"><span className="text-[#777d8a]">Total · {order.email}</span><strong className="text-[#0A173E]">₹{order.total.toLocaleString("en-IN")}</strong></div>
+                  {!!order.packaging && <p className="mb-2 text-sm">Gift packaging &#8377;{order.packaging.toLocaleString("en-IN")}</p>}
+                  <div className="flex flex-wrap justify-between gap-2 break-all border-t border-[#eeeae5] pt-3 text-sm"><span className="text-[#777d8a]">Total · {order.email}</span><strong className="text-[#0A173E]">₹{order.total.toLocaleString("en-IN")}</strong></div>
                 </article>)}
               </div>
             )}
           </>}
 
-          {tab === "inquiries" && <><h2 className="font-serif text-4xl">My Order Inquiry</h2><p className="mt-2 text-[#92939a]">Track your recent and past inquiries.</p><div className="mt-20 grid min-h-56 place-items-center border border-dashed border-[#eeeae5] text-center"><div><p className="font-serif text-xl text-[#aaa19c]">You haven’t submitted any inquiries yet.</p><Link href="/collections/engagement-rings" className="mt-5 inline-block border-b border-[#342c28] pb-1 text-sm font-semibold tracking-[0.12em]">EXPLORE COLLECTION</Link></div></div></>}
+          {tab === "inquiries" && <><h2 className="font-serif text-4xl">My Order Inquiry</h2><p className="mt-2 text-[#92939a]">Track your recent and past inquiries.</p><div className="mt-20 grid min-h-56 place-items-center border border-dashed border-[#0A173E]/40 text-center"><div><p className="font-serif text-xl text-[#aaa19c]">You haven’t submitted any inquiries yet.</p><Link href="/collections/engagement-rings" className="mt-5 inline-block border-b border-[#342c28] pb-1 text-sm font-semibold tracking-[0.12em]">EXPLORE COLLECTION</Link></div></div></>}
 
           {tab === "wishlist" && (!wishlist.ready ? (
             <div className="grid min-h-[360px] place-items-center bg-[#f4f1eb] text-sm text-[#777d8a]">Loading your wishlist…</div>
@@ -195,7 +218,8 @@ export default function ProfilePage() {
               if (passwordForm.next.length < 8) { setMessage("New password must be at least 8 characters long."); return; }
               if (passwordForm.next !== passwordForm.confirm) { setMessage("New password and confirmation do not match."); return; }
               try {
-                await updateAccountPassword(user.email, passwordForm.current, passwordForm.next);
+                const token = await updateAccountPassword(session, passwordForm.current, passwordForm.next);
+                setSession(user, token);
                 setPasswordForm({ current: "", next: "", confirm: "" });
                 setMessage("Your password has been updated.");
               } catch (error) {
@@ -215,6 +239,7 @@ export default function ProfilePage() {
           {message && <p role="status" className="mt-6 text-sm text-[#526b42]">{message}</p>}
         </section>
       </div>
-    </main>
+      </main>
+    </div>
   );
 }

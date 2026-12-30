@@ -1,5 +1,6 @@
 "use client";
 
+import { shoppingKey } from "@/lib/shoppingStorage";
 import type { CollectionProduct } from "@/types/collection.types";
 import Image from "next/image";
 import Link from "next/link";
@@ -99,13 +100,13 @@ export default function ProductDetail({ product, similar, variants }: DetailProp
 
   function addToCart() {
     if (!earrings && !selection.validate()) return;
-    const cart: { id: string; quantity: number }[] = JSON.parse(localStorage.getItem("luxonz-cart") ?? "[]");
+    const cart: { id: string; quantity: number }[] = JSON.parse(localStorage.getItem(shoppingKey("luxonz-cart")) ?? "[]");
     const id = [sku || product.id, carat, metal, selection.size, engraving.trim()].map(encodeURIComponent).join("-");
     const item = { id, name, subtitle: eternity ? subtitle + " - " + eternity : subtitle, eternity, carat, metal, price: variant.price, original: variant.original ?? 0, size: selection.size, engraving: engraving.trim(), image: base + front, href: productPath(product.id), quantity: 1 };
     const existing = cart.find(row => row.id === id);
     if (existing) existing.quantity++;
     else cart.push(item);
-    localStorage.setItem("luxonz-cart", JSON.stringify(cart));
+    localStorage.setItem(shoppingKey("luxonz-cart"), JSON.stringify(cart));
     window.dispatchEvent(new Event("luxonz:cart-updated"));
     router.push("/cart");
   }

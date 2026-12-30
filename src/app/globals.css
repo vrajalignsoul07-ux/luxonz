@@ -455,3 +455,19 @@ body {
     animation: filter-drawer-up 0.4s cubic-bezier(0.19, 1, 0.22, 1);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .underline-pending path {
+    visibility: hidden;
+  }
+
+  .draw-underline path {
+    stroke-dasharray: 1;
+    animation: draw-heading-line 800ms ease-in-out both;
+  }
+}
+
+@keyframes draw-heading-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

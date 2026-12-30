@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CardRotation } from "./ProductSpin";
 import { productCatalog } from "@/content/fine-jewelry/collections";
 import { BEST_SELLER_ITEMS } from "@/content/home/bestSellers";
@@ -39,6 +39,22 @@ export default function BestSellerSection() {
   const [spin, setSpin] = useState<string | null>(null);
   const [activeMetal, setActiveMetal] = useState<Record<string, MetalKey>>({});
   const [activePhotoIndex, setActivePhotoIndex] = useState<Record<string, number>>({});
+  const [showPrev, setShowPrev] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onScroll = () => setShowPrev(el.scrollLeft > 4);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function scrollPrev() {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.72, 300);
+    el.scrollBy({ left: -step, behavior: "smooth" });
+  }
 
   function scrollNext() {
     const el = scrollRef.current;
@@ -48,6 +64,7 @@ export default function BestSellerSection() {
       return;
     }
     const step = Math.max(el.clientWidth * 0.72, 300);
+    setShowPrev(true);
     el.scrollBy({ left: step, behavior: "smooth" });
   }
 
@@ -74,9 +91,21 @@ export default function BestSellerSection() {
 
       {/* Horizontal Carousel Track with 4 Full Cards + Peeking 5th Card */}
       <div className="relative mt-6 w-full sm:mt-8">
+        {showPrev && (
+          <button
+            type="button"
+            onClick={scrollPrev}
+            aria-label="Previous best sellers"
+            className="absolute left-3 top-[42%] z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-dark-20/25 bg-surface/95 text-ink-deep shadow-[0_4px_14px_rgba(11,25,62,0.14)] transition-transform hover:scale-105 lg:left-6"
+          >
+            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        )}
         <div
           ref={scrollRef}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 pt-2 [scrollbar-width:none] sm:gap-5 sm:px-8 lg:pl-[max(3.5rem,calc((100%_-_1440px)_/_2_+_3.5rem))] lg:pr-8 [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scroll-pl-5 pb-4 pl-5 pr-5 pt-2 [scrollbar-width:none] sm:gap-5 sm:scroll-pl-8 sm:pl-8 sm:pr-8 lg:scroll-pl-14 lg:pl-14 lg:pr-14 min-[1440px]:scroll-pl-[calc((100%-1440px)/2+56px)] min-[1440px]:pl-[calc((100%-1440px)/2+56px)] [&::-webkit-scrollbar]:hidden"
         >
           {BEST_SELLER_ITEMS.map((item) => {
             const isLiked = wishlist.has(item.id);

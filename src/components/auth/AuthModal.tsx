@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { AuthMode } from "@/types/auth.types";
@@ -14,6 +15,13 @@ function AuthModalDialog({
   onClose: () => void;
   initialMode?: AuthMode;
 }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  function onSuccess() {
+    onClose();
+    if (pathname !== "/checkout") router.push("/profile");
+  }
+
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -103,7 +111,7 @@ function AuthModalDialog({
 
           {/* Feedback messages */}
           {error && (
-            <p className="mb-4 border border-[#C8323A]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-[13px] text-[#B42318]">
+            <p role="alert" className="mb-4 border border-[#C8323A]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-[13px] text-[#B42318]">
               {error}
             </p>
           )}
@@ -115,6 +123,7 @@ function AuthModalDialog({
 
           {(mode === "login" || mode === "otp") && (
             <LoginForm
+              onSuccess={onSuccess}
               mode={mode}
               email={email}
               setEmail={setEmail}
@@ -126,6 +135,7 @@ function AuthModalDialog({
 
           {mode === "signup" && (
             <RegisterForm
+              onSuccess={onSuccess}
               email={email}
               setEmail={setEmail}
               onSwitchMode={switchMode}

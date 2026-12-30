@@ -218,13 +218,13 @@ export default function SearchOverlay({
                 <p className="font-afacad text-[15px] text-[#0a173e]">
                   Can&apos;t find it? Our designers can make it for you.
                 </p>
-                <Link
-                  href={ROUTES.customEngagementRings}
+                <a
+                  href={process.env.NEXT_PUBLIC_CONSULTATION_URL || ROUTES.virtualAppointment}
                   onClick={onClose}
                   className="shrink-0 rounded-full bg-[#0a173e] px-6 py-3 font-sans text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#142d70]"
                 >
                   Book a Consultation
-                </Link>
+                </a>
               </div>
             </div>
           )}

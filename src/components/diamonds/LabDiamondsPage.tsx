@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -146,18 +147,7 @@ function LabDiamondsContent() {
             SHOP LAB GROWN{" "}
             <span className="relative mx-auto block w-fit font-['Bodoni_Moda'] font-medium tracking-normal italic sm:inline-block">
               diamonds
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 14"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                className="absolute -bottom-[0.12em] -left-[2%] h-[0.22em] w-[104%] text-[#c8323a]"
-                preserveAspectRatio="none"
-              >
-                <path d="M3 9.5C40 4 92 2.5 134 4.2c22 .9 42 2.6 63 5.3" strokeWidth="3.2" />
-                <path d="M14 12.2c46-3.4 104-4 168-.6" strokeWidth="1.6" opacity=".7" />
-              </svg>
+              <HeadingUnderline className="absolute -bottom-[0.12em] -left-[2%] h-[0.22em] w-[104%] text-[#c8323a]" />
             </span>
           </h1>
 
@@ -263,7 +253,7 @@ function LabDiamondsContent() {
               </button>
             </div>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 md:gap-y-8 lg:grid-cols-4">
               {visibleItems.map((diamond) => (
                 <DiamondCard
                   key={diamond.id}

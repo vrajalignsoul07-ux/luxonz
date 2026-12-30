@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -103,25 +104,7 @@ export default function ConsultationSection() {
               <span>ASK OUR</span>
               <span className="relative inline-block font-[family-name:var(--font-bodoni)] text-[min(5.6vw,26px)] sm:text-[clamp(26px,2.6vw,40px)] font-normal italic uppercase leading-[1.15] tracking-[-0.02em] text-white">
                 EXPERTS
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 176 12"
-                  fill="none"
-                  className="absolute -bottom-1 sm:-bottom-2 left-0 w-full text-[#C8323A]"
-                >
-                  <path
-                    d="M2 8Q88 -3 174 8"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M11 11Q87 4 161 10"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <HeadingUnderline className="absolute -bottom-1 sm:-bottom-2 left-0 h-3 w-full text-[#ce3137]" />
               </span>
             </span>
           </h2>

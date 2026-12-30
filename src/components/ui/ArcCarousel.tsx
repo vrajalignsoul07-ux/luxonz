@@ -48,7 +48,7 @@ function SlideImage({ item, sizes }: { item: CarouselItem; sizes: string }) {
       fill
       sizes={sizes}
       draggable={false}
-      className="pointer-events-none object-contain object-center mix-blend-multiply"
+      className="pointer-events-none object-contain object-center mix-blend-multiply brightness-[1.06] contrast-[1.08]"
     />
   );
 
@@ -65,7 +65,7 @@ function SlideImage({ item, sizes }: { item: CarouselItem; sizes: string }) {
           sizes={sizes}
           draggable={false}
           style={{ clipPath: `inset(0 0 calc(100% - ${edge}) 0)` }}
-          className="pointer-events-none object-contain object-center mix-blend-multiply"
+          className="pointer-events-none object-contain object-center mix-blend-multiply brightness-[1.06] contrast-[1.08]"
         />
         <Image
           src={item.image}
@@ -79,7 +79,7 @@ function SlideImage({ item, sizes }: { item: CarouselItem; sizes: string }) {
             filter: "blur(1.3px) saturate(0.4)",
             maskImage: `linear-gradient(to top, transparent calc(100% - ${edge}), rgb(0 0 0 / 60%) calc(100% - ${edge}), transparent calc(130% - ${edge}))`,
           }}
-          className="pointer-events-none object-contain object-center mix-blend-multiply"
+          className="pointer-events-none object-contain object-center mix-blend-multiply brightness-[1.06] contrast-[1.08]"
         />
       </div>
     </div>

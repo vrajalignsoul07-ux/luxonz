@@ -1,3 +1,4 @@
+import HeadingUnderline from "@/components/ui/HeadingUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { ringCollectionContent } from "@/content/home/ringCollection";
@@ -42,26 +43,7 @@ export default function RingCollectionSection() {
               </span>
               <span className="relative inline-block font-[family-name:var(--font-bodoni)] text-[clamp(42px,5.2vw,76px)] font-normal italic uppercase leading-[1.02] tracking-[0.01em] text-burgundy-dark">
                 {ringCollectionContent.headingAccent}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 220 18"
-                  fill="none"
-                  className="absolute -bottom-3 left-0 h-4 w-full text-[#C8323A]"
-                >
-                  <path
-                    d="M3 12.5C62 3.5 148 2.5 217 9.5"
-                    stroke="currentColor"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M16 15.5C72 8 150 7.2 204 12.5"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    opacity="0.7"
-                  />
-                </svg>
+                <HeadingUnderline className="absolute -bottom-3 left-0 h-4 w-full text-[#ce3137]" />
               </span>
             </span>
           </h2>

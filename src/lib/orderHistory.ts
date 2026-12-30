@@ -1,45 +1,34 @@
 import type { CartItem } from "@/lib/useCart";
+import { updateAccount, type Session } from "./accountData";
+import { apiClient } from "./api/client";
+
+export const orderStages = ["Placed", "Shipped", "Delivered"] as const;
 
 export type LocalOrder = {
   id: string;
   createdAt: string;
-  status: "Pending payment";
+  status: "Pending payment" | typeof orderStages[number];
   email: string;
   total: number;
   items: CartItem[];
+  packaging?: number;
 };
 
-const ORDER_EVENT = "luxonz:orders-updated";
-const orderKey = (userId: string) => `luxonz-orders:${userId}`;
-
-export function readOrders(userId: string): LocalOrder[] {
-  try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(orderKey(userId)) ?? "[]");
-    return Array.isArray(parsed) ? parsed as LocalOrder[] : [];
-  } catch {
-    return [];
+export async function savePreviewOrder(session: Session, total: number, items: CartItem[]) {
+  if (!items.length) throw new Error("Your cart is empty.");
+  if (apiClient.baseUrl) {
+    await apiClient.post("/auth/me/orders/preview", { items, total }, { token: session.token });
+    window.dispatchEvent(new Event("luxonz:account-updated"));
+    return;
   }
-}
-
-export function savePreviewOrder(userId: string, email: string, total: number, items: CartItem[]): LocalOrder {
   const order: LocalOrder = {
-    id: `LX-${Date.now().toString(36).toUpperCase()}`,
+    id: "LX-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
     createdAt: new Date().toISOString(),
     status: "Pending payment",
-    email,
+    email: session.user.email,
     total,
-    items: items.map((item) => ({ ...item })),
+    packaging: total - items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    items: items.map(item => ({ ...item })),
   };
-  window.localStorage.setItem(orderKey(userId), JSON.stringify([order, ...readOrders(userId)]));
-  window.dispatchEvent(new Event(ORDER_EVENT));
-  return order;
-}
-
-export function subscribeToOrders(callback: () => void) {
-  window.addEventListener(ORDER_EVENT, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(ORDER_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
+  await updateAccount(session, data => ({ orders: [order, ...data.orders] }));
 }

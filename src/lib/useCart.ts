@@ -1,3 +1,4 @@
+import { shoppingKey } from "@/lib/shoppingStorage";
 import { useSyncExternalStore } from "react";
 
 export type CartItem = {
@@ -19,9 +20,11 @@ export type CartItem = {
 export const GIFT_PACKAGING_PRICE = 1700;
 function subscribe(callback: () => void) {
   window.addEventListener("luxonz:cart-updated", callback);
+  window.addEventListener("luxonz:auth-updated", callback);
   window.addEventListener("storage", callback);
   return () => {
     window.removeEventListener("luxonz:cart-updated", callback);
+    window.removeEventListener("luxonz:auth-updated", callback);
     window.removeEventListener("storage", callback);
   };
 }
@@ -29,7 +32,7 @@ function subscribe(callback: () => void) {
 export function useCart() {
   const stored = useSyncExternalStore(
     subscribe,
-    () => localStorage.getItem("luxonz-cart") ?? "[]",
+    () => localStorage.getItem(shoppingKey("luxonz-cart")) ?? "[]",
     () => null
   );
   const ready = stored !== null;
@@ -41,14 +44,14 @@ export function useCart() {
     items = [];
   }
 
-  const options = useSyncExternalStore(subscribe, () => sessionStorage.getItem("luxonz-cart-options"), () => null);
+  const options = useSyncExternalStore(subscribe, () => sessionStorage.getItem(shoppingKey("luxonz-cart-options")), () => null);
   const { giftPackaging, giftNote, discountCode } = {
     giftPackaging: false, giftNote: "", discountCode: "",
     ...JSON.parse(options ?? "{}") as Partial<{ giftPackaging: boolean; giftNote: string; discountCode: string }>,
   };
 
   function updateOptions(change: Partial<{ giftPackaging: boolean; giftNote: string; discountCode: string }>) {
-    sessionStorage.setItem("luxonz-cart-options", JSON.stringify({ giftPackaging, giftNote, discountCode, ...change }));
+    sessionStorage.setItem(shoppingKey("luxonz-cart-options"), JSON.stringify({ giftPackaging, giftNote, discountCode, ...change }));
     window.dispatchEvent(new Event("luxonz:cart-updated"));
   }
 

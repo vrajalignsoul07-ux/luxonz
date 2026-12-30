@@ -74,7 +74,7 @@ export default function HeroSection() {
             />
           </picture>
         )}
-        <div className="absolute inset-x-0 top-[6%] flex w-auto flex-col items-center px-[7%] text-center text-[#fbf3e6] min-[750px]:inset-x-auto min-[750px]:bottom-auto min-[750px]:left-[7%] min-[750px]:top-1/2 min-[750px]:block min-[750px]:w-[min(38%,520px)] min-[750px]:-translate-y-1/2 min-[750px]:px-0">
+        <div className="absolute inset-x-0 top-[6%] flex w-auto flex-col items-center px-[7%] text-center text-[#fbf3e6] min-[750px]:inset-x-auto min-[750px]:bottom-auto min-[750px]:left-[5%] min-[750px]:top-1/2 min-[750px]:block min-[750px]:w-[min(46%,680px)] min-[750px]:-translate-y-1/2 min-[750px]:px-0">
           <p
             className={`mb-1.5 hidden font-[family-name:var(--font-afacad)] text-[11px] font-semibold uppercase leading-[16px] tracking-[0.32em] text-[#d9b56b] min-[750px]:mb-[14px] min-[750px]:inline-flex min-[750px]:text-[13px] min-[990px]:leading-[27px] ${
               isFirst ? "animate-hero-rise" : ""
@@ -84,7 +84,7 @@ export default function HeroSection() {
           </p>
           <h1
             style={{ "--delay": "0.12s" } as React.CSSProperties}
-            className={`font-[family-name:var(--font-bodoni)] text-[clamp(27px,7.6vw,34px)] font-medium leading-[1.04] tracking-[-0.01em] text-inherit lining-nums [text-shadow:0_2px_24px_rgb(0_0_0/25%)] min-[750px]:text-[clamp(36px,4.3vw,70px)] ${
+            className={`font-[family-name:var(--font-bodoni)] text-[clamp(27px,7.6vw,34px)] font-medium leading-[1.04] tracking-[-0.01em] text-inherit lining-nums [text-shadow:0_2px_24px_rgb(0_0_0/25%)] min-[750px]:whitespace-nowrap min-[750px]:text-[clamp(32px,3.8vw,64px)] ${
               isFirst ? "animate-hero-rise" : ""
             }`}
           >

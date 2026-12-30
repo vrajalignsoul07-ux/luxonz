@@ -35,6 +35,9 @@ const topics = {
 
 export default function Questions() {
   const [current, setCurrent] = useState("General");
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const currentItems = Object.entries(topics).find(([name]) => name === current)?.[1] ?? [];
+
   return (
     <>
       <div className="mt-9 grid gap-4 sm:grid-cols-3">
@@ -45,23 +48,76 @@ export default function Questions() {
           </div>
         ))}
       </div>
-      <div className="mx-auto mt-16 max-w-[810px]">
+
+      <div className="mx-auto mt-16 max-w-[900px]">
         <header className="text-center">
-          <p className="text-xs tracking-widest text-[#956521] uppercase">Common questions</p>
-          <h2 className="my-3 text-3xl font-bold uppercase md:text-[42px]">Frequently asked <em className="font-[family-name:var(--font-assistant)] font-medium">questions</em></h2>
-          <p className="text-sm">Need help? Browse our most asked questions</p>
+          <p className="font-[family-name:var(--font-afacad)] text-xs tracking-[0.14em] text-[#956521] uppercase">
+            &#9670; Common questions &#9670;
+          </p>
+          <h2 className="my-3 text-3xl font-bold uppercase text-[#0a173e] sm:whitespace-nowrap md:text-[42px]">
+            Frequently asked{" "}
+            <em className="font-[family-name:var(--font-assistant)] font-normal italic">questions</em>
+          </h2>
+          <p className="font-[family-name:var(--font-afacad)] text-sm text-[#4a5168]">
+            Need help? Browse our most asked questions
+          </p>
         </header>
-        <div className="my-8 flex flex-wrap justify-center gap-5">
+
+        {/* Tab Bar with smooth 0.2s ease underline & color transition */}
+        <div className="my-8 flex flex-wrap justify-center gap-6 sm:gap-8">
           {Object.keys(topics).map((name) => (
-            <button type="button" key={name} aria-pressed={current === name} onClick={() => setCurrent(name)} className="cursor-pointer border-b-2 border-transparent pb-2 text-xs font-semibold uppercase aria-pressed:border-dark">{name}</button>
+            <button
+              type="button"
+              key={name}
+              aria-pressed={current === name}
+              onClick={() => {
+                setCurrent(name);
+                setOpenIndex(0);
+              }}
+              className="cursor-pointer border-b border-[#d8dce6] px-1.5 pb-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#555566] transition-all duration-200 ease-in-out hover:text-[#0a173e] aria-pressed:border-b-2 aria-pressed:border-[#0a173e] aria-pressed:text-[#0a173e]"
+            >
+              {name}
+            </button>
           ))}
         </div>
-        {Object.entries(topics).find(([name]) => name === current)?.[1].map(([question, answer], index) => (
-          <details key={current + question} open={index === 0} className="group border-b border-dark/15 py-5">
-            <summary className="flex cursor-pointer justify-between gap-3 text-sm after:text-[#956521] after:content-['+'] group-open:after:content-['-']">{question}</summary>
-            <p className="mt-4 font-[family-name:var(--font-afacad)] text-base text-[#555566]">{answer}</p>
-          </details>
-        ))}
+
+        {/* Smooth Accordion Items with rotating gold + → × icon */}
+        <div className="divide-y divide-[#0a173e]/12 border-y border-[#0a173e]/12">
+          {currentItems.map(([question, answer], index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div key={`${current}-${question}`}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-1 py-[18px] text-left text-[15px] font-medium text-[#0a173e] transition-colors duration-200 hover:text-[#8a6a35]"
+                >
+                  <span>{question}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 text-[22px] font-light leading-none text-[#b08d57] transition-transform duration-300 ease-out ${
+                      isOpen ? "rotate-45" : "rotate-0"
+                    }`}
+                  >
+                    +
+                  </span>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-1 pb-5 pr-10 font-[family-name:var(--font-afacad)] text-[15px] leading-[1.75] text-[#555566]">
+                      {answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </>
   );

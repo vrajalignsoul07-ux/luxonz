@@ -111,7 +111,6 @@ export default function ProductCard({ product, spinning, setSpin }: {
         </div>
       )}
       <Link href={productHref} onNavigate={() => rememberProductSource(productHref)} className="cursor-pointer hover:underline">{product.name}</Link>
-      <Link href={productHref} onNavigate={() => rememberProductSource(productHref)} className="mt-2 hidden min-[769px]:inline-block text-[12px] font-semibold uppercase tracking-wide underline underline-offset-4">View details</Link>
       <p className="mt-1.5 max-[769px]:mt-0.5 font-[family-name:var(--font-cormorant)] text-[18px] leading-[1.3] font-semibold">{price(product.price)} {original && <del className="ml-1.5 text-[15px] font-normal text-[#909bb6]">{price(original)}</del>}</p>
     </article>
   );
